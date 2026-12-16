@@ -164,7 +164,7 @@ kbd {
 /* ---------- Header ---------- */
 .header {
   position: sticky; top: 0; z-index: 40; padding-top: env(safe-area-inset-top);
-  background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(16px);
+  background: var(--bg); border-bottom: 1px solid var(--line);
 }
 .header-inner {
   width: 100%; margin: 0 auto; height: 72px; display: flex; align-items: center; gap: 8px;
@@ -301,9 +301,10 @@ a.chip::after { content: ""; position: absolute; inset: -10px -4px; }
 
 /* ---------- Images ---------- */
 .img-wrap { position: relative; overflow: hidden; border-radius: 22px; background: var(--surface-2) center/cover no-repeat; max-height: 480px; }
-.img-wrap::before { content: ""; position: absolute; inset: -20px; background: inherit; filter: blur(18px); }
+
 .img-wrap img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .5s; }
 .img-wrap img.loaded { opacity: 1; }
+.soft .img-wrap img, .img-wrap img[data-cached] { transition: none; }
 .img-note { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 1; }
 .img-note span {
   display: inline-flex; gap: 8px; align-items: center; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
@@ -475,7 +476,7 @@ a.chip::after { content: ""; position: absolute; inset: -10px -4px; }
 /* ---------- Sheets ---------- */
 .sheet-root { position: fixed; inset: 0; z-index: 70; display: none; align-items: flex-end; justify-content: center; }
 .sheet-root.open { display: flex; }
-.sheet-backdrop { position: absolute; inset: 0; background: rgba(20, 30, 16, .4); backdrop-filter: blur(4px); opacity: 0; transition: opacity .3s; }
+.sheet-backdrop { position: absolute; inset: 0; background: rgba(20, 30, 16, .45); opacity: 0; transition: opacity .3s; }
 .sheet-root.shown .sheet-backdrop, .cmdk-root .sheet-backdrop { opacity: 1; }
 .sheet {
   position: relative; width: 100%; max-height: 92dvh; display: flex; flex-direction: column;
@@ -675,6 +676,64 @@ h2.section-title { font-size: clamp(30px, 4.2vw, 52px); font-weight: 800; letter
 .board-hero .emoji-tile { border: 1px solid var(--line); box-shadow: none; }
 .board-hero .rule { border-radius: 14px; }
 
+/* Site banner (admin) and offline notice */
+#site-banner { position: sticky; top: calc(73px + env(safe-area-inset-top)); z-index: 39; }
+.site-banner { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 16px; text-align: center;
+  background: var(--brand); color: #fff; font-weight: 650; font-size: 14px; }
+.site-banner.paused { background: var(--warn-bg, #fdf3d6); color: var(--warn-ink, #6b4a00); }
+.site-banner.offline { background: var(--ink); color: #fff; }
+
+/* Admin panel */
+.admin-h { font-size: 18px; display: flex; gap: 10px; align-items: baseline; }
+.admin-stats { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 16px; }
+.admin-stat { padding: 18px; display: grid; gap: 4px; color: var(--ink-2); font-weight: 650; font-size: 13px; }
+.admin-stat .stat-num { font-size: 34px; line-height: 1; color: var(--brand); }
+a.admin-stat:hover { border-color: var(--brand); }
+.admin-grid { display: grid; gap: 16px; }
+@media (min-width: 1000px) { .admin-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.bars { display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; align-items: end; height: 180px; padding-top: 10px; }
+.bar { position: relative; height: 100%; display: flex; flex-direction: column-reverse; padding-bottom: 20px; }
+.bar span { display: block; width: 100%; min-height: 0; }
+.bar .b-p { background: var(--brand); border-radius: 6px 6px 0 0; }
+.bar .b-c { background: var(--neon); }
+.bar .b-c:only-of-type, .bar .b-p + .b-c { border-radius: 6px 6px 0 0; }
+.bar small { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; font-size: 10px; color: var(--ink-3); }
+.key { display: inline-block; width: 12px; height: 12px; border-radius: 4px; }
+.key.p { background: var(--brand); } .key.c { background: var(--neon); }
+#admin-controls { display: grid; gap: 0; }
+#admin-controls > * { padding: 16px 0; }
+#admin-controls > * + * { border-top: 1px solid var(--line); }
+#admin-controls > :first-child { padding-top: 4px; }
+#admin-controls .row input.input { flex: 1; min-width: 0; }
+.admin-row { display: flex; gap: 16px; align-items: center; justify-content: space-between; }
+.switch { flex-shrink: 0; width: 54px; height: 32px; border-radius: 999px; background: var(--line); position: relative; transition: background .2s; }
+.switch span { position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s; }
+.switch.on { background: var(--brand); } .switch.on span { transform: translateX(22px); }
+.chip-x { margin-left: 4px; width: 22px; height: 22px; border-radius: 50%; font-size: 15px; line-height: 1; color: var(--ink-2); }
+.chip-x:hover { background: var(--line); }
+.people { display: grid; }
+.person { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; padding: 12px 4px; border-top: 1px solid var(--line); }
+.person > a { flex: 1 1 260px; }
+.person:first-child { border-top: 0; }
+.admin-act { width: auto; min-width: 150px; height: 40px; font-size: 13px; }
+
+/* Home greeting */
+.home-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 24px; margin-bottom: 14px;
+  padding: clamp(22px, 3vw, 32px); border-radius: 28px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--cream) 0%, var(--cream-2) 100%); }
+.home-title { font-family: var(--head); font-weight: 900; font-size: clamp(32px, 4.2vw, 52px); letter-spacing: -.045em; line-height: .98; margin-top: 12px; overflow-wrap: anywhere; }
+.home-title .accent { color: var(--brand); }
+.home-now { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 8px 14px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-weight: 650; font-size: 14px; }
+.home-now[hidden] { display: none; }
+.home-now:hover { border-color: var(--brand); }
+.home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+@media (max-width: 520px) { .home-actions .arrow-link { display: none; } }
+.tool-chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; margin: 0 0 16px; scrollbar-width: none; }
+.tool-chips::-webkit-scrollbar { display: none; }
+.tool-chip { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 999px; background: var(--white);
+  border: 1px solid var(--line); font-family: var(--head); font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.tool-chip:hover { border-color: var(--brand); color: var(--brand); }
+.tool-chip span { font-size: 16px; }
+
 /* Tools */
 .tools-wrap { container-type: inline-size; }
 .tools-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
@@ -749,8 +808,9 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 @media (min-width: 768px) { .site-foot { padding: 22px 24px 28px; } }
 
 /* Scroll-in reveal, like the reference site (skipped for reduced motion). */
-.reveal { animation: reveal .7s cubic-bezier(.2,.8,.2,1) both; }
-.reveal.d1 { animation-delay: .08s } .reveal.d2 { animation-delay: .16s } .reveal.d3 { animation-delay: .24s }
+.reveal { animation: reveal .45s cubic-bezier(.2,.8,.2,1) both; }
+.soft .reveal { animation: none; }
+.reveal.d1 { animation-delay: .04s } .reveal.d2 { animation-delay: .08s } .reveal.d3 { animation-delay: .12s }
 @keyframes reveal { from { opacity: 0; transform: translateY(18px); } }
 
 /* ---------- View transitions ---------- */
@@ -766,6 +826,7 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 <body>
   <button class="sr-only" onclick="document.getElementById('main').focus()">Skip to content</button>
   <header class="header"><div class="header-inner" id="header"></div></header>
+  <div id="site-banner"></div>
   <div class="layout">
     <aside class="side-left"><div class="sticky-side" id="side-left"></div></aside>
     <main id="main" tabindex="-1"></main>
@@ -907,7 +968,7 @@ function scanText(...parts) {
   const raw = parts.join('\n')
   const norm = ' ' + raw.toLowerCase().replace(/0/g, 'o').replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/[4@]/g, 'a')
     .replace(/[5$]/g, 's').replace(/7/g, 't').replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ')
-  const hits = BANNED_TERMS.filter((t) => norm.includes(' ' + t))
+  const hits = [...BANNED_TERMS, ...Object.keys(settings.words || {})].filter((t) => norm.includes(' ' + t))
   for (const [label, re] of PII_PATTERNS) if (re.test(raw)) hits.push(label)
   return hits
 }
@@ -915,6 +976,7 @@ function validateUsername(u) {
   if (u.length < 3) return 'At least 3 characters.'
   if (u.length > 20) return 'At most 20 characters.'
   if (!/^[a-z0-9_]+$/.test(u)) return 'Lowercase letters, numbers and _ only.'
+  if (u.includes('admin') && u !== ADMIN_NAME) return 'That username is reserved.'
   if (scanText(u.replace(/_/g, ' ')).length) return 'That username isn’t allowed.'
   return null
 }
@@ -951,6 +1013,7 @@ const emptyStore = () => ({ users: {}, posts: {}, votes: {}, comments: {}, cvote
 let store = emptyStore()
 let ready = Promise.resolve()
 let portal = { periods: {}, links: {}, calendar: {} }   // school tools: public, loaded once at startup
+let settings = {}   // site settings the admin controls: postingPaused, banner, words
 let unsubs = [], modUnsubs = []
 
 const dbRef = (path) => fd.ref(fdb, path)
@@ -960,9 +1023,18 @@ const newId = (prefix, key = uuid()) => prefix + key.replace(/-/g, '').slice(0, 
 const DELETED = { id: 'deleted', username: '[deleted]', avatarSeed: 'deleted', role: 'student' }
 const uid = () => authUser?.uid || null
 const meRaw = () => { const id = uid(); return id && store.users[id] ? { id, ...store.users[id] } : null }
-const isModNow = () => meRaw()?.role === 'moderator'
+/* Accounts log in with a username. Behind the scenes Firebase needs an email, so each username
+   gets a private login address that is never shown and never receives mail. */
+const LOGIN_DOMAIN = 'users.wwhs.pro'
+const ADMIN_NAME = 'wwhs_admin'
+const loginEmail = (username) => `${username}@${LOGIN_DOMAIN}`
+const isStaff = (role) => role === 'moderator' || role === 'admin'
+const roleBadge = (role) => role === 'admin' ? '<span class="badge brand">Admin</span>' : role === 'moderator' ? '<span class="badge brand">Mod</span>' : ''
+const isAdminNow = () => authUser?.email === loginEmail(ADMIN_NAME) && meRaw()?.role === 'admin'
+const isModNow = () => isStaff(meRaw()?.role)
 const needUser = () => { const u = meRaw(); if (!u) throw new ApiError('unauthorized', 'Log in to do that.'); return u }
-const needMod = () => { const u = needUser(); if (u.role !== 'moderator') throw new ApiError('forbidden', 'Moderators only.'); return u }
+const needMod = () => { const u = needUser(); if (!isStaff(u.role)) throw new ApiError('forbidden', 'Moderators only.'); return u }
+const needAdmin = () => { const u = needUser(); if (!isAdminNow()) throw new ApiError('forbidden', 'Only the admin can do that.'); return u }
 const needCanPost = (u) => {
   if (u.suspendedUntil && u.suspendedUntil > serverNow()) throw new ApiError('suspended', 'Your posting is paused until ' + fullDate(u.suspendedUntil) + '.')
 }
@@ -984,14 +1056,20 @@ function friendly(e) {
     [/email-already-in-use/, 'That email already has an account. Try logging in.'],
     [/invalid-email/, 'That email address doesn’t look right.'],
     [/weak-password|password-does-not-meet/, 'Pick a stronger password (at least 6 characters).'],
-    [/invalid-credential|wrong-password|user-not-found|invalid-login/, 'Wrong email or password.'],
+    [/invalid-credential|wrong-password|user-not-found|invalid-login/, 'Wrong username or password.'],
     [/too-many-requests/, 'Too many tries. Wait a minute and try again.'],
     [/network-request-failed|network/i, 'You seem to be offline. Check your connection.'],
     [/operation-not-allowed|configuration-not-found/, 'Sign-in isn’t switched on yet. Ask the site owner to enable Email/Password sign-in in Firebase.'],
-    [/permission.denied/i, 'The server didn’t allow that. You may be posting too fast, or your account may be paused.'],
+    [/permission.denied/i, deniedMessage],
   ]
-  for (const [re, msg] of map) if (re.test(code)) return new ApiError('server', msg)
+  for (const [re, msg] of map) if (re.test(code)) return new ApiError('server', typeof msg === 'function' ? msg() : msg)
   return new ApiError('unknown', e?.message || 'Something went wrong.')
+}
+function deniedMessage() {
+  if (settings.postingPaused && !isModNow()) return 'Posting is paused right now by the admin.'
+  const me = meRaw()
+  if (me?.suspendedUntil > serverNow()) return `Your posting is paused until ${fullDate(me.suspendedUntil)}.`
+  return 'That didn’t go through. You may be posting too fast (one post a minute), or it may no longer exist.'
 }
 async function write(updates) {
   try { await fd.update(fd.ref(fdb), updates) } catch (e) { throw friendly(e) }
@@ -1090,31 +1168,31 @@ const api = {
   async isUsernameAvailable(name) {
     try { return !(await fd.get(dbRef('usernames/' + name))).exists() } catch (e) { return true }
   },
-  async isFirstAccount() {
-    try { return !(await fd.get(dbRef('meta/hasMod'))).exists() } catch (e) { return false }
-  },
-  async signUp({ email, password, username }) {
+  async signUp({ password, username }) {
     const err = validateUsername(username); if (err) throw new ApiError('validation', err)
     if (!(await api.isUsernameAvailable(username))) throw new ApiError('conflict', 'That username is taken.')
     if (!fauth.currentUser) {
-      try { await fa.createUserWithEmailAndPassword(fauth, email.trim(), password) } catch (e) { throw friendly(e) }
+      try { await fa.createUserWithEmailAndPassword(fauth, loginEmail(username), password) }
+      catch (e) { throw /email-already-in-use/.test(e?.code || '') ? new ApiError('conflict', 'That username is taken.') : friendly(e) }
     }
     await api.createProfile(username)
   },
-  /** Claims the username and creates the public profile. The very first account becomes the moderator. */
+  /** Claims the username and creates the public profile. */
   async createProfile(username) {
     const err = validateUsername(username); if (err) throw new ApiError('validation', err)
-    const id = fauth.currentUser.uid, first = await api.isFirstAccount()
-    const profile = { username, avatarSeed: uuid(), role: first ? 'moderator' : 'student', createdAt: stamp() }
+    const id = fauth.currentUser.uid
+    const admin = username === ADMIN_NAME && fauth.currentUser.email === loginEmail(ADMIN_NAME)
+    const profile = { username, avatarSeed: uuid(), role: admin ? 'admin' : 'student', createdAt: stamp() }
     const u = { ['usernames/' + username]: id, ['users/' + id]: profile }
-    if (first) u['meta/hasMod'] = true
     try { await write(u) } catch (e) {
       throw (await api.isUsernameAvailable(username)) ? e : new ApiError('conflict', 'That username was just taken. Pick another.')
     }
     if (!store.users[id]) store.users[id] = { ...profile, createdAt: serverNow() }
   },
-  async signIn(email, password) {
-    try { await fa.signInWithEmailAndPassword(fauth, email.trim(), password) } catch (e) { throw friendly(e) }
+  /** Log in with a username (or the email of an older account). */
+  async signIn(name, password) {
+    const id = name.trim().toLowerCase().replace(/^@/, '')
+    try { await fa.signInWithEmailAndPassword(fauth, id.includes('@') ? id : loginEmail(id), password) } catch (e) { throw friendly(e) }
   },
   async resetPassword(email) {
     try { await fa.sendPasswordResetEmail(fauth, email.trim()) } catch (e) { throw friendly(e) }
@@ -1254,7 +1332,7 @@ const api = {
     return { ...pub(id), createdAt: store.users[id].createdAt, karma }
   },
   async setRole(username, role) {
-    const me = needMod(), id = userIdByName(username)
+    const me = needAdmin(), id = userIdByName(username)
     if (!id) throw new ApiError('not_found', 'User not found.')
     if (id === me.id) throw new ApiError('validation', 'You can’t change your own role.')
     await write({ [`users/${id}/role`]: role === 'moderator' ? 'moderator' : 'student' })
@@ -1270,6 +1348,47 @@ const api = {
     return copy
   },
   async portalRestore(kind, id, copy) { needMod(); await write({ [`portal/${kind}/${id}`]: copy }) },
+
+  /* ----- admin ----- */
+  async adminUsers() {
+    needAdmin(); await ready
+    const posts = {}, comments = {}
+    for (const p of Object.values(store.posts)) if (p.status === 'published') posts[p.authorId] = (posts[p.authorId] || 0) + 1
+    for (const cs of Object.values(store.comments)) for (const c of Object.values(cs)) if (c.status === 'published') comments[c.authorId] = (comments[c.authorId] || 0) + 1
+    return entries(store.users).map(([id, u]) => ({
+      id, username: u.username, avatarSeed: u.avatarSeed, role: u.role, createdAt: u.createdAt,
+      warnings: u.warningCount || 0, suspendedUntil: u.suspendedUntil > serverNow() ? u.suspendedUntil : null,
+      posts: posts[id] || 0, comments: comments[id] || 0,
+    })).sort((a, b) => (b.role === 'admin') - (a.role === 'admin') || isStaff(b.role) - isStaff(a.role) || b.createdAt - a.createdAt)
+  },
+  /** Posts and comments per day for the last `days` days (oldest first). */
+  async adminActivity(days = 14) {
+    needAdmin(); await ready
+    const start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - days + 1)
+    const out = Array.from({ length: days }, (_, i) => { const d = new Date(start); d.setDate(d.getDate() + i); return { day: d, posts: 0, comments: 0 } })
+    const slot = (t) => Math.floor((t - start) / 86400000)
+    for (const p of Object.values(store.posts)) { const i = slot(p.createdAt); if (i >= 0 && i < days) out[i].posts++ }
+    for (const cs of Object.values(store.comments)) for (const c of Object.values(cs)) { const i = slot(c.createdAt); if (i >= 0 && i < days) out[i].comments++ }
+    return out
+  },
+  async adminSetting(key, value) { needAdmin(); await write({ ['settings/' + key]: value === '' || value === false ? null : value }) },
+  async adminWord(word, add) {
+    needAdmin()
+    const w = word.toLowerCase().replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim()
+    if (add && (w.length < 2 || w.length > 40)) throw new ApiError('validation', 'Use 2–40 letters.')
+    await write({ ['settings/words/' + w]: add ? true : null })
+  },
+  async adminSuspend(id, until) { needAdmin(); await write({ [`users/${id}/suspendedUntil`]: until }) },
+  async adminClearWarnings(id) { needAdmin(); await write({ [`users/${id}/warningCount`]: 0 }) },
+  /** Removes everything a person has posted (for spam or a compromised account). */
+  async adminRemoveAll(id) {
+    needAdmin()
+    const u = {}
+    for (const [pid, p] of entries(store.posts)) if (p.authorId === id && p.status === 'published') u[`posts/${pid}/status`] = 'removed'
+    for (const [pid, cs] of entries(store.comments)) for (const [cid, c] of entries(cs)) if (c.authorId === id && c.status === 'published') u[`comments/${pid}/${cid}/status`] = 'removed'
+    if (Object.keys(u).length) await write(u)
+    return Object.keys(u).length
+  },
 
   async stats() {
     await ready
@@ -1305,7 +1424,8 @@ const api = {
   async report({ targetType, targetId, reason, details }) {
     const me = needUser()
     const r = { targetType, targetId, reason, details: details.trim().slice(0, 1000), reporterId: me.id, createdAt: stamp(), status: 'open' }
-    if (targetType === 'comment') r.postId = findComment(targetId)?.postId || ''
+    const pid = targetType === 'comment' ? findComment(targetId)?.postId : null
+    if (pid) r.postId = pid
     // One report per person per item, so double-clicks and retries don't pile up.
     await write({ [`reports/${targetId}_${me.id}`]: r })
   },
@@ -1393,21 +1513,30 @@ const api = {
 
 /* ---------- full-size images load on demand (they can be large) ---------- */
 const imgCache = new Map()
+const imgObserver = 'IntersectionObserver' in window
+  ? new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { imgObserver.unobserve(e.target); loadImage(e.target) } }), { rootMargin: '600px 0px' })
+  : null
 function hydrateImages() {
-  $$('[data-img-id]:not([data-img-done])').forEach(async (el) => {
+  $$('[data-img-id]:not([data-img-done])').forEach((el) => {
     el.dataset.imgDone = '1'
+    if (imgObserver) imgObserver.observe(el); else loadImage(el)
+  })
+}
+async function loadImage(el) {
+  {
     const id = el.dataset.imgId
     let url = imgCache.get(id)
     if (!url) {
       try { url = (await fd.get(dbRef('images/' + id))).val()?.data; if (url) imgCache.set(id, url) } catch (e) {}
     }
     if (!url || !el.isConnected) return
+    if (imgCache.size > 60) imgCache.delete(imgCache.keys().next().value)   // keep memory in check
     const img = new Image()
     img.alt = el.dataset.alt || ''; img.decoding = 'async'
     img.onload = () => img.classList.add('loaded')
     img.src = url
     el.appendChild(img)
-  })
+  }
 }
 
 /* ==========================================================================
@@ -1423,7 +1552,7 @@ const commentIds = new Map()     // postId → array of comment ids
 const inflight = new Set()       // prefetches in progress
 let session = null               // logged-in user or null
 let routeToken = 0               // increases on each navigation; stale async work checks it
-const ui = { collapsed: new Set(), replyTo: null, commentSort: 'best', profileTab: 'posts', modTab: 'reports' }
+const ui = { collapsed: new Set(), replyTo: null, commentSort: 'best', profileTab: 'posts', modTab: 'reports', drafts: {} }
 
 const keep = (posts) => posts.map((p) => (ent.post.set(p.id, p), p.id))
 const keepComments = (cs) => cs.map((c) => (ent.comment.set(c.id, c), c.id))
@@ -1489,7 +1618,7 @@ function metaHTML(p, showBoard = true) {
   return `<div class="meta">
     ${showBoard && b ? `<a class="chip" href="#/b/${b.id}" data-pf-board="${b.id}">${b.emoji} ${esc(b.name)}</a>` : ''}
     ${p.author.id === 'deleted' ? '<span>[deleted]</span>' : `<a class="user" href="#/u/${esc(p.author.username)}">${avatar(p.author.avatarSeed, 20)}${esc(p.author.username)}</a>`}
-    ${p.author.role === 'moderator' ? '<span class="badge brand">Mod</span>' : ''}
+    ${roleBadge(p.author.role)}
     <time class="num" datetime="${p.createdAt}" title="${fullDate(p.createdAt)}">${temp ? 'posting…' : timeAgo(p.createdAt)}</time>
     ${p.status === 'flagged' ? '<span class="badge warn">Under review</span>' : ''}
   </div>`
@@ -1525,7 +1654,7 @@ function postCardHTML(p, showBoard = true) {
     <div class="vote-col">${voteHTML('post', p)}</div>
     <div class="post-main">
       ${metaHTML(p, showBoard)}
-      <h2 class="post-title"><a class="card-link" ${temp ? '' : `href="#/p/${p.id}"`} data-pf-post="${p.id}" style="view-transition-name:t-${p.id}">${esc(p.title)}</a></h2>
+      <h2 class="post-title"><a class="card-link" ${temp ? '' : `href="#/p/${p.id}"`} data-pf-post="${p.id}">${esc(p.title)}</a></h2>
       ${p.body ? `<p class="post-body clamp">${esc(p.body)}</p>` : ''}
       ${imageHTML(p)}
       <div class="post-foot"><span class="vote-inline">${voteHTML('post', p, true)}</span>${postActionsHTML(p, true)}</div>
@@ -1561,22 +1690,56 @@ function uniqueTransitionNames() {
   }
 }
 
+/**
+ * Keeps a container's children in sync with a list of {key, html} without rebuilding
+ * the ones that didn't change (so images, focus and scroll position stay put).
+ */
+function patchList(box, items) {
+  const old = new Map([...box.children].filter((el) => el.dataset.key).map((el) => [el.dataset.key, el]))
+  ;[...box.children].filter((el) => !el.dataset.key).forEach((el) => el.remove())
+  let prev = null
+  for (const { key, html } of items) {
+    let el = old.get(key)
+    if (!el || el._html !== html) {
+      const t = document.createElement('template'); t.innerHTML = html.trim()
+      const fresh = t.content.firstElementChild
+      fresh.dataset.key = key; fresh._html = html
+      if (el) el.replaceWith(fresh)
+      el = fresh
+    }
+    old.delete(key)
+    const want = prev ? prev.nextElementSibling : box.firstElementChild
+    if (want !== el) box.insertBefore(el, want)
+    prev = el
+  }
+  old.forEach((el) => el.remove())
+}
+
+const FEED_PAGE = 20
+const feedLimits = new Map()   // feed key → how many posts are shown
 async function mountFeed(el, params, { showBoard = true, empty = '<p class="big">Nothing here yet</p>' } = {}) {
   const key = feedKey(params), tok = routeToken
-  const draw = (ids, refreshing) => {
-    const posts = ids.map((id) => ent.post.get(id)).filter(Boolean)
-    el.innerHTML = (refreshing ? `<div class="refresh-pill"><span>${icon('refresh', 13)} Refreshing</span></div>` : '') +
-      (posts.length ? `<div class="stack">${posts.map((p) => postCardHTML(p, showBoard)).join('')}</div>` : `<div class="empty">${empty}</div>`)
+  const draw = (ids) => {
+    if (tok !== routeToken || !el.isConnected) return
+    const all = ids.map((id) => ent.post.get(id)).filter(Boolean)
+    if (!all.length) { setHTML(el, `<div class="empty">${empty}</div>`); return }
+    const limit = feedLimits.get(key) || FEED_PAGE, posts = all.slice(0, limit)
+    if (!$('[data-feed-list]', el)) { el.innerHTML = '<div class="stack" data-feed-list></div><div data-feed-more></div>'; el._html = null }
+    patchList($('[data-feed-list]', el), posts.map((p) => ({ key: p.id, html: postCardHTML(p, showBoard) })))
+    $('[data-feed-more]', el).innerHTML = all.length > limit
+      ? `<button class="btn btn-block" style="margin-top:14px" data-act="feed-more" data-key="${esc(key)}">Show more posts <span class="muted num">(${all.length - limit} more)</span></button>` : ''
   }
-  const cached = lists.get(key)
-  if (cached) draw(cached, true); else el.innerHTML = `<div class="stack" role="status" aria-label="Loading">${skeletonCards()}</div>`
-  try {
+  const load = async () => {
     const ids = keep(await api.listPosts(params))
-    // keep any optimistic "posting…" placeholders at the top
-    const temps = (lists.get(key) || []).filter((id) => id.startsWith('temp_'))
+    const temps = (lists.get(key) || []).filter((id) => id.startsWith('temp_'))   // keep "posting…" placeholders on top
     lists.set(key, [...temps, ...ids])
-    if (tok === routeToken && el.isConnected) { draw(lists.get(key), false); uniqueTransitionNames() }
-  } catch (e) {
+    draw(lists.get(key))
+  }
+  mountFeed.redraw = () => draw(lists.get(key) || [])
+  pageRefresh = () => { load().catch(() => {}) }
+  const cached = lists.get(key)
+  if (cached) draw(cached); else el.innerHTML = `<div class="stack" role="status" aria-label="Loading">${skeletonCards()}</div>`
+  try { await load() } catch (e) {
     if (!cached && el.isConnected) el.innerHTML = `<div class="empty">Couldn’t load posts. <button class="btn btn-sm" data-act="reload">Try again</button></div>`
   }
 }
@@ -1604,7 +1767,7 @@ function commentsTreeHTML(postId, opId) {
           <div class="comment-head">
             ${gone ? `<span class="muted">[${c.status}]</span>` : `<a href="#/u/${esc(c.author.username)}">${esc(c.author.username)}</a>`}
             ${!gone && c.authorId === opId ? '<span class="badge brand">OP</span>' : ''}
-            ${!gone && c.author.role === 'moderator' ? '<span class="badge brand">Mod</span>' : ''}
+            ${gone ? '' : roleBadge(c.author.role)}
             <time class="num muted" title="${fullDate(c.createdAt)}">${temp ? 'sending…' : timeAgo(c.createdAt)}</time>
             ${c.status === 'flagged' ? '<span class="badge warn">Under review</span>' : ''}
             ${collapsed ? `<button class="num" style="color:var(--brand);font-weight:650" data-act="collapse" data-id="${c.id}">+${plural(hidden, 'comment')} hidden</button>` : ''}
@@ -1613,7 +1776,8 @@ function commentsTreeHTML(postId, opId) {
           ${gone || temp ? '' : `<div class="comment-acts">
             ${voteHTML('comment', c, true)}
             <button class="act" data-act="reply" data-id="${c.id}">${icon('comment', 16)} Reply</button>
-            ${c.isMine
+            ${c.isMine && c.status === 'flagged' ? '<span class="small muted">Waiting for review</span>'
+              : c.isMine
               ? `<button class="act" data-act="delete-comment" data-id="${c.id}" aria-label="Delete comment">${icon('trash', 16)}</button>`
               : `<button class="act" data-act="report" data-type="comment" data-id="${c.id}" aria-label="Report comment">${icon('flag', 16)}</button>`}
           </div>`}
@@ -1632,6 +1796,7 @@ function composerHTML(postId, parentId = '', placeholder = 'Add a comment…') {
   if (!session) return `<div class="card card-pad row" style="justify-content:space-between">Log in to join the conversation.
     <a class="btn btn-primary btn-sm" href="#/login?next=${encodeURIComponent('/p/' + postId)}">Log in</a></div>`
   // data-key = idempotency key for THIS submission; it only changes after a successful send.
+  if (settings.postingPaused && !isModNow()) return `<div class="card card-pad muted">⏸️ Posting and commenting are paused right now.</div>`
   return `<form class="card composer" data-composer data-post="${postId}" data-parent="${parentId}" data-key="${uuid()}">
     <textarea rows="3" maxlength="5000" placeholder="${esc(placeholder)}" aria-label="${esc(placeholder)}"></textarea>
     <div class="composer-foot"><span><span class="desktop-only" style="gap:3px;align-items:center"><kbd>${MOD_KEY}</kbd><kbd>↵</kbd>&nbsp;to send ·&nbsp;</span>Be kind, no names</span>
@@ -1674,6 +1839,18 @@ function sortBarHTML(base, q) {
 }
 const sortParams = (q) => ({ sort: q.get('sort') || 'hot', range: q.get('t') || 'day' })
 
+/** One line for the home page: what's happening in the school day right now. */
+let homeNowTimer
+function scheduleSummary() {
+  const list = periodsSorted(); if (!list.length) return ''
+  const now = new Date(), mins = now.getHours() * 60 + now.getMinutes()
+  if (now.getDay() === 0 || now.getDay() === 6 || calendarOn(ymd(now)).some((c) => c.kind === 'holiday')) return 'No school today'
+  const cur = list.find((p) => minutesOf(p.start) <= mins && mins < minutesOf(p.end))
+  if (cur) return `${esc(cur.name)} · ${minutesOf(cur.end) - mins} min left`
+  const next = list.find((p) => minutesOf(p.start) > mins)
+  if (next) return next === list[0] ? `School starts at ${clock(next.start)}` : `Next: ${esc(next.name)} at ${clock(next.start)}`
+  return 'School’s out for today'
+}
 function pageHome(main, q) {
   api.listAnnouncements().then((list) => {
     const a = list[0], slot = $('#home-ann')
@@ -1681,23 +1858,25 @@ function pageHome(main, q) {
     if (!slot || !a || !(a.pinned || serverNow() - a.createdAt < 14 * 86400000)) return
     slot.innerHTML = announcementHTML(a, false, true)
   })
-  main.innerHTML = `<section class="hero reveal">
-      <span class="eyebrow lime">${icon('home', 14)} WWHS · Hernando County, FL</span>
-      <h1 class="hero-title">What’s <span class="pic" aria-hidden="true"></span> Happening<br><span class="accent">at WWHS.</span></h1>
-      <p class="hero-lead">Lunch takes, game recaps, homework help, events and lost &amp; found, from the students who are actually there.</p>
-      <div class="hero-actions"><a class="btn btn-primary" href="#/submit">${icon('plus', 16)} Create a post</a>${arrowLink('#/archive', 'Browse the archive', 'ne')}</div>
-      <div class="hero-strip" id="home-stats">
-        ${[['Posts', 'on the board'], ['Members', 'students & staff'], ['Comments', 'and counting'], ['Boards', 'to explore']].map(([l, s]) =>
-          `<div class="item"><span class="stat-num" style="font-size:34px" data-stat="${l.toLowerCase()}">–</span><span>${l}<small>${s}</small></span></div>`).join('')}
+  // A short greeting instead of a big banner, so posts are on screen right away.
+  const h = new Date().getHours(), part = h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'
+  main.innerHTML = `<section class="home-head reveal">
+      <div style="min-width:0">
+        <span class="eyebrow lime">${new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</span>
+        <h1 class="home-title">Good ${part},<br><span class="accent">${esc(session.username)}.</span></h1>
+        <a class="home-now" href="#/schedule" id="home-now" hidden></a>
       </div>
+      <div class="home-actions"><a class="btn btn-primary" href="#/submit">${icon('plus', 16)} Create a post</a>${arrowLink('#/archive', 'Archive', 'ne')}</div>
     </section>
+    <nav class="tool-chips reveal d1" aria-label="School tools">${TOOLS.map((t) => `<a class="tool-chip" href="#/${t.id}"><span>${t.emoji}</span>${t.title}</a>`).join('')}</nav>
     <div id="home-ann" class="reveal d1" style="margin-bottom:18px"></div>
-    <div class="reveal d1" style="margin-bottom:26px">${toolsGridHTML()}</div>
     <div class="reveal d2">${sortBarHTML('/', q)}</div><div id="feed"></div>`
-  api.stats().then((st) => {
-    const vals = { posts: st.posts, members: st.members, comments: st.comments, boards: BOARDS.length }
-    $$('[data-stat]').forEach((el) => { el.textContent = compact(vals[el.dataset.stat] ?? 0) })
-  })
+  const tok = routeToken
+  const tickNow = () => {
+    const el = $('#home-now'); if (!el || tok !== routeToken) return clearInterval(nowTimer)
+    const text = scheduleSummary(); el.hidden = !text; el.innerHTML = text ? `🕒 ${text} ${icon('chevR', 14)}` : ''
+  }
+  clearInterval(homeNowTimer); const nowTimer = homeNowTimer = setInterval(tickNow, 20000); tickNow()
   mountFeed($('#feed'), sortParams(q), { empty: `<p style="font-size:34px">🌱</p><p class="big">Nothing here yet</p><p>Be the first to start a conversation.</p><a class="btn btn-primary" style="margin-top:18px" href="#/submit">${icon('plus', 16)} Create a post</a>` })
 }
 
@@ -1741,26 +1920,39 @@ function pagePost(main, id) {
           <div class="vote-col">${live ? voteHTML('post', p) : ''}</div>
           <div class="post-main" style="gap:12px">
             ${metaHTML(p)}
-            <h1 style="font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.05;view-transition-name:t-${p.id}">${esc(p.title)}</h1>
+            <h1 style="font-size:clamp(26px,3.6vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.05">${esc(p.title)}</h1>
             ${p.body ? `<div style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px">${esc(p.body)}</div>` : ''}
             ${imageHTML(p, true)}
             <div class="post-foot">
               ${live ? `<span class="vote-inline">${voteHTML('post', p, true)}</span>` : ''}
               ${postActionsHTML(p, false)}
-              ${live ? `<span class="desktop-only small muted" style="margin-left:auto;gap:6px;align-items:center"><kbd>A</kbd> up <kbd>Z</kbd> down <kbd>R</kbd> reply</span>` : ''}
             </div>
           </div>
         </div>
       </article>`
   }
-  const drawComments = () => {
-    const p = ent.post.get(id); if (!p) return
+  const drawComments = (fromRemote = false) => {
+    const p = ent.post.get(id); if (!p || !$('#comment-list')) return
+    const replyBox = $('#comment-list form[data-composer] textarea')
+    if (fromRemote && replyBox && (replyBox.value || replyBox === document.activeElement)) { refreshPending = true; return }  // don't wipe a reply in progress
     const n = (commentIds.get(id) || []).map((x) => ent.comment.get(x)).filter((c) => c && (c.status === 'published' || c.status === 'flagged')).length
     $('#comment-count').textContent = plural(n, 'comment')
-    $('#comment-list').innerHTML = commentsTreeHTML(id, p.authorId)
-    const reply = $('#comment-list form[data-composer] textarea'); if (reply) reply.focus()
+    setHTML($('#comment-list'), commentsTreeHTML(id, p.authorId))
+    const reply = $('#comment-list form[data-composer] textarea')
+    if (reply && !fromRemote) { reply.focus(); if (ui.drafts[reply.form.dataset.post + ':' + reply.form.dataset.parent]) reply.value = ui.drafts[reply.form.dataset.post + ':' + reply.form.dataset.parent] }
   }
   pagePost.redrawComments = drawComments
+  pageRefresh = () => {
+    Promise.all([api.getPost(id), api.listComments(id)]).then(([p, cs]) => {
+      if (tok !== routeToken) return
+      const before = ent.post.get(id)
+      ent.post.set(p.id, p)
+      if (!before || before.status !== p.status) { drawPost(p); fillComposer(p) } else paintVotes('post', id)
+      const temps = (commentIds.get(id) || []).filter((x) => x.startsWith('temp_'))
+      commentIds.set(id, [...keepComments(cs), ...temps])
+      drawComments(true)
+    }).catch(() => {})
+  }
 
   main.innerHTML = `<div id="post-area"></div>
     <section id="comments" style="margin-top:18px;display:grid;gap:12px" aria-label="Comments">
@@ -1803,6 +1995,7 @@ function pagePost(main, id) {
   }).catch(() => {})
 }
 
+const draftStorageKey = () => 'wwhs-draft-' + (session?.id || 'anon')
 function pageSubmit(main, q) {
   if (!session) {
     main.innerHTML = `<div class="card" style="max-width:440px;margin:0 auto;padding:32px;text-align:center">
@@ -1811,7 +2004,11 @@ function pageSubmit(main, q) {
       <div class="row" style="justify-content:center;margin-top:18px"><a class="btn btn-primary" href="#/signup?next=/submit">Sign up</a><a class="btn" href="#/login?next=/submit">Log in</a></div></div>`
     return
   }
-  const draft = JSON.parse(localStorage.getItem('wwhs-draft') || '{}')
+  if (settings.postingPaused && !isModNow()) {
+    main.innerHTML = `<div class="empty"><p style="font-size:34px">⏸️</p><p class="big">Posting is paused</p><p>The admin has paused new posts for now. You can still read everything.</p></div>`
+    return
+  }
+  const draft = JSON.parse(localStorage.getItem(draftStorageKey()) || '{}')
   const boardId = q.get('board') || draft.boardId || ''
   const suspended = session.suspendedUntil && new Date(session.suspendedUntil) > new Date()
   main.innerHTML = `<form id="post-form" class="stack" style="max-width:720px;margin:0 auto" data-key="${uuid()}">
@@ -1859,7 +2056,7 @@ function pageSubmit(main, q) {
     const btn = $('#post-submit')
     btn.textContent = wait ? `Wait ${wait}s` : 'Post'
     btn.disabled = !!wait || !b || title.trim().length < 3 || suspended
-    localStorage.setItem('wwhs-draft', JSON.stringify({ boardId: form.board.value, title, body }))  // autosave draft
+    localStorage.setItem(draftStorageKey(), JSON.stringify({ boardId: form.board.value, title, body }))  // autosave draft
   }
   form.addEventListener('input', update)
   api.rateLimit().then((ms) => { waitUntil = Date.now() + ms; update() })
@@ -1906,7 +2103,7 @@ async function submitPost(input, key) {
     const post = await api.createPost(input, key)
     dropTemp(); ent.post.set(post.id, post)
     lists.set(targetKey, [post.id, ...(lists.get(targetKey) || []).filter((id) => id !== post.id)])
-    localStorage.removeItem('wwhs-draft')
+    localStorage.removeItem(draftStorageKey())
     const card = $(`[data-post-card="${temp.id}"]`)
     if (card) card.outerHTML = postCardHTML(post, false)
     if (post.status === 'flagged') toast('Your post is waiting for a moderator', { desc: 'Our filter flagged something. Only you can see it until it’s reviewed.', duration: 8000 })
@@ -1930,7 +2127,7 @@ async function prepareImage(file) {
     c.getContext('2d').drawImage(bmp, 0, 0, cw, ch)
     return c.toDataURL('image/jpeg', quality)
   }
-  const result = { url: draw(w, h, 0.72), thumb: draw(16, Math.max(1, Math.round(16 * h / w)), 0.5), width: w, height: h }
+  const result = { url: draw(w, h, 0.72), thumb: draw(Math.max(1, Math.round(16 * Math.min(1, w / h))), Math.max(1, Math.round(16 * Math.min(1, h / w))), 0.5), width: w, height: h }
   bmp.close?.()
   return result
 }
@@ -1941,14 +2138,28 @@ function pageSearch(main, q) {
     <form id="search-form" class="search-box" style="height:50px;margin-bottom:14px;background:var(--surface);border-color:var(--line)" role="search">
       ${icon('search', 20)}<input type="search" name="q" value="${esc(query)}" placeholder="Search posts…" aria-label="Search posts" enterkeyhint="search">
     </form>
-    ${query ? `${sortBarHTML('/search?q=' + encodeURIComponent(query), new URLSearchParams([...q].filter(([k]) => k !== 'q')))}<div id="feed"></div>`
-      : '<p class="muted" style="text-align:center;padding:40px 0">Search titles and post text across every board.</p>'}`
+    <div id="search-results"></div>`
   const input = $('#search-form input')
   if (!query || !isMobile()) { input.focus(); input.setSelectionRange(query.length, query.length) }
+  const show = (text) => {
+    const extra = new URLSearchParams([...q].filter(([k]) => k !== 'q'))
+    $('#search-results').innerHTML = text
+      ? `${sortBarHTML('/search?q=' + encodeURIComponent(text), extra)}<div id="feed"></div>`
+      : '<p class="muted" style="text-align:center;padding:40px 0">Search titles and post text across every board.</p>'
+    if (text) mountFeed($('#feed'), { query: text, ...sortParams(q), range: q.get('sort') === 'top' ? q.get('t') || 'day' : 'all' }, { empty: `No posts match “${esc(text)}”.` })
+  }
+  const tok = routeToken
   let t
-  input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => go('/search?q=' + encodeURIComponent(input.value.trim()), true), 400) })
-  $('#search-form').addEventListener('submit', (e) => { e.preventDefault(); go('/search?q=' + encodeURIComponent(input.value.trim()), true) })
-  if (query) mountFeed($('#feed'), { query, ...sortParams(q), range: q.get('sort') === 'top' ? q.get('t') || 'day' : 'all' }, { empty: `No posts match “${esc(query)}”.` })
+  const update = () => {
+    clearTimeout(t)
+    if (tok !== routeToken) return                 // you already left the page
+    const text = input.value.trim(), h = '#/search' + (text ? '?q=' + encodeURIComponent(text) : '')
+    if (h !== location.hash) { history.replaceState(null, '', h); lastPath = '/search' }
+    show(text)
+  }
+  input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(update, 350) })
+  $('#search-form').addEventListener('submit', (e) => { e.preventDefault(); update(); input.blur() })
+  show(query)
 }
 
 function pageProfile(main, username) {
@@ -1964,11 +2175,11 @@ function pageProfile(main, username) {
   api.getUser(username).then((u) => {
     if (tok !== routeToken) return
     $('#profile-head').innerHTML = `${avatar(u.avatarSeed, 72)}
-      <div style="flex:1;min-width:200px"><h1 class="page-title row" style="font-size:30px">${esc(u.username)} ${u.role === 'moderator' ? '<span class="badge brand">Mod</span>' : ''}</h1>
+      <div style="flex:1;min-width:200px"><h1 class="page-title row" style="font-size:30px">${esc(u.username)} ${roleBadge(u.role)}</h1>
       <p class="muted">Joined ${new Date(u.createdAt).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}</p>
       <div class="row" style="margin-top:12px">
         ${isMe ? `<a class="btn btn-sm" href="#/settings">${icon('gear', 16)} Settings</a>` : ''}
-        ${session?.role === 'moderator' && !isMe ? `<button class="btn btn-sm" data-act="set-role" data-user="${esc(u.username)}" data-role="${u.role === 'moderator' ? 'student' : 'moderator'}">${icon('shield', 16)} ${u.role === 'moderator' ? 'Remove moderator' : 'Make moderator'}</button>` : ''}
+        ${isAdminNow() && !isMe && u.role !== 'admin' ? `<button class="btn btn-sm" data-act="set-role" data-user="${esc(u.username)}" data-role="${u.role === 'moderator' ? 'student' : 'moderator'}">${icon('shield', 16)} ${u.role === 'moderator' ? 'Remove moderator' : 'Make moderator'}</button>` : ''}
       </div></div>
       <div class="stat-ring"><span>Karma</span><strong class="num">${compact(u.karma)}</strong></div>`
   }).catch(() => { if (tok === routeToken) main.innerHTML = '<div class="empty">User not found.</div>' })
@@ -2027,7 +2238,7 @@ const calendarOn = (day) => portalList('calendar').filter((c) => c.date <= day &
 /** Header used by every tool page. */
 const toolHead = (eyebrow, first, accent) => `<div class="page-head reveal"><div><span class="eyebrow">${eyebrow}</span>
   <h1 class="page-title" style="margin-top:14px">${first}<br><span class="accent">${accent}</span></h1></div></div>`
-const isMod = () => session?.role === 'moderator'
+const isMod = () => isStaff(session?.role)
 /** Wires a moderator "add" form: collects named fields, validates, saves, resets. */
 function bindPortalForm(form, kind, collect) {
   form.addEventListener('submit', async (e) => {
@@ -2206,7 +2417,7 @@ function pagePhotos(main) {
 
 /** Announcements: newest first, pinned on top. Moderators get a form to post new ones. */
 function pageAnnouncements(main) {
-  const tok = routeToken, mod = session?.role === 'moderator'
+  const tok = routeToken, mod = isStaff(session?.role)
   main.innerHTML = `<div class="page-head reveal"><div><span class="eyebrow">From the WWHS Hub team</span>
       <h1 class="page-title" style="margin-top:14px">School<br><span class="accent">Announcements.</span></h1></div></div>
     ${mod ? `<form id="ann-form" class="card composer" style="margin-bottom:18px">
@@ -2297,7 +2508,8 @@ function pageRules(main) {
 
 /** Log in, sign up, reset password, and the "pick a username" step after creating an account. */
 function pageAuth(main, mode, q) {
-  const next = q.get('next') || '/'
+  let next = q.get('next') || '/'
+  if (!next.startsWith('/') || /^\/(login|signup|reset)/.test(next)) next = '/'
   const needsProfile = !!authUser && !session          // signed in, but no username yet
   if (session) return go(next, true)
   if (needsProfile) mode = 'profile'
@@ -2311,14 +2523,18 @@ function pageAuth(main, mode, q) {
       <span class="small muted" id="name-hint" style="font-weight:400">This is all anyone sees. Don’t use your real name.</span></label>`
   const emailField = `<label class="field"><span>Email</span>
       <input class="input" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required></label>`
+  const loginField = `<label class="field"><span>Username</span>
+      <input class="input" name="login" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>`
   const passwordField = (auto) => `<label class="field"><span>Password</span>
       <input class="input" type="password" name="password" autocomplete="${auto}" minlength="6" required></label>`
   const fields = {
-    signup: usernameField + emailField + passwordField('new-password') +
-      `<p class="banner small" id="signup-note">🎨 You’ll get an auto-generated avatar. Your email stays private: only your username is shown.</p>`,
-    login: emailField + passwordField('current-password') +
+    signup: usernameField + passwordField('new-password') +
+      `<label class="field"><span>Type the password again</span><input class="input" type="password" name="password2" autocomplete="new-password" minlength="6" required></label>
+      <p class="banner small" id="signup-note">🔒 No email needed. Pick a password you’ll remember: there’s no way to reset it.</p>`,
+    login: loginField + passwordField('current-password') +
       `<a href="#/reset" class="small" style="color:var(--brand);font-weight:650;justify-self:start;padding:6px 0">Forgot password?</a>`,
-    reset: `<p class="muted">We’ll email you a link to choose a new password.</p>` + emailField,
+    reset: `<p class="muted">Accounts here only use a username, so there’s no email to send a reset link to. You can make a new account any time.</p>
+      <p class="muted small">Signed up with an email a while ago? Enter it below and we’ll send a reset link.</p>` + emailField,
     profile: `<p class="muted">You’re signed in. One last step: pick the name people will see.</p>` + usernameField,
   }
   const submitLabel = { signup: 'Create account', login: 'Log in', reset: 'Send reset link', profile: 'Continue' }[mode]
@@ -2340,9 +2556,6 @@ function pageAuth(main, mode, q) {
 
   const form = $('#auth-form'), btn = form.querySelector('[type=submit]')
   form.querySelector('input').focus()
-  if (mode === 'signup') api.isFirstAccount().then((first) => {
-    if (first && $('#signup-note')) $('#signup-note').insertAdjacentHTML('beforeend', '<br><strong>You’re the first one here, so your account will be the moderator.</strong>')
-  })
 
   // Live username check: format first, then whether it's taken.
   const nameInput = form.username
@@ -2367,8 +2580,11 @@ function pageAuth(main, mode, q) {
     e.preventDefault()
     if (btn.disabled) return
     const email = form.email?.value.trim(), password = form.password?.value, username = nameInput?.value.trim()
+    const login = form.login?.value.trim()
     if (form.email && !/^\S+@\S+\.\S+$/.test(email)) return toast.error('Enter your email address.')
+    if (form.login && !login) return toast.error('Enter your username.')
     if (form.password && password.length < 6) return toast.error('Passwords need at least 6 characters.')
+    if (form.password2 && form.password2.value !== password) return toast.error('The two passwords don’t match.')
     if (nameInput) { const err = validateUsername(username); if (err) return toast.error(err) }
     btn.disabled = true; authBusy = true; const label = btn.textContent; btn.textContent = 'One moment…'
     try {
@@ -2377,8 +2593,8 @@ function pageAuth(main, mode, q) {
         toast.ok('Check your email for a reset link.', { desc: 'It can take a minute. Check spam too.' })
         return go('/login')
       }
-      if (mode === 'login') await api.signIn(email, password)
-      if (mode === 'signup') await api.signUp({ email, password, username })
+      if (mode === 'login') await api.signIn(login, password)
+      if (mode === 'signup') await api.signUp({ password, username })
       if (mode === 'profile') await api.createProfile(username)
       await whenSession()
       toast.ok(mode === 'login' ? `Welcome back, ${session.username}` : `Welcome to WWHS Hub, ${session.username}!`)
@@ -2443,25 +2659,53 @@ function setSession() {
 }
 let booted = false
 let authBusy = false   // true while the auth form is submitting
-/** Re-render when someone else's change arrives, without interrupting what you're doing. */
+/** True while the person is typing or has a menu/sheet open, so we must not rebuild the page under them. */
+function isBusy() {
+  const path = location.hash.slice(1).split('?')[0] || '/'
+  const typing = $$('#main textarea, #main input:not([type=radio]):not([type=checkbox]):not([type=file]), #main select').some((el) => (el.value && el.type !== 'search' && el.tagName !== 'SELECT') || el === document.activeElement)
+  return typing || !!$('#sheet-root.open, #cmdk-root.open, .menu-wrap > .menu') || /^\/(submit|login|signup|reset|settings)/.test(path)
+}
+/** Shows a notice when the connection drops (school Wi-Fi), after a short grace period. */
+let offline = false
+function watchConnection() {
+  let timer, everConnected = false
+  fd.onValue(fd.ref(fdb, '.info/connected'), (snap) => {
+    clearTimeout(timer)
+    if (snap.val()) { everConnected = true; if (offline) { offline = false; renderChrome() } }
+    else timer = setTimeout(() => { offline = true; renderChrome() }, everConnected ? 2500 : 8000)
+  })
+}
+/** Pages that can update themselves in place register a function here (reset on every navigation). */
+let pageRefresh = null
+let refreshPending = false
+/** Someone else changed something: update what's on screen without interrupting what you're doing. */
 function softRefresh() {
+  const wasMod = isModNow(), hadSession = !!session
   setSession(); syncModListeners()
   if (!booted) return
+  renderChrome()
+  const roleChanged = wasMod !== isModNow() || hadSession !== !!session
+  if (pageRefresh && !roleChanged) { pageRefresh(); return }
+  if (isBusy()) { refreshPending = true; return }   // try again once they're done
+  refreshPending = false
   lists.clear(); commentIds.clear()
-  const path = location.hash.slice(1).split('?')[0] || '/'
-  const typing = $$('#main textarea, #main input:not([type=radio]):not([type=checkbox]):not([type=file])').some((el) => el.value || el === document.activeElement)
-  const busy = typing || $('#sheet-root.open, #cmdk-root.open, .menu-wrap > .menu') || /^\/(submit|login|signup|reset|settings)/.test(path)
-  const searching = document.activeElement?.matches?.('[data-global-search]')
-  if (!busy) render({ soft: true })
-  else if (!searching) renderChrome()
+  render({ soft: true })
 }
+// Catch up on changes we skipped while the person was typing.
+document.addEventListener('focusout', () => setTimeout(() => { if (refreshPending && !isBusy()) softRefresh() }, 250))
+document.addEventListener('wwhs:sheet-closed', () => { if (refreshPending) softRefresh() })
 function onAuthChange(user) {
   detach()
   authUser = user
   session = null
-  lists.clear(); commentIds.clear(); ent.post.clear(); ent.comment.clear()
+  lists.clear(); commentIds.clear(); ent.post.clear(); ent.comment.clear(); imgCache.clear(); feedLimits.clear()
+  ui.drafts = {}; ui.replyTo = null
   ready = user ? attach(user.uid) : Promise.resolve()
-  ready.then(() => { setSession(); booted = true; if (!authBusy) render() })
+  ready.then(async () => {
+    const name = user?.email?.endsWith('@' + LOGIN_DOMAIN) ? user.email.split('@')[0] : null
+    if (user && name && !meRaw()) { try { await api.createProfile(name) } catch (e) { console.warn(e.message) } }
+    setSession(); booted = true; if (!authBusy) render()
+  })
 }
 
 function pageSettings(main) {
@@ -2473,7 +2717,7 @@ function pageSettings(main) {
         `<button data-act="set-theme" data-theme="${t}" class="${theme === t ? 'on' : ''}" role="radio" aria-checked="${theme === t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>
     </section>
     ${session ? `<section class="card card-pad stack"><h2 style="font-size:16px">Account</h2>
-      <p class="muted">Signed in as <strong style="color:var(--ink)">@${esc(session.username)}</strong>${session.role === 'moderator' ? ' (moderator)' : ''}.<br><span class="small">Login email (private): ${esc(authUser?.email || '')}</span></p>
+      <p class="muted">Signed in as <strong style="color:var(--ink)">@${esc(session.username)}</strong>${session.role === 'admin' ? ' (admin)' : session.role === 'moderator' ? ' (moderator)' : ''}.${authUser?.email && !authUser.email.endsWith('@' + LOGIN_DOMAIN) ? `<br><span class="small">Login email (private): ${esc(authUser.email)}</span>` : ''}</p>
       <div class="row"><a class="btn" href="#/u/${esc(session.username)}">View profile</a><button class="btn" data-act="sign-out">${icon('logout', 18)} Sign out</button></div></section>` : ''}
     </div>`
 }
@@ -2489,7 +2733,7 @@ const WARN_TEXT = {
 }
 
 function pageMod(main) {
-  if (session?.role !== 'moderator') {
+  if (!isStaff(session?.role)) {
     main.innerHTML = `<div class="empty">${icon('shield', 30)}<br><strong style="color:var(--ink)">Moderators only</strong><br>Ask a moderator to give you access from your profile.</div>`
     return
   }
@@ -2532,15 +2776,131 @@ function pageMod(main) {
         <button class="btn btn-danger btn-sm" data-act="mod-flag" data-kind="${x.kind}" data-id="${x.id}" data-approve="">Remove</button></div></div>`).join('')}</div>` : empty('Nothing held by the filter')),
     images: () => api.modImages().then((ps) => ps.length ? `<div class="grid-2">${ps.map((p) => `
       <div class="card card-pad stack" data-mod-item="${p.id}">
-        <div class="img-wrap" style="aspect-ratio:${p.image.width}/${p.image.height};max-height:260px;background-image:url('${p.image.thumb}')"><img src="${p.image.url}" alt="${esc(p.title)}" onload="this.classList.add('loaded')"></div>
+        <div class="img-wrap" style="aspect-ratio:${p.image.width}/${p.image.height};max-height:260px;background-image:url('${p.image.thumb}')"><img src="${p.image.url}" alt="${esc(p.title)}" class="loaded"></div>
         <div><strong>${esc(p.title)}</strong><p class="small muted num">${esc(p.author.username)} · ${timeAgo(p.createdAt)}</p></div>
         <p class="small muted">Reject if it shows identifiable students without consent, fights, or anything off-limits.</p>
         <div class="row"><button class="btn btn-primary btn-sm" data-act="mod-image" data-id="${p.id}" data-approve="1">Approve</button>
         <button class="btn btn-danger btn-sm" data-act="mod-image" data-id="${p.id}" data-approve="">Reject</button></div></div>`).join('')}</div>` : empty('No images waiting')),
   }
-  tabs()
-  load[ui.modTab]().then((html) => { if (tok === routeToken) body.innerHTML = html })
+  const fill = () => load[ui.modTab]().then((html) => { if (tok === routeToken) setHTML(body, html) })
+  tabs(); fill()
   pageMod.refreshCounts = () => { tabs(); renderChrome() }
+  // Remote change: refresh the counts, and the list only if you're not in the middle of something.
+  pageRefresh = () => { tabs(); if (!isBusy()) fill(); else refreshPending = true }
+}
+
+function pageAdmin(main) {
+  if (!isAdminNow()) {
+    main.innerHTML = `<div class="empty">${icon('shield', 30)}<br><strong style="color:var(--ink)">Admin only</strong><br>This page is for the site admin.</div>`
+    return
+  }
+  const tok = routeToken
+  main.innerHTML = `<div class="page-head reveal"><div><span class="eyebrow">Signed in as @${esc(session.username)}</span>
+      <h1 class="page-title" style="margin-top:14px">Admin<br><span class="accent">Panel.</span></h1></div></div>
+    <div class="admin-stats reveal d1" id="admin-stats"></div>
+    <div class="admin-grid reveal d2">
+      <section class="card card-pad stack" aria-labelledby="act-h"><h2 id="act-h" class="admin-h">Activity <span class="muted small">last 14 days</span></h2><div id="admin-chart"></div></section>
+      <section class="card card-pad stack" aria-labelledby="site-h"><h2 id="site-h" class="admin-h">Site controls</h2><div id="admin-controls"></div></section>
+    </div>
+    <section class="card card-pad stack reveal d3" style="margin-top:16px" aria-labelledby="people-h">
+      <div class="row" style="justify-content:space-between"><h2 id="people-h" class="admin-h">People</h2>
+        <div class="seg" role="radiogroup" aria-label="Filter people" id="people-filter">${[['all', 'Everyone'], ['staff', 'Moderators'], ['paused', 'Paused']].map(([k, l]) =>
+          `<button data-act="admin-filter" data-f="${k}" class="${(ui.adminFilter || 'all') === k ? 'on' : ''}" role="radio" aria-checked="${(ui.adminFilter || 'all') === k}">${l}</button>`).join('')}</div></div>
+      <label class="search-box" style="height:46px">${icon('search', 18)}<input id="people-q" placeholder="Find a username" aria-label="Find a username" autocomplete="off"></label>
+      <div id="admin-people"></div>
+    </section>`
+
+  const drawStats = async () => {
+    const [st, c, users] = await Promise.all([api.stats(), api.modCounts(), api.adminUsers()])
+    if (tok !== routeToken) return
+    const cards = [
+      ['Members', st.members, '#admin-people'], ['Moderators', users.filter((u) => isStaff(u.role)).length, ''],
+      ['Posts', st.posts, '#/archive'], ['Comments', st.comments, ''],
+      ['Open reports', c.reports, '#/mod'], ['Waiting for review', c.flagged + c.images, '#/mod'],
+    ]
+    setHTML($('#admin-stats'), cards.map(([l, n, href]) => `<${href ? `a href="${href.startsWith('#/') ? href : '#/admin'}"` : 'div'} class="card admin-stat"><span class="stat-num num">${compact(n)}</span><span>${l}</span></${href ? 'a' : 'div'}>`).join(''))
+  }
+  const drawChart = async () => {
+    const days = await api.adminActivity(14); if (tok !== routeToken) return
+    const max = Math.max(1, ...days.map((d) => d.posts + d.comments))
+    setHTML($('#admin-chart'), `<div class="bars" role="img" aria-label="Posts and comments per day">${days.map((d) => {
+      const label = d.day.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+      return `<div class="bar" title="${label}: ${d.posts} posts, ${d.comments} comments">
+        <span class="b-c" style="height:${(d.comments / max) * 100}%"></span><span class="b-p" style="height:${(d.posts / max) * 100}%"></span>
+        <small>${d.day.getDate()}</small></div>`
+    }).join('')}</div>
+    <p class="small muted row" style="gap:14px"><span class="key p"></span> Posts <span class="key c"></span> Comments</p>`)
+  }
+  let controlsStale = false
+  const drawControls = (force = false) => {
+    if (!force && $('#admin-controls').contains(document.activeElement)) { controlsStale = true; return }   // don't redraw under the cursor
+    controlsStale = false
+    const words = Object.keys(settings.words || {}).sort()
+    setHTML($('#admin-controls'), `
+      <div class="admin-row"><div><strong>Pause posting</strong><p class="small muted">Stops new posts and comments from everyone except moderators. Use it if something is getting out of hand.</p></div>
+        <button class="switch ${settings.postingPaused ? 'on' : ''}" role="switch" aria-checked="${!!settings.postingPaused}" aria-label="Pause posting" data-act="admin-pause"><span></span></button></div>
+      <form class="stack" id="banner-form" style="gap:8px"><strong>Site banner</strong>
+        <p class="small muted" style="margin-top:-6px">Shows across the top of every page, for everyone.</p>
+        <div class="row" style="flex-wrap:nowrap"><input class="input" name="banner" maxlength="200" placeholder="e.g. No school Friday — enjoy the long weekend!" value="${esc(settings.banner || '')}">
+        <button class="btn btn-primary btn-sm" type="submit">Save</button>${settings.banner ? '<button class="btn btn-sm" type="button" data-act="admin-banner-clear">Clear</button>' : ''}</div></form>
+      <form class="stack" id="word-form" style="gap:8px"><strong>Extra blocked words</strong>
+        <p class="small muted" style="margin-top:-6px">Posts and comments with these are held for a moderator, on top of the built-in list.</p>
+        <div class="row" style="gap:6px">${words.length ? words.map((w) => `<span class="chip">${esc(w)}<button type="button" class="chip-x" data-act="admin-word-del" data-w="${esc(w)}" aria-label="Remove ${esc(w)}">×</button></span>`).join('') : '<span class="small muted">None yet.</span>'}</div>
+        <div class="row" style="flex-wrap:nowrap"><input class="input" name="word" maxlength="40" placeholder="Add a word or phrase"><button class="btn btn-sm" type="submit">Add</button></div></form>`)
+    $('#banner-form').addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const v = e.target.banner.value.trim()
+      try { await api.adminSetting('banner', v); toast.ok(v ? 'Banner is live' : 'Banner removed'); drawControls(true) } catch (err) { toast.error(err.message) }
+    })
+    $('#word-form').addEventListener('submit', async (e) => {
+      e.preventDefault()
+      try { await api.adminWord(e.target.word.value, true); toast.ok('Word added'); drawControls(true); $('#word-form input[name=word]')?.focus() } catch (err) { toast.error(err.message) }
+    })
+  }
+  const drawPeople = async () => {
+    const users = await api.adminUsers(); if (tok !== routeToken) return
+    const q = ($('#people-q')?.value || '').trim().toLowerCase(), f = ui.adminFilter || 'all'
+    const list = users.filter((u) => (!q || u.username.includes(q)) && (f === 'all' || (f === 'staff' && isStaff(u.role)) || (f === 'paused' && u.suspendedUntil)))
+    setHTML($('#admin-people'), list.length ? `<div class="people">${list.slice(0, 200).map((u) => `<div class="person" data-user="${u.id}">
+        <a class="row" style="gap:10px;flex-wrap:nowrap;min-width:0" href="#/u/${esc(u.username)}">${avatar(u.avatarSeed, 34)}
+          <span style="min-width:0"><strong>${esc(u.username)}</strong> ${roleBadge(u.role)}<br>
+          <span class="small muted num">Joined ${new Date(u.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })} · ${plural(u.posts, 'post')} · ${plural(u.comments, 'comment')}${u.warnings ? ` · <span style="color:var(--warn-ink)">${plural(u.warnings, 'warning')}</span>` : ''}</span>
+          ${u.suspendedUntil ? `<br><span class="small" style="color:var(--danger);font-weight:650">Paused until ${u.suspendedUntil > Date.now() + 5 * 365 * 86400000 ? 'further notice' : fullDate(u.suspendedUntil)}</span>` : ''}</span></a>
+        ${u.role === 'admin' ? '<span class="small muted">You</span>' : `<select class="input admin-act" data-act-select data-id="${u.id}" data-name="${esc(u.username)}" aria-label="Actions for ${esc(u.username)}">
+          <option value="">Actions…</option>
+          <option value="role">${u.role === 'moderator' ? 'Remove moderator' : 'Make moderator'}</option>
+          <option value="s1">Pause posting for 1 day</option><option value="s7">Pause posting for 7 days</option><option value="ban">Pause posting indefinitely (ban)</option>
+          ${u.suspendedUntil ? '<option value="lift">Let them post again</option>' : ''}
+          ${u.warnings ? '<option value="clear">Clear warnings</option>' : ''}
+          <option value="wipe">Remove everything they posted</option></select>`}
+      </div>`).join('')}</div>${list.length > 200 ? `<p class="small muted">Showing 200 of ${list.length}. Search to narrow it down.</p>` : ''}`
+      : '<p class="muted" style="padding:16px 0">No one matches.</p>')
+  }
+  $('#people-q').addEventListener('input', () => drawPeople())
+  $('#admin-people').addEventListener('change', async (e) => {
+    const sel = e.target.closest('[data-act-select]'); if (!sel || !sel.value) return
+    const { id, name } = sel.dataset, v = sel.value; sel.value = ''
+    const day = 86400000
+    try {
+      if (v === 'role') {
+        const toMod = store.users[id]?.role !== 'moderator'
+        await api.setRole(name, toMod ? 'moderator' : 'student'); toast.ok(toMod ? `${name} is now a moderator` : `${name} is no longer a moderator`)
+      } else if (v === 's1' || v === 's7' || v === 'ban') {
+        await api.adminSuspend(id, serverNow() + (v === 's1' ? day : v === 's7' ? 7 * day : 100 * 365 * day))
+        toast.ok(`${name} can’t post ${v === 'ban' ? 'until you lift it' : v === 's1' ? 'for a day' : 'for a week'}`)
+      } else if (v === 'lift') { await api.adminSuspend(id, null); toast.ok(`${name} can post again`) }
+      else if (v === 'clear') { await api.adminClearWarnings(id); toast.ok('Warnings cleared') }
+      else if (v === 'wipe') {
+        if (!confirm(`Remove every post and comment by ${name}? Moderators can still see them in the database, but nobody else will.`)) return
+        const n = await api.adminRemoveAll(id); toast.ok(n ? `Removed ${plural(n, 'item')}` : 'They haven’t posted anything')
+      }
+    } catch (err) { toast.error(err.message) }
+    drawPeople(); drawStats()
+  })
+  $('#admin-controls').addEventListener('focusout', () => setTimeout(() => { if (controlsStale && !$('#admin-controls').contains(document.activeElement)) drawControls() }, 200))
+  drawStats(); drawChart(); drawControls(); drawPeople()
+  pageAdmin.redrawPeople = drawPeople; pageAdmin.redrawControls = () => drawControls(true)
+  pageRefresh = () => { drawStats(); drawChart(); drawControls(); if (!$('#admin-people').contains(document.activeElement)) drawPeople() }
 }
 
 function pageNotFound(main) {
@@ -2550,13 +2910,19 @@ function pageNotFound(main) {
 /* ==========================================================================
    8. UI PIECES: chrome (header/sidebars/tab bar), toasts, sheets, menus
    ========================================================================== */
+/** Sets innerHTML only if it changed, so live updates don't flicker or reset what you're doing. */
+function setHTML(el, html) {
+  if (!el || el._html === html) return false
+  el.innerHTML = html; el._html = html
+  return true
+}
 async function renderChrome() {
   const path = location.hash.slice(1).split('?')[0] || '/'
   const counts = await api.modCounts()
   const modTotal = counts ? counts.reports + counts.flagged + counts.images : 0
   const dark = document.documentElement.classList.contains('dark')
 
-  $('#header').innerHTML = `
+  const headerHTML = `
     <a class="logo" href="#/">
       <span class="logo-mark"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13C12 8 8.5 5 4 5c0 4.5 3 8 8 8z"/><path d="M12 11c0-4 3-7 8-7 0 4.5-3 7-8 7z"/></svg></span>
       <span class="logo-text">WWHS<span>Hub</span><small>Student board</small></span></a>
@@ -2572,48 +2938,59 @@ async function renderChrome() {
       ${session ? `<a class="avatar-link desktop-only" href="#/u/${esc(session.username)}" aria-label="Your profile">${avatar(session.avatarSeed, 34)}</a>`
         : '<a class="btn desktop-only" href="#/login">Log in</a>'}
     </div>`
+  const typingInHeader = document.activeElement?.matches?.('[data-global-search]')
+  if (!typingInHeader && setHTML($('#header'), headerHTML)) {
+    const hs = $('#header-search')
+    hs.addEventListener('submit', (e) => { e.preventDefault(); go('/search?q=' + encodeURIComponent(hs.q.value.trim())) })
+    hs.q.addEventListener('keydown', (e) => { if (e.key === 'Escape') hs.q.blur() })
+  }
   const hs = $('#header-search')
-  hs.q.value = path === '/search' ? new URLSearchParams(location.hash.split('?')[1]).get('q') || '' : ''
-  hs.addEventListener('submit', (e) => { e.preventDefault(); go('/search?q=' + encodeURIComponent(hs.q.value.trim())) })
-  hs.q.addEventListener('keydown', (e) => { if (e.key === 'Escape') hs.q.blur() })
+  if (hs && !typingInHeader) hs.q.value = path === '/search' ? new URLSearchParams(location.hash.split('?')[1]).get('q') || '' : ''
 
   const nav = (href, label, ic, extra = '') => `<a class="nav-link ${path === href ? 'active' : ''}" href="#${href}">${ic}<span>${label}</span>${extra}</a>`
-  $('#side-left').innerHTML = `<nav aria-label="Boards">
+  setHTML($('#side-left'), `<nav aria-label="Boards">
     ${nav('/', 'Home', icon('home', 18))}${nav('/search', 'Search', icon('search', 18), '<kbd>/</kbd>')}${nav('/announcements', 'Announcements', icon('megaphone', 18))}${nav('/archive', 'Archive', icon('archive', 18))}${nav('/rules', 'Rules', icon('book', 18))}
+    ${isAdminNow() ? nav('/admin', 'Admin panel', icon('gear', 18)) : ''}
     <div class="side-label">Tools</div>
     ${TOOLS.map((t) => `<a class="nav-link ${path === '/' + t.id ? 'active' : ''}" href="#/${t.id}"><span class="emoji">${t.emoji}</span><span>${t.title}</span></a>`).join('')}
     <div class="side-label">Boards</div>
     ${BOARDS.map((b) => `<a class="nav-link ${path === '/b/' + b.id ? 'active' : ''}" href="#/b/${b.id}" data-pf-board="${b.id}"><span class="emoji">${b.emoji}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(b.name)}</span></a>`).join('')}
     <a class="btn btn-primary btn-block" style="margin-top:16px" href="#/submit">${icon('plus', 18)} Create post <kbd>C</kbd></a>
-  </nav>`
+  </nav>`)
 
-  $('#side-right').innerHTML = `${counts ? `<a class="card card-pad row" href="#/mod" style="justify-content:space-between"><span class="row">${icon('shield')} <strong>Mod queue</strong></span><span class="count-dot num" style="position:static">${modTotal}</span></a>` : ''}
+  setHTML($('#side-right'), `${counts ? `<a class="card card-pad row" href="#/mod" style="justify-content:space-between"><span class="row">${icon('shield')} <strong>Mod queue</strong></span><span class="count-dot num" style="position:static">${modTotal}</span></a>` : ''}
     ${rulesCardHTML()}
     ${session ? '' : '<!--'}<section class="card card-pad"><h2 style="font-size:14px;margin-bottom:6px">🔥 Top today</h2><div id="top-today">${'<div class="skel" style="height:38px;margin:8px 0"></div>'.repeat(4)}</div></section>${session ? '' : '-->'}
-    <p class="small muted" style="padding:0 4px">WWHS Hub is student-run and moderated. Usernames only, no real names. Need help? Talk to a counselor or trusted adult.</p>`
+    <p class="small muted" style="padding:0 4px">WWHS Hub is student-run and moderated. Usernames only, no real names. Need help? Talk to a counselor or trusted adult.</p>`)
   if (session) api.listPosts({ sort: 'top', range: 'day' }).then((ps) => {
     const el = $('#top-today'); if (!el) return
-    el.innerHTML = ps.length ? ps.slice(0, 5).map((p, i) => `<a class="top-link" href="#/p/${p.id}" data-pf-post="${p.id}">
+    setHTML(el, ps.length ? ps.slice(0, 5).map((p, i) => `<a class="top-link" href="#/p/${p.id}" data-pf-post="${p.id}">
       <span class="num muted" style="font-weight:800;width:14px">${i + 1}</span>
       <span style="min-width:0"><span class="clamp" style="-webkit-line-clamp:2;font-size:13px;font-weight:650;line-height:1.35">${esc(p.title)}</span>
-      <span class="small muted num">${plural(p.score, 'point')} · ${plural(p.commentCount, 'comment')}</span></span></a>`).join('') : '<p class="small muted">Nothing yet today.</p>'
+      <span class="small muted num">${plural(p.score, 'point')} · ${plural(p.commentCount, 'comment')}</span></span></a>`).join('') : '<p class="small muted">Nothing yet today.</p>')
   })
 
-  $('#site-foot').innerHTML = `<div class="dots"><span>© ${new Date().getFullYear()} WWHS Hub</span><span class="dot"></span><span>Student-run</span><span class="dot"></span><span>Moderated</span><span class="dot"></span><span>Hernando County, Florida</span></div>
-    <button class="arrow-link" data-act="to-top">Back to top <span class="circ">${icon('up', 16)}</span></button>`
+  setHTML($('#site-banner'), [
+    settings.banner ? `<div class="site-banner">${icon('megaphone', 16)}<span>${esc(settings.banner)}</span></div>` : '',
+    settings.postingPaused ? `<div class="site-banner paused">⏸️<span>Posting is paused right now.${isModNow() ? ' (Moderators can still post.)' : ''}</span></div>` : '',
+    offline ? `<div class="site-banner offline">${icon('alert', 16)}<span>You’re offline. Anything you post will send when you’re back online.</span></div>` : '',
+  ].join(''))
+  setHTML($('#site-foot'), `<div class="dots"><span>© ${new Date().getFullYear()} WWHS Hub</span><span class="dot"></span><span>Student-run</span><span class="dot"></span><span>Moderated</span><span class="dot"></span><span>Hernando County, Florida</span></div>
+    <button class="arrow-link" data-act="to-top">Back to top <span class="circ">${icon('up', 16)}</span></button>`)
 
   const tab = (href, label, ic, match) => `<a href="#${href}" class="${match ? 'active' : ''}" aria-label="${label}">${ic}<span>${label}</span></a>`
-  $('#tabbar').innerHTML = tab('/', 'Explore', icon('home', 22), path === '/') + tab('/boards', 'Boards', icon('grid', 22), path === '/boards' || path.startsWith('/b/')) +
+  setHTML($('#tabbar'), tab('/', 'Explore', icon('home', 22), path === '/') + tab('/boards', 'Boards', icon('grid', 22), path === '/boards' || path.startsWith('/b/')) +
     `<a href="#/submit" class="${path === '/submit' ? 'active' : ''}" aria-label="Create post"><span class="plus-dot">${icon('plus', 22)}</span></a>` +
     tab('/search', 'Search', icon('search', 22), path === '/search') +
-    (session ? tab('/u/' + session.username, 'Me', avatar(session.avatarSeed, 22), path.startsWith('/u/' + session.username)) : tab('/login', 'Log in', icon('user', 22), path === '/login'))
+    (session ? tab('/u/' + session.username, 'Me', avatar(session.avatarSeed, 22), path.startsWith('/u/' + session.username)) : tab('/login', 'Log in', icon('user', 22), path === '/login')))
 
   // Moderator warnings appear at the top of the page until acknowledged.
   const warnings = await api.myWarnings()
+  if ($('#warn-slot') && $('#warn-slot').dataset.id === warnings[0]?.id) return   // already showing this one
   $('#warn-slot')?.remove()
   if (warnings.length) {
     const w = warnings[0]
-    $('#main').insertAdjacentHTML('afterbegin', `<div id="warn-slot" class="warn-box" role="alert" style="margin-bottom:14px">${icon('alert', 20)}
+    $('#main').insertAdjacentHTML('afterbegin', `<div id="warn-slot" data-id="${w.id}" class="warn-box" role="alert" style="margin-bottom:14px">${icon('alert', 20)}
       <div style="flex:1"><strong>A moderator sent you a warning</strong><br>${esc(w.reason)}${session?.suspendedUntil && new Date(session.suspendedUntil) > new Date() ? `<br><strong>Posting is paused until ${fullDate(session.suspendedUntil)}.</strong>` : ''}</div>
       <button class="btn btn-sm" data-act="ack-warning" data-id="${w.id}">Got it</button></div>`)
   }
@@ -2686,6 +3063,7 @@ function closeSheet() {
   root.classList.remove('shown')
   setTimeout(() => { if (!root.classList.contains('shown')) { root.classList.remove('open'); root.innerHTML = '' } }, 380)
   sheetCleanup?.(); sheetCleanup = null
+  document.dispatchEvent(new Event('wwhs:sheet-closed'))
 }
 
 function openReport(type, id) {
@@ -2717,6 +3095,9 @@ async function submitComment(form) {
   if (!body || form.dataset.busy) return
   form.dataset.busy = '1'
   const postId = form.dataset.post, parentId = form.dataset.parent || null, key = form.dataset.key
+  const draftKey = postId + ':' + (form.dataset.parent || '')
+  form.dataset.key = uuid()                       // a fresh id for the next comment from this box
+  delete ui.drafts[draftKey]
   const temp = {
     id: 'temp_' + key, postId, parentId, authorId: session.id, body, createdAt: Date.now(),
     author: { id: session.id, username: session.username, avatarSeed: session.avatarSeed, role: session.role },
@@ -2732,17 +3113,20 @@ async function submitComment(form) {
   try {
     const c = await api.createComment({ postId, parentId, body }, key)
     ent.comment.delete(temp.id); ent.comment.set(c.id, c)
-    commentIds.set(postId, commentIds.get(postId).map((id) => (id === temp.id ? c.id : id)))
-    form.dataset.key = uuid()                     // rotate key only after success
+    commentIds.set(postId, (commentIds.get(postId) || []).map((id) => (id === temp.id ? c.id : id)))
     if (c.status === 'flagged') toast('Your comment is waiting for a moderator', { desc: 'Only you can see it until it’s reviewed.' })
   } catch (e) {
-    ent.comment.delete(temp.id); commentIds.set(postId, commentIds.get(postId).filter((id) => id !== temp.id))
+    ent.comment.delete(temp.id); commentIds.set(postId, (commentIds.get(postId) || []).filter((id) => id !== temp.id))
     if (post) post.commentCount--
-    if (ta.isConnected) ta.value = body           // put their text back
-    toast.error(e.message)
+    form.dataset.key = key                        // same id on retry, so it can't post twice
+    ui.drafts[draftKey] = body
+    // put their text back, even if the box was redrawn in the meantime
+    const box = $(`form[data-composer][data-post="${postId}"][data-parent="${form.dataset.parent || ''}"] textarea`) || (ta.isConnected ? ta : null)
+    if (box) box.value = body
+    toast.error(e.message, { desc: 'Your comment is still in the box.' })
   } finally {
     delete form.dataset.busy
-    if (location.hash.startsWith('#/p/' + postId)) pagePost.redrawComments?.()
+    if (location.hash.startsWith('#/p/' + postId)) pagePost.redrawComments?.(true)
   }
 }
 
@@ -2867,7 +3251,8 @@ function openCmdk() {
     ...(session ? [{ group: 'Go to', label: 'My profile', ic: icon('user', 18), run: () => go('/u/' + session.username) },
       { group: 'Go to', label: 'Settings', ic: icon('gear', 18), run: () => go('/settings') }]
       : [{ group: 'Go to', label: 'Log in / Sign up', ic: icon('user', 18), run: () => go('/login') }]),
-    ...(session?.role === 'moderator' ? [{ group: 'Go to', label: 'Moderator dashboard', ic: icon('shield', 18), run: () => go('/mod') }] : []),
+    ...(isModNow() ? [{ group: 'Go to', label: 'Moderator dashboard', ic: icon('shield', 18), run: () => go('/mod') }] : []),
+    ...(isAdminNow() ? [{ group: 'Go to', label: 'Admin panel', ic: icon('gear', 18), run: () => go('/admin') }] : []),
     ...BOARDS.map((b) => ({ group: 'Boards', label: b.name, hint: b.description, ic: `<span>${b.emoji}</span>`, run: () => go('/b/' + b.id), board: b.id })),
   ]
   const fuzzy = (text, q) => { let i = 0; text = text.toLowerCase(); for (const ch of q.toLowerCase().replace(/\s/g, '')) { i = text.indexOf(ch, i); if (i < 0) return false; i++ } return true }
@@ -2915,6 +3300,22 @@ function setTheme(t) {
    9. ACTIONS (click handlers), ROUTER, KEYBOARD SHORTCUTS, STARTUP
    ========================================================================== */
 const actions = {
+  async 'admin-pause'() {
+    const on = !settings.postingPaused
+    try { await api.adminSetting('postingPaused', on); toast.ok(on ? 'Posting is paused for students' : 'Posting is back on'); pageAdmin.redrawControls?.(); $('[data-act="admin-pause"]')?.focus() } catch (e) { toast.error(e.message) }
+  },
+  async 'admin-banner-clear'() { try { await api.adminSetting('banner', ''); toast.ok('Banner removed'); pageAdmin.redrawControls?.() } catch (e) { toast.error(e.message) } },
+  async 'admin-word-del'(el) { try { await api.adminWord(el.dataset.w, false); pageAdmin.redrawControls?.() } catch (e) { toast.error(e.message) } },
+  'admin-filter'(el) {
+    ui.adminFilter = el.dataset.f
+    $$('#people-filter button').forEach((b) => { b.classList.toggle('on', b === el); b.setAttribute('aria-checked', b === el) })
+    pageAdmin.redrawPeople?.()
+  },
+  'feed-more'(el) {
+    const key = el.dataset.key
+    feedLimits.set(key, (feedLimits.get(key) || FEED_PAGE) + FEED_PAGE)
+    mountFeed.redraw?.()
+  },
   async 'portal-del'(el) {
     const { kind, id } = el.dataset
     try {
@@ -2966,7 +3367,7 @@ const actions = {
     const card = $(`[data-post-card="${id}"]`); card?.remove()
     try {
       await api.hidePost(id)
-      toast.undo('Post hidden', async () => { for (const [k, v] of saved) lists.set(k, v); render(); await api.unhidePost(id) })
+      toast.undo('Post hidden', async () => { delete store.hidden[id]; for (const [k, v] of saved) lists.set(k, v); render(); await api.unhidePost(id) })
     } catch (e) { for (const [k, v] of saved) lists.set(k, v); toast.error(e.message); render() }
   },
   async 'delete-comment'(el) {
@@ -3016,7 +3417,10 @@ const actions = {
     try { await api.setRole(el.dataset.user, el.dataset.role); toast.ok(el.dataset.role === 'moderator' ? `${el.dataset.user} is now a moderator` : `${el.dataset.user} is no longer a moderator`); render() }
     catch (e) { toast.error(e.message) }
   },
-  async 'sign-out'() { await api.signOut(); toast('Signed out'); go('/') },
+  async 'sign-out'() {
+    localStorage.removeItem(draftStorageKey()); localStorage.removeItem('wwhs-draft')
+    await api.signOut(); toast('Signed out'); go('/')
+  },
 }
 
 document.addEventListener('click', (e) => {
@@ -3058,6 +3462,10 @@ const onIntent = (e) => {
   const p = e.target.closest?.('[data-pf-post]'); if (p) prefetchPost(p.dataset.pfPost)
   const b = e.target.closest?.('[data-pf-board]'); if (b) prefetchFeed({ boardId: b.dataset.pfBoard, sort: 'hot', range: 'day' })
 }
+document.addEventListener('input', (e) => {
+  const f = e.target.closest?.('form[data-composer]')
+  if (f) ui.drafts[f.dataset.post + ':' + (f.dataset.parent || '')] = e.target.value
+})
 document.addEventListener('pointerover', onIntent)
 document.addEventListener('focusin', onIntent)
 
@@ -3069,12 +3477,19 @@ function go(path, replace = false) {
 }
 
 let lastPath = null
+const lowEndDevice = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 8) <= 4
+const scrollMemory = new Map()   // hash → scroll position, so Back returns you to the same spot
+let traversing = false
+addEventListener('scroll', () => scrollMemory.set(location.hash, scrollY), { passive: true })
+if (window.navigation) navigation.addEventListener('navigate', (e) => { if (e.navigationType === 'traverse') traversing = true })
 function render({ soft = false } = {}) {
   const [path, qs] = (location.hash.slice(1) || '/').split('?')
   const q = new URLSearchParams(qs || '')
   const main = $('#main'), parts = path.split('/').filter(Boolean)
   routeToken++
+  pageRefresh = null; pagePost.redrawComments = null; pageMod.refreshCounts = null; pageAdmin.redrawPeople = pageAdmin.redrawControls = null
   if (!soft) { closeMenus(); closeCmdk(); closeSheet() }
+  main.classList.toggle('soft', soft)          // .soft turns off the entrance animations
   const pathChanged = path !== lastPath; lastPath = path
   const open = ['login', 'signup', 'reset', 'rules', 'schedule', 'links', 'calendar', 'events'].includes(parts[0])
   const page = () => {
@@ -3097,20 +3512,22 @@ function render({ soft = false } = {}) {
     else if (parts[0] === 'photos') pagePhotos(main)
     else if (parts[0] === 'archive') pageArchive(main, q)
     else if (parts[0] === 'mod') pageMod(main)
+    else if (parts[0] === 'admin') pageAdmin(main)
     else if (parts[0] === 'settings') pageSettings(main)
     else if (['login', 'signup', 'reset'].includes(parts[0])) pageAuth(main, parts[0], q)
     else pageNotFound(main)
-    if (pathChanged) window.scrollTo(0, 0)
+    if (pathChanged) window.scrollTo(0, traversing && scrollMemory.has(location.hash) ? scrollMemory.get(location.hash) : 0)
+    traversing = false
     uniqueTransitionNames()
     renderChrome()
   }
   // View transition: the old page fades out, the new one fades in, and post titles morph between feed and post.
-  if (!soft && document.startViewTransition && !reduceMotion()) document.startViewTransition(page).ready.catch(() => {})
+  if (!soft && pathChanged && document.startViewTransition && !reduceMotion() && !lowEndDevice) document.startViewTransition(page).ready.catch(() => {})
   else page()
 }
 
 addEventListener('hashchange', () => render())
-addEventListener('resize', (() => { let w = innerWidth; return () => { if ((w < 768) !== (innerWidth < 768)) { w = innerWidth; render() } } })())
+addEventListener('resize', (() => { let w = innerWidth; return () => { if ((w < 768) !== (innerWidth < 768)) { w = innerWidth; isBusy() ? renderChrome() : render({ soft: true }) } } })())
 new MutationObserver(hydrateImages).observe($('#main'), { childList: true, subtree: true })
 
 ;(async function start() {
@@ -3126,6 +3543,8 @@ new MutationObserver(hydrateImages).observe($('#main'), { childList: true, subtr
       fd.connectDatabaseEmulator(fdb, '127.0.0.1', 9000)
     }
     listen('portal', (v) => { portal = { periods: {}, links: {}, calendar: {}, ...(v || {}) }; changed() }, [])  // redraw on first load too
+    listen('settings', (v) => { settings = v || {}; changed() }, [])
+    watchConnection()
     fa.onAuthStateChanged(fauth, onAuthChange)
   } catch (e) {
     console.error(e)

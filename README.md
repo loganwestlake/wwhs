@@ -20,7 +20,17 @@ Plain HTML, CSS and JavaScript with no build step. Accounts and data are on Fire
 
    Do this again whenever `database.rules.json` changes. Without these rules the database is either locked (nothing works) or wide open.
 
-The first account that signs up becomes the moderator. Moderators can promote other users from that user's profile page.
+## Accounts and roles
+
+- **Username and password only.** No email is needed. Behind the scenes each username gets a private login address (`name@users.wwhs.pro`) that is never shown and never receives mail. Because there's no email, passwords can't be reset. Older accounts made with an email can still log in with that email.
+- **Admin:** the `wwhs_admin` account. The rules recognise it by its login, so nobody else can become admin, and usernames containing "admin" are reserved. The admin can do everything a moderator can, plus use the **Admin panel** (`#/admin`):
+  - see site stats and a 14-day activity chart
+  - make or remove moderators
+  - pause a person's posting (1 day, 7 days, or until lifted), clear warnings, or remove everything they posted
+  - pause all posting site-wide (moderators can still post)
+  - show a banner across the top of every page
+  - add extra blocked words to the filter
+- **Moderators** handle reports, flagged posts, images, announcements and the school tools. Only the admin can promote people.
 
 ## What's in it
 
@@ -40,7 +50,8 @@ The schedule, links, calendar and events can be viewed without an account. Every
 
 - Reading anything except the school tools (schedule, links, calendar) requires an account. Only moderators can change the tools or post announcements.
 - One post per minute per person.
-- Only moderators can remove content, approve images, see reports, see flagged posts, or change roles.
+- Only moderators can remove content, approve images, see reports or see flagged posts. Only the admin can change roles or site settings, and nobody can warn or pause the admin.
+- When the admin pauses posting, the server refuses new posts and comments from everyone except moderators.
 - Students can only create, delete or restore their own posts and comments, and can't edit what they wrote.
 - Images stay hidden from other students until a moderator approves them.
 - Usernames are unique. Emails are never shown to other users.
