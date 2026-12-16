@@ -85,6 +85,11 @@
         "h": {
           ".validate": "((data.exists() && newData.val() === data.val()) || (!data.exists() && newData.isNumber()))"
         },
+        "tags": {
+          "$t": {
+            ".validate": "((data.exists() && newData.val() === data.val()) || (!data.exists() && $t.matches(/^[ct]-[a-z0-9-]{1,40}$/) && newData.val() === true))"
+          }
+        },
         "$other": {
           ".validate": false
         }
@@ -135,6 +140,11 @@
         "flaggedTerms": {
           "$i": {
             ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60"
+          }
+        },
+        "tags": {
+          "$t": {
+            ".validate": "$t.matches(/^[ct]-[a-z0-9-]{1,40}$/) && newData.val() === true"
           }
         },
         "$other": {
@@ -330,6 +340,50 @@
           "$other": {
             ".validate": false
           }
+        }
+      }
+    },
+    "schedules": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "periods": {
+          "$p": {
+            ".validate": "newData.hasChildren(['period'])",
+            "period": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+            },
+            "cls": {
+              ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 60"
+            },
+            "teacher": {
+              ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 60"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "updatedAt": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "directory": {
+      ".read": "auth != null",
+      "teachers": {
+        "$slug": {
+          ".write": "((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin'))) || (auth != null && root.child('users').child(auth.uid).exists() && !data.exists())",
+          ".validate": "$slug.matches(/^t-[a-z0-9-]{1,40}$/) && newData.isString() && newData.val().length >= 2 && newData.val().length <= 60"
+        }
+      },
+      "classes": {
+        "$slug": {
+          ".write": "((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin'))) || (auth != null && root.child('users').child(auth.uid).exists() && !data.exists())",
+          ".validate": "$slug.matches(/^c-[a-z0-9-]{1,40}$/) && newData.isString() && newData.val().length >= 2 && newData.val().length <= 60"
         }
       }
     },

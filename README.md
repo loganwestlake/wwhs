@@ -30,11 +30,14 @@ Plain HTML, CSS and JavaScript with no build step. Accounts and data are on Fire
   - pause all posting site-wide (moderators can still post)
   - show a banner across the top of every page
   - add extra blocked words to the filter
+- **Sign in / sign up** is a full-screen page. Sign-up checks that the username is free as you type, shows password strength, and asks you to agree to the rules.
+- **Your classes:** right after sign-up, students list their periods with the class and teacher for each (they can skip and do it later from Settings). Class and teacher names are shared so people pick the same spelling; the schedule itself is private to the student.
 - **Moderators** handle reports, flagged posts, images, announcements and the school tools. Only the admin can promote people.
 
 ## What's in it
 
 - **Boards, posts, comments and votes**, with reports, a moderator queue, a banned-word filter and image approval.
+- **Class and teacher tags:** a post can be tagged with up to 4 classes or teachers. The home page has a **My classes** feed that shows posts tagged with your classes and teachers, and an **Everything** feed. Each tag has its own page (`#/t/...`); moderators can remove a bad class or teacher name from there.
 - **Announcements:** moderators post them and can pin one to the top of the home page.
 - **Archive:** every post, grouped by month, with a board filter.
 - **School tools.** Moderators fill these in from each page; nothing is pre-filled.
@@ -54,6 +57,7 @@ The schedule, links, calendar and events can be viewed without an account. Every
 - When the admin pauses posting, the server refuses new posts and comments from everyone except moderators.
 - Students can only create, delete or restore their own posts and comments, and can't edit what they wrote.
 - Images stay hidden from other students until a moderator approves them.
+- Each student's class schedule can only be read by that student. Class and teacher names can be added by anyone with a profile but only changed or removed by moderators. Tags must be valid class or teacher names.
 - Usernames are unique. Emails are never shown to other users.
 - Accounts with 3 warnings can't post for 24 hours.
 

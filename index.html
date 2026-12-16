@@ -717,6 +717,138 @@ a.admin-stat:hover { border-color: var(--brand); }
 .person:first-child { border-top: 0; }
 .admin-act { width: auto; min-width: 150px; height: 40px; font-size: 13px; }
 
+/* ---------- Sign in / Sign up (full screen) ---------- */
+body.auth-mode .header, body.auth-mode .side-left, body.auth-mode .side-right, body.auth-mode .site-foot, body.auth-mode .tabbar, body.auth-mode #site-banner { display: none !important; }
+body.auth-mode .layout { display: block; max-width: none; padding: 0; }
+body.auth-mode #main { padding: 0; }
+.auth { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: 1fr; background: var(--paper, var(--bg)); }
+@media (min-width: 960px) { .auth { grid-template-columns: minmax(380px, 1fr) minmax(480px, 1.05fr); } .auth.wide { grid-template-columns: minmax(340px, .75fr) minmax(600px, 1.25fr); } }
+.auth-art { position: relative; overflow: hidden; color: #fff; padding: 28px 24px 30px; display: flex; flex-direction: column; gap: 22px;
+  background: radial-gradient(120% 80% at 0% 0%, #1d7a52 0%, transparent 55%), radial-gradient(90% 70% at 100% 100%, #0b3a28 0%, transparent 60%), linear-gradient(160deg, #13603f 0%, #0b4630 100%); }
+@media (min-width: 960px) { .auth-art { position: sticky; top: 0; height: 100vh; height: 100dvh; padding: 40px 48px; justify-content: space-between; } }
+.auth-art-bg { position: absolute; inset: 0; pointer-events: none; }
+.auth-art-bg .ring { position: absolute; border-radius: 50%; border: 1.5px solid rgba(140, 198, 63, .28); }
+.auth-art-bg .r1 { width: 520px; height: 520px; right: -200px; bottom: -180px; }
+.auth-art-bg .r2 { width: 340px; height: 340px; right: -110px; bottom: -90px; border-color: rgba(140, 198, 63, .4); }
+.auth-art-bg .r3 { width: 160px; height: 160px; right: -20px; bottom: 0; background: rgba(140, 198, 63, .12); border: 0; }
+.auth-art-bg .dots { position: absolute; left: 0; top: 0; width: 260px; height: 220px; opacity: .22;
+  background-image: radial-gradient(#fff 1.2px, transparent 1.4px); background-size: 18px 18px; -webkit-mask-image: linear-gradient(135deg, #000 20%, transparent 75%); mask-image: linear-gradient(135deg, #000 20%, transparent 75%); }
+.auth-logo { position: relative; display: inline-flex; align-items: center; gap: 10px; font-family: var(--head); font-weight: 900; font-size: 20px; letter-spacing: -.02em; color: #fff; width: fit-content; }
+.auth-logo svg { color: var(--neon); }
+.auth-logo b { color: var(--neon); margin-left: 4px; }
+.auth-copy { position: relative; max-width: 520px; }
+.auth-copy h1 { font-family: var(--head); font-weight: 900; font-size: clamp(40px, 5.4vw, 76px); line-height: .92; letter-spacing: -.05em; margin: 18px 0 16px; }
+.auth-copy h1 span { color: var(--neon); }
+.auth-copy p { color: rgba(255, 255, 255, .82); font-size: 16.5px; max-width: 440px; }
+.auth-points { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; }
+.auth-points li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 20px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); }
+.auth-points li > span { font-size: 20px; line-height: 1.2; }
+.auth-points strong { display: block; font-size: 15px; }
+.auth-points small { color: rgba(255, 255, 255, .72); font-size: 13.5px; }
+.auth-foot { position: relative; font-family: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+@media (max-width: 959px) {
+  .auth-copy p, .auth-points, .auth-foot { display: none; }
+  .auth-copy h1 { font-size: clamp(36px, 11vw, 52px); margin: 14px 0 0; }
+  .auth-art { border-radius: 0 0 32px 32px; padding-bottom: 34px; }
+}
+.auth-main { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 18px 60px; gap: 18px; }
+.auth-back { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-family: var(--head); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.auth-back svg { transform: rotate(180deg); }
+@media (min-width: 960px) { .auth-main { position: relative; padding: 96px 56px 56px; } .auth-back { position: absolute; top: 34px; right: 48px; align-self: auto; } }
+.auth-card { width: 100%; max-width: 440px; animation: reveal .45s cubic-bezier(.2,.8,.2,1) both; }
+.auth-card.wide { max-width: 720px; }
+.auth-tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); margin-bottom: 30px; }
+.auth-tabs a { position: relative; z-index: 1; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 999px; font-family: var(--head); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); transition: color .25s; }
+.auth-tabs a.on { color: #fff; }
+.auth-tabs-pill { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: var(--ink); transition: transform .35s var(--ease-spring); }
+.auth-tabs[data-mode="signup"] .auth-tabs-pill { transform: translateX(100%); }
+.auth-steps { display: flex; gap: 10px; list-style: none; padding: 0; margin: -10px 0 22px; }
+.auth-steps li { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 650; color: var(--ink-3); }
+.auth-steps li + li::before { content: ""; width: 26px; height: 2px; border-radius: 2px; background: var(--line); margin-right: 2px; }
+.auth-steps span { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; background: var(--line); color: var(--ink-2); }
+.auth-steps .on { color: var(--ink); } .auth-steps .on span { background: var(--brand); color: #fff; }
+.auth-steps .done span { background: var(--neon); color: #12300c; }
+.auth-title { font-family: var(--head); font-weight: 900; font-size: clamp(34px, 4vw, 46px); letter-spacing: -.045em; line-height: 1; }
+.auth-sub { color: var(--ink-2); margin: 10px 0 24px; font-size: 15.5px; }
+.lock-note { display: inline-flex; align-items: center; gap: 5px; color: var(--brand); font-weight: 650; font-size: 13.5px; }
+.auth-form { display: grid; gap: 16px; }
+.auth-form.shake { animation: shake .4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.af { display: grid; gap: 7px; }
+.af-label { font-weight: 700; font-size: 13.5px; }
+.af-box { display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 8px 0 16px; border-radius: 18px; background: var(--white); border: 1.5px solid var(--line); color: var(--ink-3); transition: border-color .15s, box-shadow .15s; }
+.af-box:focus-within { border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 14%, transparent); color: var(--brand); }
+.af-box input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font-size: 16px; color: var(--ink); }
+.af-box input::placeholder { color: var(--ink-3); }
+.af-eye { width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-3); }
+.af-eye:hover { background: var(--surface-2); color: var(--ink); }
+.af-status { font-size: 12.5px; font-weight: 700; padding-right: 8px; white-space: nowrap; }
+.af-status .ok { color: var(--brand); display: inline-flex; align-items: center; gap: 4px; } .af-status .bad { color: var(--danger); }
+.af-hint { font-size: 12.5px; color: var(--ink-3); } .af-hint.bad { color: var(--danger); }
+.af-caps { color: var(--warn-ink); font-weight: 650; }
+.af-meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.af-meter span { height: 5px; border-radius: 4px; background: var(--line); transition: background .2s; }
+.af-meter[data-score="1"] span:nth-child(-n+1) { background: var(--danger); }
+.af-meter[data-score="2"] span:nth-child(-n+2) { background: #e0a100; }
+.af-meter[data-score="3"] span:nth-child(-n+3) { background: var(--neon); }
+.af-meter[data-score="4"] span { background: var(--brand); }
+.af-error { padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--danger) 10%, var(--white)); color: var(--danger); font-weight: 650; font-size: 14px; }
+.auth-row { display: flex; justify-content: flex-end; margin-top: -6px; }
+.auth-link { color: var(--brand); font-weight: 700; }
+.auth-link:hover { text-decoration: underline; }
+.auth-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink-2); }
+.auth-check input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--brand); flex-shrink: 0; }
+.auth-submit { position: relative; height: 56px; width: 100%; border-radius: 999px; background: var(--brand); color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: var(--head); font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 12px 26px -14px var(--brand); transition: transform .15s, background .15s; }
+.auth-submit:hover { background: var(--green-d, #0b4630); }
+.auth-submit:active { transform: scale(.98); }
+.auth-submit svg { transition: transform .2s; } .auth-submit:hover svg { transform: translateX(3px); }
+.auth-submit.ghost { background: var(--white); color: var(--ink); border: 1.5px solid var(--line); box-shadow: none; }
+.auth-submit.ghost:hover { border-color: var(--ink); }
+.auth-submit.busy { color: transparent; pointer-events: none; }
+.auth-submit.busy::after { content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid rgba(255, 255, 255, .4); border-top-color: #fff; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.auth-alt { text-align: center; margin-top: 22px; color: var(--ink-2); font-size: 14.5px; }
+.auth-details { margin-top: 18px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--line); background: var(--white); }
+.auth-details summary { cursor: pointer; font-weight: 650; font-size: 14px; color: var(--ink-2); }
+.auth-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; margin-top: 6px; }
+/* class rows */
+.cls-head, .cls-row { display: grid; grid-template-columns: 112px minmax(0, 1fr) minmax(0, 1fr) 40px; gap: 10px; align-items: center; }
+.cls-row .af-box { min-width: 0; }
+.cls-head span { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-left: 4px; }
+#cls-rows { display: grid; gap: 10px; }
+.cls-row .af-box { height: 50px; border-radius: 16px; }
+.cls-period { height: 50px; width: 100%; border-radius: 16px; border: 1.5px solid transparent; background: var(--mint); color: var(--mint-ink); font-weight: 750; font-size: 14px; padding: 0 12px; text-align: center; }
+.cls-period:focus { outline: 0; border-color: var(--brand); background: var(--white); }
+.cls-del { width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-3); }
+.cls-del:hover { background: var(--surface-2); color: var(--danger); }
+.add-row { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 8px 4px; }
+@media (max-width: 640px) {
+  .cls-head { display: none; }
+  .cls-row { grid-template-columns: 1fr 40px; padding: 12px; border-radius: 20px; border: 1px solid var(--line); background: var(--white); }
+  .cls-row .cls-period { grid-column: 1; text-align: left; height: 40px; }
+  .cls-row .cls-del { grid-column: 2; grid-row: 1; }
+  .cls-row .af-box { grid-column: 1 / -1; }
+}
+html.dark .auth-tabs a.on, html.dark .feed-tabs a.on { color: var(--bg); }
+html.dark .auth-tabs-pill, html.dark .feed-tabs a.on { background: var(--ink); }
+
+/* Class & teacher tags */
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.meta + .tag-row { margin-top: 8px; }
+.tag-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 650;
+  background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); position: relative; z-index: 1; }
+a.tag-chip:hover, .tag-chip.pick:hover { border-color: var(--brand); color: var(--brand); }
+.tag-chip.on { background: var(--mint); border-color: var(--brand); color: var(--mint-ink); }
+.tag-chip.ghost { background: none; border-style: dashed; }
+.feed-tabs { display: flex; gap: 4px; padding: 5px; margin-bottom: 14px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); width: fit-content; max-width: 100%; }
+.feed-tabs a { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; font-family: var(--head); font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.feed-tabs a.on { background: var(--ink); color: #fff; }
+.class-prompt { display: flex; align-items: center; gap: 14px; padding: 18px 20px; margin-bottom: 16px; border-style: dashed; }
+.class-prompt .ic { font-size: 26px; }
+.class-prompt > span:nth-child(2) { flex: 1; }
+.class-prompt:hover { border-color: var(--brand); }
+
 /* Home greeting */
 .home-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 24px; margin-bottom: 14px;
   padding: clamp(22px, 3vw, 32px); border-radius: 28px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--cream) 0%, var(--cream-2) 100%); }
@@ -875,6 +1007,12 @@ const isTyping = (el) => el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'S
 
 /** Inline SVG icons (stroke style). */
 const ICONS = {
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeOff: '<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  arrowR: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  school: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
   home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
@@ -972,6 +1110,35 @@ function scanText(...parts) {
   for (const [label, re] of PII_PATTERNS) if (re.test(raw)) hits.push(label)
   return hits
 }
+/* ---------- Class & teacher tags ----------
+   A tag is a short id: "c-ap-biology" for a class, "t-mr-smith" for a teacher.
+   The display name lives in directory/, shared by everyone so tags match. */
+const slugify = (kind, name) => kind + '-' + name.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40)
+const cleanName = (n) => n.replace(/\s+/g, ' ').trim()
+function tagName(slug) {
+  const kind = slug[0] === 't' ? 'teachers' : 'classes'
+  return store.directory?.[kind]?.[slug] || slug.slice(2).replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+}
+const tagEmoji = (slug) => (slug[0] === 't' ? '🍎' : '📚')
+const tagChipHTML = (slug) => `<a class="tag-chip" href="#/t/${slug}">${tagEmoji(slug)} ${esc(tagName(slug))}</a>`
+/** The tags from my schedule: every class and teacher I listed. */
+function myTags() {
+  const out = new Set()
+  for (const r of Object.values(store.schedule?.periods || {})) {
+    if (r.cls) out.add(slugify('c', r.cls))
+    if (r.teacher) out.add(slugify('t', r.teacher))
+  }
+  return [...out]
+}
+const DEFAULT_PERIODS = ['1st Period', '2nd Period', '3rd Period', '4th Period', '5th Period', '6th Period', '7th Period']
+function validateTagName(n, what) {
+  if (n.length < 2) return `That ${what} name is too short.`
+  if (n.length > 60) return `That ${what} name is too long.`
+  if (!/^[a-zA-Z0-9 .,'&()\-\/+]+$/.test(n)) return `Use letters and numbers for the ${what} name.`
+  if (scanText(n).length) return `That ${what} name isn’t allowed.`
+  return null
+}
+
 function validateUsername(u) {
   if (u.length < 3) return 'At least 3 characters.'
   if (u.length > 20) return 'At most 20 characters.'
@@ -1009,7 +1176,7 @@ class ApiError extends Error {
 let fa = null, fd = null        // Firebase Auth / Database modules (loaded in start())
 let fauth = null, fdb = null    // Firebase Auth / Database instances
 let authUser = null             // signed-in Firebase user (holds the private email)
-const emptyStore = () => ({ users: {}, posts: {}, votes: {}, comments: {}, cvotes: {}, held: {}, myHeld: {}, reports: {}, warnings: {}, hidden: {}, announcements: {}, lastPost: 0, offset: 0 })
+const emptyStore = () => ({ users: {}, posts: {}, votes: {}, comments: {}, cvotes: {}, held: {}, myHeld: {}, reports: {}, warnings: {}, hidden: {}, announcements: {}, lastPost: 0, offset: 0, schedule: null, directory: { teachers: {}, classes: {} } })
 let store = emptyStore()
 let ready = Promise.resolve()
 let portal = { periods: {}, links: {}, calendar: {} }   // school tools: public, loaded once at startup
@@ -1123,6 +1290,8 @@ async function attach(id) {
     listen('heldByUser/' + id, (v) => { loadMyHeld(v) }),
     listen('.info/serverTimeOffset', (v) => { store.offset = v || 0 }),
     listen('announcements', (v) => { store.announcements = v || {} }),
+    listen('schedules/' + id, (v) => { store.schedule = v || null }),
+    listen('directory', (v) => { store.directory = { teachers: {}, classes: {}, ...(v || {}) } }),
   ])
   syncModListeners()
 }
@@ -1136,6 +1305,7 @@ function postView(id, p, flagged = false) {
     id, boardId: p.boardId, authorId: p.authorId, title: p.title, body: p.body || '', createdAt: p.createdAt || serverNow(),
     status: flagged ? 'flagged' : p.status, upvotes: t.up, downvotes: t.down, score: t.up - t.down,
     myVote: store.votes[id]?.[me] || 0, isMine: mine, author: pub(p.authorId), commentCount: countComments(id),
+    tags: Object.keys(p.tags || {}),
   }
   if (mod && flagged) v.flaggedTerms = terms(p.flaggedTerms)
   // Unapproved images are only shown (blurred) to their author and moderators.
@@ -1200,7 +1370,7 @@ const api = {
   async signOut() { await fa.signOut(fauth) },
 
   /* ----- posts ----- */
-  async listPosts({ boardId, sort = 'hot', range = 'day', query = '', author } = {}) {
+  async listPosts({ boardId, sort = 'hot', range = 'day', query = '', author, tags } = {}) {
     await ready
     const me = uid(), authorId = author ? userIdByName(author) : null
     if (author && !authorId) return []
@@ -1210,6 +1380,7 @@ const api = {
       ...heldEntries().filter(([, h]) => h.kind === 'post' && h.authorId === me).map(([id, h]) => postView(id, h, true)), // your own, under review
     ].filter((p) =>
       (!boardId || p.boardId === boardId) && (!authorId || p.authorId === authorId) &&
+      (!tags || (p.tags || []).some((t) => tags.includes(t))) &&
       (author || !store.hidden[p.id]) && words.every((w) => (p.title + '\n' + p.body).toLowerCase().includes(w)))
     if (sort === 'new') list.sort((a, b) => b.createdAt - a.createdAt)
     else if (sort === 'top') {
@@ -1226,7 +1397,7 @@ const api = {
     throw new ApiError('not_found', 'Post not found.')
   },
   async rateLimit() { await ready; return Math.max(0, store.lastPost + POST_COOLDOWN_MS - serverNow()) },
-  async createPost({ boardId, title, body, image }, key) {
+  async createPost({ boardId, title, body, image, tags = [] }, key) {
     await ready
     const me = needUser(); needCanPost(me)
     const id = newId('p', key)
@@ -1241,6 +1412,8 @@ const api = {
     const flagged = scanText(title, body)
     const base = { boardId, authorId: me.id, title, body, createdAt: stamp() }
     if (image) Object.assign(base, { imageStatus: 'pending', thumb: image.thumb, w: image.width, h: image.height })
+    tags = [...new Set(tags)].filter((t) => /^[ct]-[a-z0-9-]{1,40}$/.test(t)).slice(0, 4)
+    if (tags.length) base.tags = Object.fromEntries(tags.map((t) => [t, true]))
     const u = { ['lastPost/' + me.id]: stamp() }
     if (flagged.length) { u['held/' + id] = { ...base, kind: 'post', flaggedTerms: flagged }; u[`heldByUser/${me.id}/${id}`] = true }
     else { u['posts/' + id] = { ...base, status: 'published' }; u[`votes/${id}/${me.id}`] = 1 }
@@ -1390,6 +1563,29 @@ const api = {
     return Object.keys(u).length
   },
 
+  /* ----- classes ----- */
+  /** rows: [{ period, cls, teacher }]. Saves my schedule and adds any new class/teacher names to the shared list. */
+  async saveSchedule(rows) {
+    const me = needUser()
+    const periods = {}, u = {}
+    rows.forEach((r, i) => {
+      const period = cleanName(r.period || '') || DEFAULT_PERIODS[i] || `Period ${i + 1}`
+      const cls = cleanName(r.cls || ''), teacher = cleanName(r.teacher || '')
+      if (!cls && !teacher) return
+      for (const [n, what] of [[cls, 'class'], [teacher, 'teacher']]) if (n) { const e = validateTagName(n, what); if (e) throw new ApiError('validation', e) }
+      periods['p' + i] = { period: period.slice(0, 40), ...(cls ? { cls } : {}), ...(teacher ? { teacher } : {}) }
+      if (cls && !store.directory.classes[slugify('c', cls)]) u['directory/classes/' + slugify('c', cls)] = cls
+      if (teacher && !store.directory.teachers[slugify('t', teacher)]) u['directory/teachers/' + slugify('t', teacher)] = teacher
+    })
+    u['schedules/' + me.id] = { periods, updatedAt: stamp() }
+    await write(u)
+    store.schedule = { periods, updatedAt: serverNow() }
+  },
+  async removeTagName(slug) {
+    needMod()
+    await write({ [`directory/${slug[0] === 't' ? 'teachers' : 'classes'}/${slug}`]: null })
+  },
+
   async stats() {
     await ready
     const posts = Object.values(store.posts).filter((p) => p.status === 'published').length
@@ -1495,6 +1691,7 @@ const api = {
     if (approve && kind === 'post') {
       const p = { boardId: h.boardId, authorId: h.authorId, title: h.title, body: h.body || '', createdAt: h.createdAt, status: 'published' }
       if (h.imageStatus) Object.assign(p, { imageStatus: h.imageStatus, thumb: h.thumb, w: h.w, h: h.h })
+      if (h.tags) p.tags = h.tags
       u['posts/' + id] = p; u[`votes/${id}/${h.authorId}`] = 1
     } else if (approve) {
       const c = { authorId: h.authorId, body: h.body, createdAt: h.createdAt, status: 'published' }
@@ -1621,7 +1818,7 @@ function metaHTML(p, showBoard = true) {
     ${roleBadge(p.author.role)}
     <time class="num" datetime="${p.createdAt}" title="${fullDate(p.createdAt)}">${temp ? 'posting…' : timeAgo(p.createdAt)}</time>
     ${p.status === 'flagged' ? '<span class="badge warn">Under review</span>' : ''}
-  </div>`
+  </div>${p.tags?.length ? `<div class="tag-row">${p.tags.map(tagChipHTML).join('')}</div>` : ''}`
 }
 
 /** Image with blurred placeholder. Pending images are shown only to their author, blurred, with a note. */
@@ -1858,6 +2055,12 @@ function pageHome(main, q) {
     if (!slot || !a || !(a.pinned || serverNow() - a.createdAt < 14 * 86400000)) return
     slot.innerHTML = announcementHTML(a, false, true)
   })
+  // "My classes" is the default feed once you've added your classes.
+  const tags = myTags()
+  const mine = (q.get('feed') || (tags.length ? 'classes' : 'all')) === 'classes'
+  const feedTabsHTML = `<nav class="feed-tabs reveal d2" aria-label="Which posts">
+      <a class="${mine ? 'on' : ''}" href="#/?feed=classes">${icon('school', 16)} My classes</a>
+      <a class="${mine ? '' : 'on'}" href="#/?feed=all">${icon('grid', 16)} Everything</a></nav>`
   // A short greeting instead of a big banner, so posts are on screen right away.
   const h = new Date().getHours(), part = h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'
   main.innerHTML = `<section class="home-head reveal">
@@ -1870,14 +2073,23 @@ function pageHome(main, q) {
     </section>
     <nav class="tool-chips reveal d1" aria-label="School tools">${TOOLS.map((t) => `<a class="tool-chip" href="#/${t.id}"><span>${t.emoji}</span>${t.title}</a>`).join('')}</nav>
     <div id="home-ann" class="reveal d1" style="margin-bottom:18px"></div>
-    <div class="reveal d2">${sortBarHTML('/', q)}</div><div id="feed"></div>`
+    ${feedTabsHTML}
+    ${mine && tags.length ? `<div class="tag-row reveal d2" style="margin:-4px 0 14px">${tags.map(tagChipHTML).join('')}<a class="tag-chip ghost" href="#/setup">${icon('gear', 13)} Edit classes</a></div>` : ''}
+    ${mine && !tags.length ? `<a class="card class-prompt reveal d2" href="#/setup"><span class="ic">📚</span><span><strong>Add your classes</strong><br><span class="muted small">Tell us your classes and teachers, and this tab fills with posts tagged with them.</span></span><span class="circ">${icon('arrowR', 16)}</span></a>` : ''}
+    <div class="reveal d2">${sortBarHTML(mine ? '/?feed=classes' : '/?feed=all', q)}</div><div id="feed"></div>`
   const tok = routeToken
   const tickNow = () => {
     const el = $('#home-now'); if (!el || tok !== routeToken) return clearInterval(nowTimer)
     const text = scheduleSummary(); el.hidden = !text; el.innerHTML = text ? `🕒 ${text} ${icon('chevR', 14)}` : ''
   }
   clearInterval(homeNowTimer); const nowTimer = homeNowTimer = setInterval(tickNow, 20000); tickNow()
-  mountFeed($('#feed'), sortParams(q), { empty: `<p style="font-size:34px">🌱</p><p class="big">Nothing here yet</p><p>Be the first to start a conversation.</p><a class="btn btn-primary" style="margin-top:18px" href="#/submit">${icon('plus', 16)} Create a post</a>` })
+  if (mine && !tags.length) { $('#feed').innerHTML = ''; return }
+  mountFeed($('#feed'), mine ? { tags, ...sortParams(q) } : sortParams(q), {
+    empty: mine
+      ? `<p style="font-size:34px">📚</p><p class="big">No posts for your classes yet</p><p>When someone tags one of your classes or teachers, it shows up here. Be the first!</p>
+         <div class="row" style="justify-content:center;margin-top:18px"><a class="btn btn-primary" href="#/submit">${icon('plus', 16)} Create a post</a><a class="btn" href="#/?feed=all">See everything</a></div>`
+      : `<p style="font-size:34px">🌱</p><p class="big">Nothing here yet</p><p>Be the first to start a conversation.</p><a class="btn btn-primary" style="margin-top:18px" href="#/submit">${icon('plus', 16)} Create a post</a>`,
+  })
 }
 
 function pageBoard(main, id, q) {
@@ -2037,6 +2249,13 @@ function pageSubmit(main, q) {
         <label for="image-input" class="act" style="cursor:pointer">${icon('image', 18)} <span id="image-label">Add image</span></label>
       </div>
     </div>
+    <fieldset class="card card-pad stack" style="gap:10px;border:1px solid var(--line);margin:0"><legend class="sr-only">Tags</legend>
+      <div class="row" style="justify-content:space-between"><strong>${icon('tag', 16)} Tag a class or teacher <span class="muted small" style="font-weight:400">(optional, up to 4)</span></strong></div>
+      <div class="tag-row" id="tag-picks"></div>
+      <div class="row" style="flex-wrap:nowrap"><input class="input" id="tag-input" list="dl-tags" placeholder="Search classes and teachers" autocomplete="off">
+        <button class="btn btn-sm" type="button" id="tag-add">Add</button></div>
+      <datalist id="dl-tags">${[...Object.values(store.directory.classes), ...Object.values(store.directory.teachers)].sort().map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
+    </fieldset>
     <div class="warn-box" id="flag-warning" hidden>${icon('alert', 18)} Heads up: something in your post will hold it for moderator review before others can see it.</div>
     <div class="row" style="justify-content:flex-end">
       <span class="desktop-only small muted" style="margin-right:auto;gap:4px;align-items:center"><kbd>${MOD_KEY}</kbd><kbd>↵</kbd>&nbsp;to post</span>
@@ -2046,6 +2265,30 @@ function pageSubmit(main, q) {
   </form>`
   const form = $('#post-form')
   let image = null, waitUntil = 0
+  // Tags: your own classes are one tap away; anything else comes from the shared list.
+  const picked = new Set((draft.tags || []).concat(q.get('tag') ? [q.get('tag')] : []).filter((t) => /^[ct]-/.test(t)))
+  const drawTags = () => {
+    const offer = [...new Set([...myTags(), ...picked])]
+    $('#tag-picks').innerHTML = offer.length ? offer.map((t) => `<button type="button" class="tag-chip pick ${picked.has(t) ? 'on' : ''}" data-tag="${t}" aria-pressed="${picked.has(t)}">${picked.has(t) ? '✓ ' : ''}${tagEmoji(t)} ${esc(tagName(t))}</button>`).join('')
+      : '<span class="small muted">Add your classes in <a href="#/setup" style="color:var(--brand);font-weight:650">My classes</a> to tag them in one tap.</span>'
+  }
+  $('#tag-picks').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tag]'); if (!b) return
+    const t = b.dataset.tag
+    if (picked.has(t)) picked.delete(t); else if (picked.size < 4) picked.add(t); else toast('Up to 4 tags per post')
+    drawTags(); update()
+  })
+  const addTyped = () => {
+    const name = cleanName($('#tag-input').value); if (!name) return
+    const slug = Object.entries(store.directory.classes).find(([, n]) => n.toLowerCase() === name.toLowerCase())?.[0]
+      || Object.entries(store.directory.teachers).find(([, n]) => n.toLowerCase() === name.toLowerCase())?.[0]
+    if (!slug) return toast.error('Pick a class or teacher from the list.', { desc: 'New names are added when someone saves them in My classes.' })
+    if (picked.size >= 4) return toast('Up to 4 tags per post')
+    picked.add(slug); $('#tag-input').value = ''; drawTags(); update()
+  }
+  $('#tag-add').addEventListener('click', addTyped)
+  $('#tag-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addTyped() } })
+  drawTags()
   const update = () => {
     const title = form.title.value, body = form.body.value, b = boardById(form.board.value)
     $('#title-count').textContent = `${title.length}/200`
@@ -2056,7 +2299,7 @@ function pageSubmit(main, q) {
     const btn = $('#post-submit')
     btn.textContent = wait ? `Wait ${wait}s` : 'Post'
     btn.disabled = !!wait || !b || title.trim().length < 3 || suspended
-    localStorage.setItem(draftStorageKey(), JSON.stringify({ boardId: form.board.value, title, body }))  // autosave draft
+    localStorage.setItem(draftStorageKey(), JSON.stringify({ boardId: form.board.value, title, body, tags: [...picked] }))  // autosave draft
   }
   form.addEventListener('input', update)
   api.rateLimit().then((ms) => { waitUntil = Date.now() + ms; update() })
@@ -2082,7 +2325,7 @@ function pageSubmit(main, q) {
   form.addEventListener('submit', (e) => {
     e.preventDefault()
     if ($('#post-submit').disabled) return
-    submitPost({ boardId: form.board.value, title: form.title.value, body: form.body.value, image }, form.dataset.key)
+    submitPost({ boardId: form.board.value, title: form.title.value, body: form.body.value, image, tags: [...picked] }, form.dataset.key)
   })
 }
 
@@ -2091,7 +2334,7 @@ async function submitPost(input, key) {
   const temp = {
     id: 'temp_' + key, boardId: input.boardId, authorId: session.id, title: input.title.trim(), body: input.body.trim(),
     author: { id: session.id, username: session.username, avatarSeed: session.avatarSeed, role: session.role },
-    image: input.image ? { ...input.image, status: 'pending' } : undefined,
+    image: input.image ? { ...input.image, status: 'pending' } : undefined, tags: input.tags || [],
     createdAt: Date.now(), upvotes: 1, downvotes: 0, score: 1, myVote: 1, commentCount: 0, status: 'published', isMine: true,
   }
   ent.post.set(temp.id, temp)
@@ -2506,56 +2749,138 @@ function pageRules(main) {
     </section>`
 }
 
-/** Log in, sign up, reset password, and the "pick a username" step after creating an account. */
+/* ==========================================================================
+   SIGN IN / SIGN UP
+   A full-screen page of its own (no sidebars). Accounts are a username and a
+   password; Firebase Auth gets a private "mock" email built from the username
+   (name@users.wwhs.pro) that is never shown and never receives mail.
+   Sign up is two steps: 1) account, 2) your classes and teachers.
+   ========================================================================== */
+const LOGO_SVG = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13C12 8 8.5 5 4 5c0 4.5 3 8 8 8z"/><path d="M12 11c0-4 3-7 8-7 0 4.5-3 7-8 7z"/></svg>'
+let authLayout = false   // set by pages that use the full-screen sign-in layout
+
+function authShell(inner, { wide = false } = {}) {
+  authLayout = true
+  return `<div class="auth ${wide ? 'wide' : ''}">
+    <aside class="auth-art">
+      <div class="auth-art-bg" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="dots"></span></div>
+      <a class="auth-logo" href="#/">${LOGO_SVG}<span>WWHS<b>Hub</b></span></a>
+      <div class="auth-copy">
+        <span class="eyebrow lime">WWHS · Hernando County, FL</span>
+        <h1>Your school.<br><span>Your voice.</span></h1>
+        <p>The student-run board for WWHS. Talk about your classes, find what’s happening, and stay on top of the school day.</p>
+        <ul class="auth-points">
+          <li><span>📚</span><div><strong>A feed for your classes</strong><small>Posts tagged with your classes and teachers, all in one place.</small></div></li>
+          <li><span>🕒</span><div><strong>Live bell schedule</strong><small>See what period it is and how long is left.</small></div></li>
+          <li><span>🛡️</span><div><strong>Safe by design</strong><small>Usernames only, no email, and real moderators.</small></div></li>
+        </ul>
+      </div>
+      <p class="auth-foot">Student-run · Moderated · No real names</p>
+    </aside>
+    <section class="auth-main">
+      <a class="auth-back" href="#/">${icon('chevR', 14)} Back to WWHS Hub</a>
+      <div class="auth-card ${wide ? 'wide' : ''}">${inner}</div>
+    </section>
+  </div>`
+}
+const authField = ({ name, label, type = 'text', ic, auto, hint = '', attrs = '' }) => `<div class="af">
+    <label class="af-label" for="af-${name}">${label}</label>
+    <div class="af-box">${icon(ic, 18)}
+      <input id="af-${name}" name="${name}" type="${type}" autocomplete="${auto}" autocapitalize="none" autocorrect="off" spellcheck="false" ${attrs}>
+      ${type === 'password' ? `<button type="button" class="af-eye" data-eye aria-label="Show password">${icon('eye', 18)}</button>` : ''}
+      ${name === 'username' ? '<span class="af-status" id="avail" aria-live="polite"></span>' : ''}
+    </div>
+    ${hint}
+  </div>`
+/** 0–4: rough password strength, shown as bars while signing up. */
+function passwordScore(pw) {
+  if (!pw) return 0
+  let s = pw.length >= 6 ? 1 : 0
+  if (pw.length >= 10) s++
+  if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) s++
+  if (/\d/.test(pw) && /[^a-zA-Z0-9]/.test(pw)) s++
+  else if (/\d|[^a-zA-Z0-9]/.test(pw) && pw.length >= 8) s += 0.5
+  return Math.min(4, Math.floor(s))
+}
+
 function pageAuth(main, mode, q) {
   let next = q.get('next') || '/'
   if (!next.startsWith('/') || /^\/(login|signup|reset)/.test(next)) next = '/'
-  const needsProfile = !!authUser && !session          // signed in, but no username yet
+  const needsProfile = !!authUser && !session          // older email account without a username yet
   if (session) return go(next, true)
   if (needsProfile) mode = 'profile'
-  const titles = { login: 'Welcome back', signup: 'Join WWHS Hub', reset: 'Reset your password', profile: 'Pick your username' }
-  const usernameField = `<label class="field"><span>Username</span>
-      <div class="row" style="flex-wrap:nowrap;gap:0;border:1px solid var(--line);border-radius:999px;padding-left:18px;background:var(--white)">
-        <span class="muted">@</span>
-        <input name="username" class="input" style="border:0;background:none" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" required>
-        <span id="avail" class="small" style="padding-right:16px;white-space:nowrap;font-weight:650"></span>
-      </div>
-      <span class="small muted" id="name-hint" style="font-weight:400">This is all anyone sees. Don’t use your real name.</span></label>`
-  const emailField = `<label class="field"><span>Email</span>
-      <input class="input" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required></label>`
-  const loginField = `<label class="field"><span>Username</span>
-      <input class="input" name="login" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>`
-  const passwordField = (auto) => `<label class="field"><span>Password</span>
-      <input class="input" type="password" name="password" autocomplete="${auto}" minlength="6" required></label>`
-  const fields = {
-    signup: usernameField + passwordField('new-password') +
-      `<label class="field"><span>Type the password again</span><input class="input" type="password" name="password2" autocomplete="new-password" minlength="6" required></label>
-      <p class="banner small" id="signup-note">🔒 No email needed. Pick a password you’ll remember: there’s no way to reset it.</p>`,
-    login: loginField + passwordField('current-password') +
-      `<a href="#/reset" class="small" style="color:var(--brand);font-weight:650;justify-self:start;padding:6px 0">Forgot password?</a>`,
-    reset: `<p class="muted">Accounts here only use a username, so there’s no email to send a reset link to. You can make a new account any time.</p>
-      <p class="muted small">Signed up with an email a while ago? Enter it below and we’ll send a reset link.</p>` + emailField,
-    profile: `<p class="muted">You’re signed in. One last step: pick the name people will see.</p>` + usernameField,
-  }
-  const submitLabel = { signup: 'Create account', login: 'Log in', reset: 'Send reset link', profile: 'Continue' }[mode]
-  main.innerHTML = `<div style="max-width:440px;margin:0 auto" class="stack">
-    <div class="card" style="padding:28px">
-      <h1 class="page-title" style="font-size:32px">${titles[mode]}</h1>
-      <form id="auth-form" class="stack" style="margin-top:20px" novalidate>${fields[mode]}
-        <button class="btn btn-primary btn-block" type="submit">${submitLabel}</button>
-        ${mode === 'profile' ? '<button class="btn btn-ghost btn-block" type="button" data-act="sign-out">Use a different account</button>' : ''}
+  const tabs = mode === 'login' || mode === 'signup' ? `<nav class="auth-tabs" data-mode="${mode}" aria-label="Sign in or sign up">
+      <a href="#/login${next !== '/' ? '?next=' + encodeURIComponent(next) : ''}" class="${mode === 'login' ? 'on' : ''}" ${mode === 'login' ? 'aria-current="page"' : ''}>Sign in</a>
+      <a href="#/signup${next !== '/' ? '?next=' + encodeURIComponent(next) : ''}" class="${mode === 'signup' ? 'on' : ''}" ${mode === 'signup' ? 'aria-current="page"' : ''}>Sign up</a>
+      <span class="auth-tabs-pill" aria-hidden="true"></span></nav>` : ''
+  const steps = (n) => `<ol class="auth-steps" aria-label="Sign-up steps"><li class="${n === 1 ? 'on' : 'done'}"><span>${n > 1 ? '✓' : '1'}</span>Account</li><li class="${n === 2 ? 'on' : ''}"><span>2</span>Your classes</li></ol>`
+  const userField = authField({ name: 'username', label: 'Username', ic: 'user', auto: 'username', attrs: 'maxlength="20" required',
+    hint: '<p class="af-hint" id="name-hint">Lowercase letters, numbers and _. Don’t use your real name.</p>' })
+  const content = {
+    login: `${tabs}
+      <h2 class="auth-title">Welcome back.</h2><p class="auth-sub">Sign in with your username and password.</p>
+      <form id="auth-form" class="auth-form" novalidate>
+        ${authField({ name: 'login', label: 'Username', ic: 'user', auto: 'username', attrs: 'required' })}
+        ${authField({ name: 'password', label: 'Password', type: 'password', ic: 'lock', auto: 'current-password', attrs: 'required', hint: '<p class="af-hint af-caps" hidden>Caps Lock is on</p>' })}
+        <div class="auth-row"><a href="#/reset" class="auth-link">Forgot password?</a></div>
+        <p class="af-error" role="alert" hidden></p>
+        <button class="auth-submit" type="submit"><span>Sign in</span>${icon('arrowR', 18)}</button>
       </form>
-    </div>
-    <p style="text-align:center" class="muted">${{
-      signup: `Already have an account? <a href="#/login?next=${encodeURIComponent(next)}" style="color:var(--brand);font-weight:650">Log in</a>`,
-      login: `New here? <a href="#/signup?next=${encodeURIComponent(next)}" style="color:var(--brand);font-weight:650">Create an account</a>`,
-      reset: `<a href="#/login" style="color:var(--brand);font-weight:650">Back to log in</a>`,
-      profile: '',
-    }[mode]}</p>
-  </div>`
+      <p class="auth-alt">New here? <a href="#/signup" class="auth-link">Create an account</a></p>`,
+    signup: `${tabs}${steps(1)}
+      <h2 class="auth-title">Join WWHS Hub.</h2><p class="auth-sub">Pick a username and password. No email needed.</p>
+      <form id="auth-form" class="auth-form" novalidate>
+        ${userField}
+        ${authField({ name: 'password', label: 'Password', type: 'password', ic: 'lock', auto: 'new-password', attrs: 'minlength="6" required',
+          hint: '<div class="af-meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="af-hint" id="pw-hint">At least 6 characters. There’s no way to reset it, so pick one you’ll remember.</p><p class="af-hint af-caps" hidden>Caps Lock is on</p>' })}
+        ${authField({ name: 'password2', label: 'Confirm password', type: 'password', ic: 'lock', auto: 'new-password', attrs: 'required' })}
+        <label class="auth-check"><input type="checkbox" name="agree" required><span>I’ll follow the <a href="#/rules" class="auth-link" target="_blank">community rules</a>: no names, no fights, no bullying.</span></label>
+        <p class="af-error" role="alert" hidden></p>
+        <button class="auth-submit" type="submit"><span>Continue</span>${icon('arrowR', 18)}</button>
+      </form>
+      <p class="auth-alt">Already have an account? <a href="#/login" class="auth-link">Sign in</a></p>`,
+    reset: `<h2 class="auth-title">Forgot your password?</h2>
+      <p class="auth-sub">Accounts here use just a username, so there’s no email to send a reset link to. You can make a new account any time.</p>
+      <a class="auth-submit" href="#/signup" style="margin-top:8px"><span>Make a new account</span>${icon('arrowR', 18)}</a>
+      <details class="auth-details"><summary>I signed up with an email a long time ago</summary>
+        <form id="auth-form" class="auth-form" novalidate style="margin-top:14px">
+          ${authField({ name: 'email', label: 'Email', type: 'email', ic: 'user', auto: 'email', attrs: 'inputmode="email" required' })}
+          <p class="af-error" role="alert" hidden></p>
+          <button class="auth-submit ghost" type="submit"><span>Send reset link</span>${icon('arrowR', 18)}</button>
+        </form></details>
+      <p class="auth-alt"><a href="#/login" class="auth-link">← Back to sign in</a></p>`,
+    profile: `<h2 class="auth-title">Pick a username.</h2><p class="auth-sub">You’re signed in. One last step: the name people will see.</p>
+      <form id="auth-form" class="auth-form" novalidate>${userField}
+        <p class="af-error" role="alert" hidden></p>
+        <button class="auth-submit" type="submit"><span>Continue</span>${icon('arrowR', 18)}</button>
+        <button class="auth-submit ghost" type="button" data-act="sign-out"><span>Use a different account</span></button></form>`,
+  }[mode]
+  main.innerHTML = authShell(content)
 
-  const form = $('#auth-form'), btn = form.querySelector('[type=submit]')
-  form.querySelector('input').focus()
+  const form = $('#auth-form'); if (!form) return
+  const btn = form.querySelector('[type=submit]'), errBox = $('.af-error', form)
+  const showError = (msg) => { errBox.textContent = msg; errBox.hidden = false; form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake') }
+  if (!isMobile()) form.querySelector('input')?.focus()
+  form.addEventListener('input', () => { errBox.hidden = true })
+
+  // show / hide password, Caps Lock warning
+  form.addEventListener('click', (e) => {
+    const eye = e.target.closest('[data-eye]'); if (!eye) return
+    const input = eye.parentElement.querySelector('input'), show = input.type === 'password'
+    input.type = show ? 'text' : 'password'
+    eye.innerHTML = icon(show ? 'eyeOff' : 'eye', 18); eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password')
+  })
+  form.addEventListener('keyup', (e) => { const caps = e.getModifierState?.('CapsLock'); $$('.af-caps', form).forEach((el) => { el.hidden = !caps || !e.target.matches('[type=password], [data-pw]') }) })
+
+  // password strength (sign up)
+  if (form.password && form.password2) {
+    const labels = ['Too short', 'Weak', 'Okay', 'Good', 'Strong']
+    form.password.addEventListener('input', () => {
+      const n = form.password.value ? Math.max(1, passwordScore(form.password.value)) : 0
+      $('.af-meter', form).dataset.score = form.password.value.length < 6 ? (form.password.value ? 1 : 0) : n
+      $('#pw-hint').textContent = form.password.value ? `${form.password.value.length < 6 ? labels[0] : labels[n]} · at least 6 characters` : 'At least 6 characters. There’s no way to reset it, so pick one you’ll remember.'
+    })
+  }
 
   // Live username check: format first, then whether it's taken.
   const nameInput = form.username
@@ -2564,15 +2889,15 @@ function pageAuth(main, mode, q) {
     nameInput.addEventListener('input', () => {
       nameInput.value = nameInput.value.toLowerCase().replace(/\s/g, '_')
       const err = nameInput.value && validateUsername(nameInput.value)
-      $('#name-hint').textContent = err || 'This is all anyone sees. Don’t use your real name.'
-      $('#name-hint').style.color = err ? 'var(--danger)' : ''
-      $('#avail').textContent = ''
+      $('#name-hint').textContent = err || 'Lowercase letters, numbers and _. Don’t use your real name.'
+      $('#name-hint').classList.toggle('bad', !!err)
+      $('#avail').innerHTML = ''
       clearTimeout(t)
       if (nameInput.value && !err) t = setTimeout(async () => {
         const ok = await api.isUsernameAvailable(nameInput.value)
         if (!$('#avail')) return
-        $('#avail').innerHTML = ok ? '<span style="color:var(--brand)">✓ Available</span>' : '<span style="color:var(--danger)">✗ Taken</span>'
-      }, 350)
+        $('#avail').innerHTML = ok ? `<span class="ok">${icon('check', 15)} Available</span>` : '<span class="bad">Taken</span>'
+      }, 300)
     })
   }
 
@@ -2581,12 +2906,14 @@ function pageAuth(main, mode, q) {
     if (btn.disabled) return
     const email = form.email?.value.trim(), password = form.password?.value, username = nameInput?.value.trim()
     const login = form.login?.value.trim()
-    if (form.email && !/^\S+@\S+\.\S+$/.test(email)) return toast.error('Enter your email address.')
-    if (form.login && !login) return toast.error('Enter your username.')
-    if (form.password && password.length < 6) return toast.error('Passwords need at least 6 characters.')
-    if (form.password2 && form.password2.value !== password) return toast.error('The two passwords don’t match.')
-    if (nameInput) { const err = validateUsername(username); if (err) return toast.error(err) }
-    btn.disabled = true; authBusy = true; const label = btn.textContent; btn.textContent = 'One moment…'
+    if (form.email && !/^\S+@\S+\.\S+$/.test(email)) return showError('Enter your email address.')
+    if (form.login && !login) return showError('Enter your username.')
+    if (nameInput) { const err = validateUsername(username); if (err) return showError(err) }
+    if (form.password && !password) return showError('Enter your password.')
+    if (form.password && password.length < 6) return showError('Passwords need at least 6 characters.')
+    if (form.password2 && form.password2.value !== password) return showError('The two passwords don’t match.')
+    if (form.agree && !form.agree.checked) return showError('Please agree to the community rules.')
+    btn.disabled = true; authBusy = true; btn.classList.add('busy')
     try {
       if (mode === 'reset') {
         await api.resetPassword(email)
@@ -2597,12 +2924,68 @@ function pageAuth(main, mode, q) {
       if (mode === 'signup') await api.signUp({ password, username })
       if (mode === 'profile') await api.createProfile(username)
       await whenSession()
-      toast.ok(mode === 'login' ? `Welcome back, ${session.username}` : `Welcome to WWHS Hub, ${session.username}!`)
-      go(next === '/login' || next === '/signup' ? '/' : next)
+      if (mode === 'signup') { toast.ok(`Welcome to WWHS Hub, ${session.username}!`); return go('/setup?new=1' + (next !== '/' ? '&next=' + encodeURIComponent(next) : ''), true) }
+      toast.ok(`Welcome back, ${session.username}`)
+      go(next, true)
     } catch (err) {
-      toast.error(err.message)
+      showError(err.message)
       if (fauth.currentUser && !session && mode === 'signup') render()   // account made but name failed: show the username step
-    } finally { authBusy = false; if (btn.isConnected) { btn.disabled = false; btn.textContent = label } }
+    } finally { authBusy = false; if (btn.isConnected) { btn.disabled = false; btn.classList.remove('busy') } }
+  })
+}
+
+/** Step 2 of sign up (and "Edit my classes" later): your periods, classes and teachers. */
+function pageSetup(main, q) {
+  if (!session) return go('/login?next=/setup', true)
+  const first = q.get('new') === '1'
+  let next = q.get('next') || '/'
+  if (!next.startsWith('/') || /^\/(login|signup|reset|setup)/.test(next)) next = '/'
+  const saved = Object.entries(store.schedule?.periods || {}).sort(([a], [b]) => +a.slice(1) - +b.slice(1)).map(([, r]) => r)
+  const names = periodsSorted().map((p) => p.name)
+  const base = names.length ? names : DEFAULT_PERIODS
+  const rows = saved.length ? saved : base.map((period) => ({ period }))
+  const row = (r, i) => `<div class="cls-row" data-row>
+      <input class="cls-period" name="period" value="${esc(r.period || base[i] || `Period ${i + 1}`)}" maxlength="40" aria-label="Period name">
+      <div class="af-box">${icon('book', 17)}<input name="cls" list="dl-classes" value="${esc(r.cls || '')}" maxlength="60" placeholder="Class, e.g. AP Biology" aria-label="Class for ${esc(r.period || base[i] || '')}"></div>
+      <div class="af-box">${icon('user', 17)}<input name="teacher" list="dl-teachers" value="${esc(r.teacher || '')}" maxlength="60" placeholder="Teacher, e.g. Mr. Smith" aria-label="Teacher for ${esc(r.period || base[i] || '')}"></div>
+      <button type="button" class="cls-del" data-del aria-label="Remove this period">${icon('x', 16)}</button>
+    </div>`
+  const steps = first ? `<ol class="auth-steps" aria-label="Sign-up steps"><li class="done"><span>✓</span>Account</li><li class="on"><span>2</span>Your classes</li></ol>` : ''
+  main.innerHTML = authShell(`${steps}
+    <h2 class="auth-title">${first ? 'What are your classes?' : 'My classes.'}</h2>
+    <p class="auth-sub">Add your class and teacher for each period. Your <strong>My classes</strong> feed shows posts tagged with them. <span class="lock-note">${icon('lock', 13)} Only you can see your schedule.</span></p>
+    <form id="classes-form" class="auth-form" novalidate>
+      <div class="cls-head" aria-hidden="true"><span>Period</span><span>Class</span><span>Teacher</span><span></span></div>
+      <div id="cls-rows">${rows.map(row).join('')}</div>
+      <button type="button" class="auth-link add-row" id="add-row">${icon('plus', 16)} Add a period</button>
+      <datalist id="dl-classes">${Object.values(store.directory.classes).sort().map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
+      <datalist id="dl-teachers">${Object.values(store.directory.teachers).sort().map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
+      <p class="af-error" role="alert" hidden></p>
+      <div class="auth-actions">
+        <a class="auth-submit ghost" href="#${next}" id="skip-classes"><span>${first ? 'Skip for now' : 'Cancel'}</span></a>
+        <button class="auth-submit" type="submit"><span>${first ? 'Finish' : 'Save'}</span>${icon('arrowR', 18)}</button>
+      </div>
+    </form>`, { wide: true })
+  const form = $('#classes-form'), box = $('#cls-rows'), errBox = $('.af-error', form)
+  $('#add-row').addEventListener('click', () => {
+    const n = box.children.length; if (n >= 10) return toast('That’s a lot of periods! 10 is the max.')
+    box.insertAdjacentHTML('beforeend', row({ period: base[n] || `Period ${n + 1}` }, n))
+    box.lastElementChild.querySelector('[name=cls]').focus()
+  })
+  box.addEventListener('click', (e) => { const d = e.target.closest('[data-del]'); if (d) d.closest('[data-row]').remove() })
+  form.addEventListener('input', () => { errBox.hidden = true })
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const btn = form.querySelector('[type=submit]'); if (btn.disabled) return
+    const data = $$('[data-row]', box).map((r) => ({ period: r.querySelector('[name=period]').value, cls: r.querySelector('[name=cls]').value, teacher: r.querySelector('[name=teacher]').value }))
+    btn.disabled = true; btn.classList.add('busy')
+    try {
+      await api.saveSchedule(data)
+      const n = myTags().length
+      toast.ok(n ? 'Your classes are saved' : 'Saved', { desc: n ? 'Your My classes feed is ready.' : '' })
+      go(next === '/' ? '/?feed=classes' : next, true)
+    } catch (err) { errBox.textContent = err.message; errBox.hidden = false }
+    finally { if (btn.isConnected) { btn.disabled = false; btn.classList.remove('busy') } }
   })
 }
 
@@ -2703,7 +3086,7 @@ function onAuthChange(user) {
   ready = user ? attach(user.uid) : Promise.resolve()
   ready.then(async () => {
     const name = user?.email?.endsWith('@' + LOGIN_DOMAIN) ? user.email.split('@')[0] : null
-    if (user && name && !meRaw()) { try { await api.createProfile(name) } catch (e) { console.warn(e.message) } }
+    if (user && name && !meRaw() && !authBusy) { try { await api.createProfile(name) } catch (e) { console.warn(e.message) } }
     setSession(); booted = true; if (!authBusy) render()
   })
 }
@@ -2716,6 +3099,9 @@ function pageSettings(main) {
       <div class="seg" role="radiogroup" aria-label="Theme">${['light', 'dark', 'system'].map((t) =>
         `<button data-act="set-theme" data-theme="${t}" class="${theme === t ? 'on' : ''}" role="radio" aria-checked="${theme === t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>
     </section>
+    ${session ? `<section class="card card-pad stack"><h2 style="font-size:16px">My classes</h2>
+      <p class="muted">${myTags().length ? `${plural(Object.keys(store.schedule?.periods || {}).length, 'period')} saved. Only you can see them.` : 'Add your classes to get a feed of posts tagged with them.'}</p>
+      <a class="btn" href="#/setup" style="justify-self:start">${icon('school', 16)} Edit my classes</a></section>` : ''}
     ${session ? `<section class="card card-pad stack"><h2 style="font-size:16px">Account</h2>
       <p class="muted">Signed in as <strong style="color:var(--ink)">@${esc(session.username)}</strong>${session.role === 'admin' ? ' (admin)' : session.role === 'moderator' ? ' (moderator)' : ''}.${authUser?.email && !authUser.email.endsWith('@' + LOGIN_DOMAIN) ? `<br><span class="small">Login email (private): ${esc(authUser.email)}</span>` : ''}</p>
       <div class="row"><a class="btn" href="#/u/${esc(session.username)}">View profile</a><button class="btn" data-act="sign-out">${icon('logout', 18)} Sign out</button></div></section>` : ''}
@@ -2901,6 +3287,18 @@ function pageAdmin(main) {
   drawStats(); drawChart(); drawControls(); drawPeople()
   pageAdmin.redrawPeople = drawPeople; pageAdmin.redrawControls = () => drawControls(true)
   pageRefresh = () => { drawStats(); drawChart(); drawControls(); if (!$('#admin-people').contains(document.activeElement)) drawPeople() }
+}
+
+function pageTag(main, slug, q) {
+  if (!/^[ct]-[a-z0-9-]{1,40}$/.test(slug)) return pageNotFound(main)
+  const teacher = slug[0] === 't', inMine = myTags().includes(slug)
+  main.innerHTML = `<div class="page-head reveal"><div>
+      <span class="eyebrow">${teacher ? '🍎 Teacher' : '📚 Class'}${inMine ? ' · in your schedule' : ''}</span>
+      <h1 class="page-title" style="margin-top:14px">${esc(tagName(slug))}<span class="accent">.</span></h1>
+      <p class="muted" style="margin-top:10px">Posts tagged with this ${teacher ? 'teacher' : 'class'}.${teacher ? ' Keep it respectful: talk about the class, not the person.' : ''}</p></div>
+      ${isModNow() ? `<button class="btn btn-sm" data-act="tag-remove" data-slug="${slug}">${icon('trash', 15)} Remove name</button>` : ''}</div>
+    <div class="reveal d1">${sortBarHTML('/t/' + slug, q)}</div><div id="feed"></div>`
+  mountFeed($('#feed'), { tags: [slug], ...sortParams(q) }, { empty: `<p style="font-size:34px">${tagEmoji(slug)}</p><p class="big">No posts yet</p><p>Tag this ${teacher ? 'teacher' : 'class'} when you post.</p><a class="btn btn-primary" style="margin-top:18px" href="#/submit?tag=${slug}">${icon('plus', 16)} Create a post</a>` })
 }
 
 function pageNotFound(main) {
@@ -3245,6 +3643,7 @@ function openCmdk() {
     { group: 'Go to', label: 'Home feed', ic: icon('home', 18), run: () => go('/') },
     { group: 'Go to', label: 'Search', ic: icon('search', 18), kbd: ['/'], run: () => go('/search') },
     { group: 'Go to', label: 'Announcements', ic: icon('megaphone', 18), run: () => go('/announcements') },
+    ...(session ? [{ group: 'Go to', label: 'My classes', ic: icon('school', 18), run: () => go('/?feed=classes') }, { group: 'Go to', label: 'Edit my classes', ic: icon('gear', 18), run: () => go('/setup') }] : []),
     ...TOOLS.map((t) => ({ group: 'Tools', label: t.title, hint: t.desc, ic: `<span>${t.emoji}</span>`, run: () => go('/' + t.id) })),
     { group: 'Go to', label: 'Archive', ic: icon('archive', 18), run: () => go('/archive') },
     { group: 'Go to', label: 'Community rules', ic: icon('book', 18), run: () => go('/rules') },
@@ -3300,6 +3699,10 @@ function setTheme(t) {
    9. ACTIONS (click handlers), ROUTER, KEYBOARD SHORTCUTS, STARTUP
    ========================================================================== */
 const actions = {
+  async 'tag-remove'(el) {
+    if (!confirm('Remove this name from the shared list? Posts keep their tag.')) return
+    try { await api.removeTagName(el.dataset.slug); toast.ok('Removed'); go('/') } catch (e) { toast.error(e.message) }
+  },
   async 'admin-pause'() {
     const on = !settings.postingPaused
     try { await api.adminSetting('postingPaused', on); toast.ok(on ? 'Posting is paused for students' : 'Posting is back on'); pageAdmin.redrawControls?.(); $('[data-act="admin-pause"]')?.focus() } catch (e) { toast.error(e.message) }
@@ -3493,6 +3896,7 @@ function render({ soft = false } = {}) {
   const pathChanged = path !== lastPath; lastPath = path
   const open = ['login', 'signup', 'reset', 'rules', 'schedule', 'links', 'calendar', 'events'].includes(parts[0])
   const page = () => {
+    authLayout = false
     if (!booted) main.innerHTML = `<div class="stack" role="status" aria-label="Loading">${skeletonCards()}</div>`
     else if (authUser && !session && !['rules', 'schedule', 'links', 'calendar', 'events'].includes(parts[0])) pageAuth(main, 'profile', q)     // signed in, no username yet
     else if (!session && !open) pageWelcome(main)
@@ -3513,9 +3917,12 @@ function render({ soft = false } = {}) {
     else if (parts[0] === 'archive') pageArchive(main, q)
     else if (parts[0] === 'mod') pageMod(main)
     else if (parts[0] === 'admin') pageAdmin(main)
+    else if (parts[0] === 't' && parts[1]) pageTag(main, parts[1], q)
     else if (parts[0] === 'settings') pageSettings(main)
     else if (['login', 'signup', 'reset'].includes(parts[0])) pageAuth(main, parts[0], q)
+    else if (parts[0] === 'setup') pageSetup(main, q)
     else pageNotFound(main)
+    document.body.classList.toggle('auth-mode', authLayout)
     if (pathChanged) window.scrollTo(0, traversing && scrollMemory.has(location.hash) ? scrollMemory.get(location.hash) : 0)
     traversing = false
     uniqueTransitionNames()
