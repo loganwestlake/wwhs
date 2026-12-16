@@ -30,7 +30,7 @@
 <title>WWHS Hub</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="description" content="The student-run, moderated discussion board for WWHS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -677,6 +677,9 @@ h2.section-title { font-size: clamp(30px, 4.2vw, 52px); font-weight: 800; letter
 .board-hero .rule { border-radius: 14px; }
 
 /* Site banner (admin) and offline notice */
+#rules-notice { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 999; padding: 14px 18px; border-radius: 16px;
+  background: var(--danger); color: #fff; font-size: 14px; line-height: 1.45; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+#rules-notice code { background: rgba(255,255,255,.18); padding: 1px 6px; border-radius: 6px; }
 #site-banner { position: sticky; top: calc(73px + env(safe-area-inset-top)); z-index: 39; }
 .site-banner { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 16px; text-align: center;
   background: var(--brand); color: #fff; font-weight: 650; font-size: 14px; }
@@ -1267,13 +1270,27 @@ async function write(updates) {
 /* ---------- live data: listeners keep `store` in sync with the database ---------- */
 let changeTimer
 function changed() { clearTimeout(changeTimer); changeTimer = setTimeout(softRefresh, 120) }
+function showRulesNotice() {
+  if (document.getElementById('rules-notice')) return
+  const el = document.createElement('div')
+  el.id = 'rules-notice'; el.setAttribute('role', 'alert')
+  el.innerHTML = '<strong>WWHS Hub can’t load right now.</strong> The database isn’t accepting requests. ' +
+    'If you run this site: Firebase Console → Realtime Database → Rules, paste in <code>database.rules.json</code> from the repo, and click Publish.'
+  document.body.prepend(el)
+}
 function listen(path, apply, list = unsubs) {
   return new Promise((resolve) => {
     let first = true
     const off = fd.onValue(dbRef(path), (snap) => {
       apply(snap.val())
       if (first) { first = false; resolve() } else changed()
-    }, (err) => { console.warn('read failed:', path, err.message); if (first) { first = false; resolve() } })
+    }, (err) => {
+      console.warn('read failed:', path, err.message)
+      // The school tools and settings are public in database.rules.json. If even they are refused,
+      // the database is running locked rules: say so instead of showing an empty site.
+      if ((path === 'portal' || path === 'settings') && /permission/i.test(err.code || err.message)) showRulesNotice()
+      if (first) { first = false; resolve() }
+    })
     list.push(off)
   })
 }
