@@ -1211,6 +1211,8 @@ let unsubs = [], modUnsubs = []
 const dbRef = (path) => fd.ref(fdb, path)
 const serverNow = () => Date.now() + store.offset
 const stamp = () => fd.serverTimestamp()
+/** Shown in the footer and Settings. Bump it with every release: year.month.day.letter (a, b, c… for more than one a day). */
+const APP_VERSION = '2026.12.16.a'
 const newId = (prefix, key = uuid()) => prefix + key.replace(/-/g, '').slice(0, 19)
 const DELETED = { id: 'deleted', username: '[deleted]', avatarSeed: 'deleted', role: 'student' }
 const uid = () => authUser?.uid || null
@@ -3175,6 +3177,7 @@ function pageSettings(main) {
     ${session ? `<section class="card card-pad stack"><h2 style="font-size:16px">Account</h2>
       <p class="muted">Signed in as <strong style="color:var(--ink)">@${esc(session.username)}</strong>${session.role === 'admin' ? ' (admin)' : session.role === 'moderator' ? ' (moderator)' : ''}.${authUser?.email && !authUser.email.endsWith('@' + LOGIN_DOMAIN) ? `<br><span class="small">Login email (private): ${esc(authUser.email)}</span>` : ''}</p>
       <div class="row"><a class="btn" href="#/u/${esc(session.username)}">View profile</a><button class="btn" data-act="sign-out">${icon('logout', 18)} Sign out</button></div></section>` : ''}
+    <p class="small muted" style="text-align:center">WWHS Hub v${APP_VERSION}</p>
     </div>`
 }
 
@@ -3442,7 +3445,7 @@ async function renderChrome() {
     settings.postingPaused ? `<div class="site-banner paused">⏸️<span>Posting is paused right now.${isModNow() ? ' (Moderators can still post.)' : ''}</span></div>` : '',
     offline ? `<div class="site-banner offline">${icon('alert', 16)}<span>You’re offline. Anything you post will send when you’re back online.</span></div>` : '',
   ].join(''))
-  setHTML($('#site-foot'), `<div class="dots"><span>© ${new Date().getFullYear()} WWHS Hub</span><span class="dot"></span><span>Student-run</span><span class="dot"></span><span>Moderated</span><span class="dot"></span><span>Hernando County, Florida</span></div>
+  setHTML($('#site-foot'), `<div class="dots"><span>© ${new Date().getFullYear()} WWHS Hub</span><span class="dot"></span><span>Student-run</span><span class="dot"></span><span>Moderated</span><span class="dot"></span><span>Hernando County, Florida</span><span class="dot"></span><span title="App version">v${APP_VERSION}</span></div>
     <button class="arrow-link" data-act="to-top">Back to top <span class="circ">${icon('up', 16)}</span></button>`)
 
   const tab = (href, label, ic, match) => `<a href="#${href}" class="${match ? 'active' : ''}" aria-label="${label}">${ic}<span>${label}</span></a>`
