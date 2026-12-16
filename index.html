@@ -26,7 +26,7 @@
 <meta charset="utf-8">
 <!-- viewport-fit=cover lets the page use the full phone screen; we pad around the notch with env(safe-area-inset-*) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#eef1e9">
+<meta name="theme-color" content="#fafbf9">
 <title>WWHS Hub</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -34,7 +34,7 @@
 <meta name="description" content="The student-run, moderated discussion board for WWHS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2315803d'/%3E%3Cpath d='M14 20l6 24 6-16 6 16 6-24' stroke='%23fff' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='40' r='5' fill='%23bef264'/%3E%3C/svg%3E">
 <script>
   // Apply the saved theme before the page paints (prevents a white/dark flash).
@@ -46,46 +46,52 @@
 </script>
 <style>
 /* ==========================================================================
-   THEME: soft sage + white, black pill buttons, mint tags.
+   THEME: editorial green. Paper-white pages, sage heroes, deep-green pill
+   buttons, huge Archivo headlines with Inter body text.
    Every color comes from these variables. `.dark` swaps them for dark mode.
    ========================================================================== */
 :root {
-  --bg: #eef1e9;          /* page background (pale sage) */
-  --bg-2: #e2e8db;        /* bottom of the page gradient */
-  --surface: #f8f9f4;     /* cards */
-  --surface-grad: linear-gradient(180deg, #fafbf7 0%, #eef1e8 100%);
-  --surface-2: #e7ebe1;   /* hovers, inputs */
-  --white: #ffffff;       /* round icon buttons */
-  --line: #dde3d5;
-  --ink: #1b1e19;
-  --ink-2: #4b5446;
-  --ink-3: #848c7f;
-  --brand: #4c8a3d;       /* leaf green */
-  --brand-2: #6fae5b;
-  --neon: #8be37c;        /* bright accent (active votes, rings) */
-  --mint: #dcf5cc;        /* tag background */
-  --mint-ink: #2f5a24;    /* tag text */
-  --btn: #1b1d19;         /* black pill buttons */
+  --head: "Archivo", "Helvetica Neue", Arial, sans-serif;   /* headlines, labels, buttons */
+  --body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --bg: #fafbf9;          /* paper */
+  --bg-2: #fafbf9;
+  --cream: #e4ede7;       /* sage hero background */
+  --cream-2: #eff4f0;
+  --surface: #ffffff;     /* cards */
+  --surface-grad: #ffffff;
+  --surface-2: #eff4f0;   /* hovers, inputs */
+  --white: #ffffff;
+  --line: #d6e0d9;
+  --ink: #141a17;
+  --ink-2: #4c5752;
+  --ink-3: #7d8983;
+  --brand: #13603f;       /* deep green */
+  --brand-2: #1f7a52;
+  --brand-d: #0b4630;
+  --neon: #8cc63f;        /* lime accent */
+  --mint: #e2efd2;        /* tag background */
+  --mint-ink: #13603f;    /* tag text */
+  --btn: #13603f;         /* primary buttons */
   --btn-ink: #ffffff;
-  --up: #3f8f2f;
-  --down: #1b1d19;
-  --danger: #d6423a;
+  --up: #13603f;
+  --down: #141a17;
+  --danger: #c43b32;
   --warn-bg: #fbf1d3;
   --warn-ink: #6b4a06;
-  --shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 12px 32px -12px rgba(52, 72, 44, .18);
-  --shadow-sm: 0 2px 8px rgba(52, 72, 44, .10);
+  --shadow: 0 1px 2px rgba(20, 26, 23, .04);
+  --shadow-sm: 0 1px 3px rgba(20, 26, 23, .08);
+  --shadow-lift: 0 18px 40px -18px rgba(19, 96, 63, .28);
   --ease-spring: cubic-bezier(.2, 1.1, .3, 1);
   color-scheme: light;
 }
 .dark {
-  --bg: #101410; --bg-2: #0c0f0c; --surface: #191e18;
-  --surface-grad: linear-gradient(180deg, #1c221b 0%, #161a15 100%);
-  --surface-2: #232a22; --white: #262e25; --line: #2b3329;
-  --ink: #eef2ea; --ink-2: #b9c2b3; --ink-3: #7f897a;
-  --brand: #8be37c; --brand-2: #5fae4c; --neon: #8be37c; --mint: #243a1d; --mint-ink: #b9f0a5;
-  --btn: #eef2ea; --btn-ink: #121512; --up: #8be37c; --down: #eef2ea;
+  --bg: #0d120f; --bg-2: #0d120f; --cream: #15201a; --cream-2: #121a16;
+  --surface: #141b17; --surface-grad: #141b17; --surface-2: #1b2520; --white: #1b2520; --line: #26332c;
+  --ink: #eef3ef; --ink-2: #b4c1b9; --ink-3: #7f8c85;
+  --brand: #5fbf86; --brand-2: #4aa872; --brand-d: #8fd9ac; --neon: #8cc63f; --mint: #1d3326; --mint-ink: #9fe0b5;
+  --btn: #5fbf86; --btn-ink: #0b2417; --up: #5fbf86; --down: #eef3ef;
   --warn-bg: #3a2f10; --warn-ink: #fde68a;
-  --shadow: 0 12px 32px -12px rgba(0,0,0,.6); --shadow-sm: 0 2px 8px rgba(0,0,0,.4);
+  --shadow: none; --shadow-sm: 0 1px 3px rgba(0,0,0,.4); --shadow-lift: 0 18px 40px -18px rgba(0,0,0,.7);
   color-scheme: dark;
 }
 
@@ -95,7 +101,7 @@ html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 body {
   margin: 0; color: var(--ink); min-height: 100dvh;
   background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%) fixed;
-  font: 15px/1.5 "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font: 15.5px/1.6 var(--body);
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3 { margin: 0; text-wrap: balance; line-height: 1.2; font-weight: 600; }
@@ -539,6 +545,199 @@ a.chip::after { content: ""; position: absolute; inset: -10px -4px; }
 }
 .stat-ring strong { font-size: 22px; font-weight: 600; color: var(--ink); }
 
+
+/* ==========================================================================
+   EDITORIAL LAYER: the look of big type, thin borders and green pills.
+   Comes last so it refines the components above.
+   ========================================================================== */
+h1, h2, h3, .page-title, .post-title, .logo, .btn, .seg > *, .nav-link, .side-label, .chip, .badge, .act, .tabbar a,
+.cmdk-group, .score, .eyebrow, .arrow-link, .stat-num, .site-foot, .archive-head, .archive-day { font-family: var(--head); }
+
+/* Cards: white with a thin line instead of soft shadows. */
+.card, .empty { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 28px; }
+.post { transition: transform .35s var(--ease-spring), box-shadow .25s, border-color .2s; }
+.post:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: color-mix(in srgb, var(--brand) 35%, var(--line)); }
+.card-link::after { border-radius: 28px; }
+
+/* Huge headlines, last line in green. */
+.page-title { font-size: clamp(40px, 6.4vw, 84px); font-weight: 900; letter-spacing: -.045em; line-height: .95; }
+.page-title .accent, .hero-title .accent { color: var(--brand); }
+.post-title { font-weight: 700; letter-spacing: -.015em; }
+h2.section-title { font-size: clamp(30px, 4.2vw, 52px); font-weight: 800; letter-spacing: -.03em; line-height: 1.02; }
+
+/* Small uppercase labels, buttons and nav. */
+.btn { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; min-height: 48px; padding: 0 22px; }
+.btn-sm { font-size: 11.5px; min-height: 42px; padding: 0 18px; }
+.btn-primary { box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--brand) 70%, transparent); }
+.btn-primary:hover { filter: none; background: var(--brand-d); }
+.dark .btn-primary:hover { background: var(--brand-d); color: #0b2417; }
+.seg > * { font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; background: var(--white); }
+.seg > .on { background: var(--btn); color: var(--btn-ink); }
+.nav-link { font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.nav-link.active { background: var(--mint); color: var(--mint-ink); }
+.nav-link.active kbd { background: var(--white); color: var(--ink-2); }
+.side-label { text-transform: uppercase; letter-spacing: .1em; font-size: 10.5px; font-weight: 800; }
+.act { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.chip { border-radius: 8px; font-weight: 600; font-size: 12px; padding: 4px 10px; }
+.badge { border-radius: 6px; text-transform: uppercase; letter-spacing: .06em; font-size: 10px; }
+
+/* Eyebrow tag above a headline, e.g. [What we do] */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+  background: var(--mint); color: var(--mint-ink);
+}
+.eyebrow.lime { background: var(--neon); color: #12300c; box-shadow: 0 6px 18px -8px rgba(80, 130, 30, .6); }
+
+/* "LABEL  (↗)" links */
+.arrow-link {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font-size: 11.5px; font-weight: 800;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--ink);
+}
+.arrow-link .circ {
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--white);
+  display: inline-flex; align-items: center; justify-content: center; transition: transform .35s var(--ease-spring), background-color .2s, color .2s;
+}
+.arrow-link:hover .circ { transform: rotate(45deg); background: var(--brand); color: var(--btn-ink); border-color: transparent; }
+
+/* Header + logo */
+.header { background: color-mix(in srgb, var(--bg) 86%, transparent); border-bottom: 1px solid var(--line); }
+.logo { gap: 10px; }
+.logo-mark { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; color: var(--brand); }
+.logo-text { display: grid; line-height: .95; font-size: 14px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; }
+.logo-text small { font-size: 8.5px; letter-spacing: .2em; font-weight: 700; color: var(--ink-2); margin-top: 3px; }
+.icon-btn { border: 1px solid var(--line); box-shadow: none; }
+.search-box { background: var(--white); }
+
+/* Sage hero with a curved bottom edge */
+.hero {
+  position: relative; overflow: hidden; text-align: center; border-radius: 32px; margin-bottom: 22px;
+  padding: clamp(36px, 7vw, 72px) clamp(18px, 4vw, 48px) 0;
+  background: linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 70%, var(--bg) 100%); border: 1px solid var(--line);
+}
+.hero { container-type: inline-size; }
+.hero-title { font-size: clamp(38px, 14cqi, 112px); font-weight: 900; letter-spacing: -.05em; line-height: .92; margin: 18px 0 0; }
+.hero-title .pic {
+  display: inline-block; vertical-align: middle; width: 1.6em; height: .82em; border-radius: 999px; margin: 0 .08em;
+  background: radial-gradient(60% 80% at 30% 20%, #fff8 0, transparent 60%), linear-gradient(180deg, #b9d7e8 0%, #cfe5d8 42%, #3f8a53 43%, #2c6b3f 100%);
+  box-shadow: 0 10px 24px -12px rgba(19, 96, 63, .6), inset 0 0 0 3px rgba(255,255,255,.5); transform: translateY(-.06em);
+}
+.hero-lead { max-width: 560px; margin: 22px auto 0; color: var(--ink-2); font-size: 17px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; margin-top: 26px; }
+.hero-strip {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; gap: 16px 18px; margin-top: 40px;
+  padding: 18px 4px 22px; border-top: 1px solid var(--line);
+}
+.hero-strip .item { display: flex; align-items: center; gap: 10px; text-align: left; font-family: var(--head); font-weight: 800; font-size: 15px; line-height: 1.05; color: var(--ink-2); }
+@container (min-width: 620px) { .hero-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hero-strip .item small { display: block; font-size: 8.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--ink-3); }
+
+/* Big green stats */
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 12px; padding: 30px 12px; text-align: center; }
+@media (min-width: 700px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stat-num { font-size: clamp(44px, 6vw, 72px); font-weight: 900; letter-spacing: -.04em; line-height: 1; color: var(--brand); }
+.stat-label { font-family: var(--head); font-weight: 700; margin-top: 8px; }
+.stat-sub { font-size: 13px; color: var(--ink-3); }
+
+/* Feature cards: icon circle, title, text, #tags, arrow */
+.features { display: grid; gap: 14px; }
+@media (min-width: 900px) { .features { grid-template-columns: repeat(3, 1fr); } }
+.feature { display: flex; flex-direction: column; gap: 10px; padding: 24px; }
+.feature .ic { width: 42px; height: 42px; border-radius: 50%; background: var(--surface-2); display: flex; align-items: center; justify-content: center; color: var(--ink-2); }
+.feature h3 { font-size: 19px; font-weight: 700; margin-top: 6px; }
+.feature p { color: var(--ink-2); font-size: 14.5px; }
+.feature .foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 10px; font-size: 12px; color: var(--ink-2); }
+.feature .foot .circ { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+.section { text-align: center; padding: 48px 0 26px; }
+.section .section-title { margin: 14px 0 0; }
+
+/* Votes */
+.vote-btn { border: 1px solid var(--line); box-shadow: none; }
+.vote-btn.up.on { background: var(--brand); color: var(--btn-ink); border-color: transparent; }
+.vote-btn.down.on { background: var(--ink); color: var(--bg); border-color: transparent; }
+.score { font-weight: 800; }
+
+/* Board header: sage band */
+.board-hero .band { background: linear-gradient(180deg, var(--cream), var(--cream-2)); }
+.dark .board-hero .band { background: linear-gradient(180deg, var(--cream), var(--cream-2)); }
+.board-hero .band::after { background: var(--surface); }
+.glass { color: var(--ink); background: var(--white); border: 1px solid var(--line); backdrop-filter: none; font-family: var(--head); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+.board-hero .emoji-tile { border: 1px solid var(--line); box-shadow: none; }
+.board-hero .rule { border-radius: 14px; }
+
+/* Tools */
+.tools-wrap { container-type: inline-size; }
+.tools-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+/* five tiles: 1 wide + 2 pairs on phones, 2 wide + 3 on wider columns */
+.tools-wrap .tools-grid { grid-template-columns: repeat(2, 1fr); }
+.tools-wrap .tool:first-child { grid-column: span 2; }
+@container (min-width: 560px) {
+  .tools-wrap .tools-grid { grid-template-columns: repeat(6, 1fr); }
+  .tools-wrap .tool { grid-column: span 2; }
+  .tools-wrap .tool:nth-child(-n+2) { grid-column: span 3; }
+}
+.tool { padding: 20px; }
+.tool p, .tools-grid .feature p { min-height: 2.6em; }
+.feature .open { font-family: var(--head); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.feature { position: relative; transition: transform .35s var(--ease-spring), box-shadow .25s, border-color .2s; }
+a.feature:hover, .tools-grid .feature:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: color-mix(in srgb, var(--brand) 35%, var(--line)); }
+a.feature:hover .circ { background: var(--brand); color: var(--btn-ink); border-color: transparent; }
+.progress { height: 10px; max-width: 520px; margin: 22px auto 0; border-radius: 999px; background: var(--white); border: 1px solid var(--line); overflow: hidden; }
+.progress span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand), var(--neon)); transition: width 1s linear; }
+.period-row.on { background: var(--mint); border-radius: 22px; }
+.period-row.on .archive-title { color: var(--mint-ink); }
+.photo-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.photo-tile { position: relative; display: block; aspect-ratio: 1; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); }
+.photo-tile .img-wrap { position: absolute; inset: 0; border-radius: 0; max-height: none; }
+.photo-tile .img-wrap img { object-fit: cover; }
+.photo-cap { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 6px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; color: #fff;
+  background: rgba(20, 26, 23, .55); backdrop-filter: blur(8px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .2s; }
+.photo-tile:hover .photo-cap, .photo-tile:focus-visible .photo-cap { opacity: 1; }
+@media (hover: none) { .photo-cap { opacity: 1; } }
+select.input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%), linear-gradient(135deg, var(--ink-3) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 55%, calc(100% - 15px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+
+/* Announcements */
+.ann.pinned { border-color: color-mix(in srgb, var(--neon) 70%, var(--line)); box-shadow: inset 4px 0 0 var(--neon); }
+
+/* Archive */
+.archive-month { margin-bottom: 26px; }
+.archive-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 6px 10px; font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+.archive-head .muted { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.archive-card { padding: 6px; }
+.archive-row { display: flex; align-items: center; gap: 16px; padding: 12px 14px; border-radius: 22px; min-height: 64px; color: var(--ink-3); }
+.archive-row + .archive-row { border-top: 1px solid var(--line); border-radius: 0; }
+.archive-row:hover { background: var(--surface-2); border-radius: 22px; }
+.archive-day { width: 44px; flex-shrink: 0; text-align: center; font-size: 26px; font-weight: 900; color: var(--brand); letter-spacing: -.03em; }
+.archive-title { flex: 1; min-width: 0; display: grid; gap: 2px; color: var(--ink); font-weight: 600; }
+
+/* Profile karma */
+.stat-ring { box-shadow: none; border: 1px solid var(--line); }
+.stat-ring strong { font-family: var(--head); font-weight: 900; font-size: 30px; color: var(--brand); }
+
+/* Floating tab bar (phones) and toasts: ink */
+.tabbar { background: var(--ink); }
+.dark .tabbar { background: #eef3ef; }
+.tabbar a { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; }
+.dark .tabbar a { color: #141a17; }
+.dark .tabbar a.active { background: #141a17; color: #eef3ef; }
+.tabbar .plus-dot { background: var(--neon); color: #12300c; }
+.count-dot { background: var(--neon); color: #12300c; }
+
+/* Footer */
+.site-foot {
+  max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
+  padding: 22px max(16px, env(safe-area-inset-left)) calc(110px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line);
+  font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2);
+}
+.site-foot .dots { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.site-foot .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
+@media (min-width: 768px) { .site-foot { padding: 22px 24px 28px; } }
+
+/* Scroll-in reveal, like the reference site (skipped for reduced motion). */
+.reveal { animation: reveal .7s cubic-bezier(.2,.8,.2,1) both; }
+.reveal.d1 { animation-delay: .08s } .reveal.d2 { animation-delay: .16s } .reveal.d3 { animation-delay: .24s }
+@keyframes reveal { from { opacity: 0; transform: translateY(18px); } }
+
 /* ---------- View transitions ---------- */
 ::view-transition-old(root) { animation: 120ms ease-out both vt-out; }
 ::view-transition-new(root) { animation: 220ms cubic-bezier(.2,.8,.2,1) both vt-in; }
@@ -557,6 +756,7 @@ a.chip::after { content: ""; position: absolute; inset: -10px -4px; }
     <main id="main" tabindex="-1"></main>
     <aside class="side-right"><div class="sticky-side" id="side-right"></div></aside>
   </div>
+  <footer class="site-foot" id="site-foot"></footer>
   <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
   <div class="toasts" id="toasts" aria-live="polite"></div>
   <div class="sheet-root" id="sheet-root"></div>
@@ -627,6 +827,10 @@ const ICONS = {
   check: '<path d="m5 12 5 5L20 7"/>',
   alert: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.5v.5"/>',
   refresh: '<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/>',
+  megaphone: '<path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/>',
+  archive: '<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',
+  pin: '<path d="M9 4h6l-1 6 4 3H6l4-3z"/><path d="M12 13v8"/>',
+  ne: '<path d="M7 17 17 7M8 7h9v9"/>',
   logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
 }
 const icon = (name, size = 20, extra = '') =>
@@ -728,9 +932,10 @@ class ApiError extends Error {
 let fa = null, fd = null        // Firebase Auth / Database modules (loaded in start())
 let fauth = null, fdb = null    // Firebase Auth / Database instances
 let authUser = null             // signed-in Firebase user (holds the private email)
-const emptyStore = () => ({ users: {}, posts: {}, votes: {}, comments: {}, cvotes: {}, held: {}, myHeld: {}, reports: {}, warnings: {}, hidden: {}, lastPost: 0, offset: 0 })
+const emptyStore = () => ({ users: {}, posts: {}, votes: {}, comments: {}, cvotes: {}, held: {}, myHeld: {}, reports: {}, warnings: {}, hidden: {}, announcements: {}, lastPost: 0, offset: 0 })
 let store = emptyStore()
 let ready = Promise.resolve()
+let portal = { periods: {}, links: {}, calendar: {} }   // school tools: public, loaded once at startup
 let unsubs = [], modUnsubs = []
 
 const dbRef = (path) => fd.ref(fdb, path)
@@ -824,6 +1029,7 @@ async function attach(id) {
     listen('lastPost/' + id, (v) => { store.lastPost = v || 0 }),
     listen('heldByUser/' + id, (v) => { loadMyHeld(v) }),
     listen('.info/serverTimeOffset', (v) => { store.offset = v || 0 }),
+    listen('announcements', (v) => { store.announcements = v || {} }),
   ])
   syncModListeners()
 }
@@ -1040,6 +1246,45 @@ const api = {
   },
   async myWarnings() { return entries(store.warnings).filter(([, w]) => !w.ack).map(([id, w]) => ({ id, ...w })) },
   async ackWarning(id) { const me = meRaw(); if (me) await write({ [`warnings/${me.id}/${id}/ack`]: true }) },
+
+  async portalAdd(kind, data) { needMod(); await write({ [`portal/${kind}/${newId(kind[0])}`]: data }) },
+  async portalRemove(kind, id) {
+    needMod()
+    const copy = portal[kind]?.[id]
+    await write({ [`portal/${kind}/${id}`]: null })
+    return copy
+  },
+  async portalRestore(kind, id, copy) { needMod(); await write({ [`portal/${kind}/${id}`]: copy }) },
+
+  async stats() {
+    await ready
+    const posts = Object.values(store.posts).filter((p) => p.status === 'published').length
+    let comments = 0
+    for (const cs of Object.values(store.comments)) for (const c of Object.values(cs)) if (c.status === 'published') comments++
+    return { posts, comments, members: Object.keys(store.users).length, announcements: Object.keys(store.announcements).length }
+  },
+
+  /* ----- announcements (moderators post, everyone reads) ----- */
+  async listAnnouncements() {
+    await ready
+    return entries(store.announcements).map(([id, a]) => ({ id, ...a, author: pub(a.authorId) }))
+      .sort((a, b) => (b.pinned === true) - (a.pinned === true) || b.createdAt - a.createdAt)
+  },
+  async createAnnouncement({ title, body, pinned }) {
+    const me = needMod()
+    title = title.trim(); body = body.trim()
+    if (title.length < 3) throw new ApiError('validation', 'Title needs at least 3 characters.')
+    if (title.length > 200 || body.length > 5000) throw new ApiError('validation', 'That’s too long.')
+    await write({ ['announcements/' + newId('a')]: { title, body, authorId: me.id, createdAt: stamp(), pinned: !!pinned } })
+  },
+  async pinAnnouncement(id, pinned) { needMod(); await write({ [`announcements/${id}/pinned`]: pinned }) },
+  async deleteAnnouncement(id) {
+    needMod()
+    const copy = store.announcements[id]
+    await write({ ['announcements/' + id]: null })
+    return copy
+  },
+  async restoreAnnouncement(id, copy) { needMod(); await write({ ['announcements/' + id]: copy }) },
 
   /* ----- reports & moderation ----- */
   async report({ targetType, targetId, reason, details }) {
@@ -1291,6 +1536,16 @@ const skeletonComments = () => [0, 1, 0].map((d) => `
  * Renders a feed into `el`. Shows cached posts immediately (with a small
  * "Refreshing" pill) or skeletons, then swaps in fresh data.
  */
+/** Keeps each view-transition-name unique (a post can show up twice, e.g. in a feed and a preview). */
+function uniqueTransitionNames() {
+  const seen = new Set()
+  for (const el of $$('[style*="view-transition-name"]')) {
+    const n = el.style.viewTransitionName
+    if (seen.has(n)) el.style.viewTransitionName = 'none'
+    else seen.add(n)
+  }
+}
+
 async function mountFeed(el, params, { showBoard = true, empty = '<p class="big">Nothing here yet</p>' } = {}) {
   const key = feedKey(params), tok = routeToken
   const draw = (ids, refreshing) => {
@@ -1305,7 +1560,7 @@ async function mountFeed(el, params, { showBoard = true, empty = '<p class="big"
     // keep any optimistic "posting…" placeholders at the top
     const temps = (lists.get(key) || []).filter((id) => id.startsWith('temp_'))
     lists.set(key, [...temps, ...ids])
-    if (tok === routeToken && el.isConnected) draw(lists.get(key), false)
+    if (tok === routeToken && el.isConnected) { draw(lists.get(key), false); uniqueTransitionNames() }
   } catch (e) {
     if (!cached && el.isConnected) el.innerHTML = `<div class="empty">Couldn’t load posts. <button class="btn btn-sm" data-act="reload">Try again</button></div>`
   }
@@ -1369,6 +1624,9 @@ function composerHTML(postId, parentId = '', placeholder = 'Add a comment…') {
   </form>`
 }
 
+/** Small uppercase link with a round arrow button, e.g. "BROWSE THE ARCHIVE (↗)". */
+const arrowLink = (href, label, ic = 'chevR') => `<a class="arrow-link" href="${href}">${label} <span class="circ">${icon(ic, 16)}</span></a>`
+
 function rulesCardHTML() {
   return `<section class="card card-pad">
     <h2 class="row" style="font-size:14px;margin-bottom:10px"><span style="color:var(--brand)">${icon('shield', 16)}</span> Hub rules</h2>
@@ -1402,9 +1660,30 @@ function sortBarHTML(base, q) {
 const sortParams = (q) => ({ sort: q.get('sort') || 'hot', range: q.get('t') || 'day' })
 
 function pageHome(main, q) {
-  main.innerHTML = `<div class="page-head"><div><p class="muted" style="font-weight:600;margin-bottom:6px">WWHS Hub</p><h1 class="page-title">What’s happening<br>at WWHS</h1></div></div>
-    ${sortBarHTML('/', q)}<div id="feed"></div>`
-  mountFeed($('#feed'), sortParams(q), { empty: `<p style="font-size:34px">🌱</p><p class="big">Nothing here yet</p><p>Be the first to start a conversation.</p><a class="btn btn-primary" style="margin-top:18px" href="#/submit">${icon('plus', 18)} Create a post</a>` })
+  api.listAnnouncements().then((list) => {
+    const a = list[0], slot = $('#home-ann')
+    // Show the pinned one, or the newest one if it's from the last two weeks.
+    if (!slot || !a || !(a.pinned || serverNow() - a.createdAt < 14 * 86400000)) return
+    slot.innerHTML = announcementHTML(a, false, true)
+  })
+  main.innerHTML = `<section class="hero reveal">
+      <span class="eyebrow lime">${icon('home', 14)} WWHS · Hernando County, FL</span>
+      <h1 class="hero-title">What’s <span class="pic" aria-hidden="true"></span> Happening<br><span class="accent">at WWHS.</span></h1>
+      <p class="hero-lead">Lunch takes, game recaps, homework help, events and lost &amp; found, from the students who are actually there.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#/submit">${icon('plus', 16)} Create a post</a>${arrowLink('#/archive', 'Browse the archive', 'ne')}</div>
+      <div class="hero-strip" id="home-stats">
+        ${[['Posts', 'on the board'], ['Members', 'students & staff'], ['Comments', 'and counting'], ['Boards', 'to explore']].map(([l, s]) =>
+          `<div class="item"><span class="stat-num" style="font-size:34px" data-stat="${l.toLowerCase()}">–</span><span>${l}<small>${s}</small></span></div>`).join('')}
+      </div>
+    </section>
+    <div id="home-ann" class="reveal d1" style="margin-bottom:18px"></div>
+    <div class="reveal d1" style="margin-bottom:26px">${toolsGridHTML()}</div>
+    <div class="reveal d2">${sortBarHTML('/', q)}</div><div id="feed"></div>`
+  api.stats().then((st) => {
+    const vals = { posts: st.posts, members: st.members, comments: st.comments, boards: BOARDS.length }
+    $$('[data-stat]').forEach((el) => { el.textContent = compact(vals[el.dataset.stat] ?? 0) })
+  })
+  mountFeed($('#feed'), sortParams(q), { empty: `<p style="font-size:34px">🌱</p><p class="big">Nothing here yet</p><p>Be the first to start a conversation.</p><a class="btn btn-primary" style="margin-top:18px" href="#/submit">${icon('plus', 16)} Create a post</a>` })
 }
 
 function pageBoard(main, id, q) {
@@ -1425,6 +1704,9 @@ function pageBoard(main, id, q) {
 
 function pageBoards(main) {
   main.innerHTML = `<h1 class="page-title" style="margin-bottom:14px">Boards</h1>
+    <div class="row" style="margin-bottom:14px"><a class="btn" href="#/announcements">${icon('megaphone', 18)} Announcements</a><a class="btn" href="#/archive">${icon('archive', 18)} Archive</a></div>
+    <h2 class="archive-head" style="padding:6px 6px 10px">Tools</h2><div style="margin-bottom:22px">${toolsGridHTML()}</div>
+    <h2 class="archive-head" style="padding:6px 6px 10px">Boards</h2>
     <div class="grid-2">${BOARDS.map((b) => `<a class="card card-pad row" style="flex-wrap:nowrap;gap:14px" href="#/b/${b.id}" data-pf-board="${b.id}">
       <span style="width:52px;height:52px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">${b.emoji}</span>
       <span style="min-width:0"><strong>${esc(b.name)}</strong><br><span class="muted small">${esc(b.description)}</span></span></a>`).join('')}</div>
@@ -1444,7 +1726,7 @@ function pagePost(main, id) {
           <div class="vote-col">${live ? voteHTML('post', p) : ''}</div>
           <div class="post-main" style="gap:12px">
             ${metaHTML(p)}
-            <h1 style="font-size:clamp(24px,4vw,32px);font-weight:500;letter-spacing:-.02em;view-transition-name:t-${p.id}">${esc(p.title)}</h1>
+            <h1 style="font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.05;view-transition-name:t-${p.id}">${esc(p.title)}</h1>
             ${p.body ? `<div style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px">${esc(p.body)}</div>` : ''}
             ${imageHTML(p, true)}
             <div class="post-foot">
@@ -1688,6 +1970,295 @@ function pageProfile(main, username) {
   }
 }
 
+/* ==========================================================================
+   SCHOOL TOOLS: Schedule Tracker, Student Links, Campus Calendar, WWHS Events,
+   Photo Portal. Anyone can view them; moderators fill them in from the page.
+   ========================================================================== */
+const TOOLS = [
+  { id: 'schedule', emoji: '🕒', title: 'Schedule Tracker', desc: 'Live class timing and countdowns.' },
+  { id: 'links', emoji: '🔗', title: 'Student Links', desc: 'Canvas, Skyward, and resources.' },
+  { id: 'calendar', emoji: '📅', title: 'Campus Calendar', desc: 'Important dates and holidays.' },
+  { id: 'events', emoji: '📣', title: 'WWHS Events', desc: 'Spirit weeks and club meetings.' },
+  { id: 'photos', emoji: '📸', title: 'Photo Portal', desc: 'Approved photos from around campus.' },
+]
+const KINDS = {
+  holiday: ['🏖️', 'No school'], early: ['⏰', 'Early release'], exam: ['📝', 'Exams'], event: ['🎉', 'Event'],
+  spirit: ['💚', 'Spirit week'], club: ['🧩', 'Club meeting'], sports: ['🏆', 'Sports'],
+}
+const EVENT_KINDS = ['event', 'spirit', 'club', 'sports']
+
+/** Tool tiles (used on the home and welcome pages). */
+function toolsGridHTML(locked = false) {
+  return `<div class="tools-wrap"><div class="tools-grid">${TOOLS.map((t) => `<a class="card feature tool" href="#/${locked && t.id === 'photos' ? 'signup' : t.id}">
+      <span class="ic" style="font-size:20px">${t.emoji}</span><h3>${t.title}</h3><p>${t.desc}</p>
+      <span class="foot"><span class="open">Open</span><span class="circ">${icon('ne', 16)}</span></span></a>`).join('')}</div></div>`
+}
+
+/* ---------- small date/time helpers (all in the viewer's local time) ---------- */
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+const parseDay = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d) }
+const minutesOf = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m }
+const clock = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}` }
+function countdown(sec) {
+  sec = Math.max(0, Math.floor(sec))
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60
+  return h ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`
+}
+const portalList = (kind) => entries(portal[kind]).map(([id, v]) => ({ id, ...v }))
+const periodsSorted = () => portalList('periods').sort((a, b) => minutesOf(a.start) - minutesOf(b.start))
+/** Calendar items covering a given day (multi-day items included). */
+const calendarOn = (day) => portalList('calendar').filter((c) => c.date <= day && (c.endDate || c.date) >= day)
+
+/** Header used by every tool page. */
+const toolHead = (eyebrow, first, accent) => `<div class="page-head reveal"><div><span class="eyebrow">${eyebrow}</span>
+  <h1 class="page-title" style="margin-top:14px">${first}<br><span class="accent">${accent}</span></h1></div></div>`
+const isMod = () => session?.role === 'moderator'
+/** Wires a moderator "add" form: collects named fields, validates, saves, resets. */
+function bindPortalForm(form, kind, collect) {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const btn = form.querySelector('[type=submit]'); if (btn.disabled) return
+    let data
+    try { data = collect(form) } catch (err) { return toast.error(err.message) }
+    btn.disabled = true
+    try { await api.portalAdd(kind, data); form.reset(); toast.ok('Saved'); render({ soft: true }) }
+    catch (err) { toast.error(err.message) } finally { btn.disabled = false }
+  })
+}
+const delBtn = (kind, id) => isMod() ? `<button class="icon-btn" style="width:40px;height:40px" data-act="portal-del" data-kind="${kind}" data-id="${id}" aria-label="Delete">${icon('trash', 16)}</button>` : ''
+
+/* ---------- Schedule Tracker ---------- */
+let scheduleTimer   // one countdown at a time, even when the page redraws
+function pageSchedule(main) {
+  main.innerHTML = `${toolHead('Live · updates every second', 'Schedule', 'Tracker.')}
+    <section class="hero reveal d1" style="padding-bottom:36px" id="sched-now" aria-live="polite"></section>
+    <div class="card reveal d2" id="sched-list" style="padding:6px"></div>
+    ${isMod() ? `<form class="card card-pad stack" id="period-form" style="margin-top:18px">
+      <h2 style="font-size:18px">Add a period</h2>
+      <div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+        <label class="field"><span>Name</span><input class="input" name="name" maxlength="40" placeholder="1st Period" required></label>
+        <label class="field"><span>Starts</span><input class="input" type="time" name="start" required></label>
+        <label class="field"><span>Ends</span><input class="input" type="time" name="end" required></label>
+      </div>
+      <button class="btn btn-primary" type="submit" style="justify-self:start">Add period</button></form>` : ''}`
+  if (isMod()) bindPortalForm($('#period-form'), 'periods', (f) => {
+    const name = f.name.value.trim(), start = f.start.value, end = f.end.value
+    if (!name || !start || !end) throw new Error('Fill in the name and both times.')
+    if (minutesOf(end) <= minutesOf(start)) throw new Error('The end time must be after the start time.')
+    return { name, start, end }
+  })
+  const list = periodsSorted()
+  const tick = () => {
+    const box = $('#sched-now'); if (!box) return clearInterval(timer)
+    const now = new Date(), mins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60
+    const off = calendarOn(ymd(now)).find((c) => c.kind === 'holiday')
+    const weekend = now.getDay() === 0 || now.getDay() === 6
+    let label = '', big = '', sub = '', pct = null, current = null
+    if (!list.length) { label = 'No schedule yet'; big = '–'; sub = isMod() ? 'Add the bell schedule below.' : 'A moderator hasn’t added the bell schedule yet.' }
+    else if (off || weekend) { label = 'No school today'; big = off ? KINDS.holiday[0] : '😴'; sub = off ? esc(off.title) : 'Enjoy the weekend.' }
+    else {
+      current = list.find((p) => minutesOf(p.start) <= mins && mins < minutesOf(p.end))
+      const next = list.find((p) => minutesOf(p.start) > mins)
+      if (current) {
+        const left = (minutesOf(current.end) - mins) * 60
+        label = esc(current.name); big = countdown(left); sub = `left · ends at ${clock(current.end)}${next ? ` · next: ${esc(next.name)}` : ''}`
+        pct = (mins - minutesOf(current.start)) / (minutesOf(current.end) - minutesOf(current.start))
+      } else if (next) {
+        const first = next === list[0]
+        label = first ? 'School starts in' : 'Passing period'; big = countdown((minutesOf(next.start) - mins) * 60)
+        sub = `until ${esc(next.name)} at ${clock(next.start)}`
+      } else { label = 'School’s out'; big = '🎒'; sub = 'See you tomorrow.' }
+    }
+    box.innerHTML = `<span class="eyebrow lime">${now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</span>
+      <p class="stat-label" style="margin-top:18px;font-size:20px">${label}</p>
+      <p class="hero-title num" style="font-size:clamp(48px,18cqi,128px);margin-top:6px;color:var(--brand)">${big}</p>
+      <p class="hero-lead" style="margin-top:12px">${sub}</p>
+      ${pct !== null ? `<div class="progress" role="progressbar" aria-valuenow="${Math.round(pct * 100)}" aria-valuemin="0" aria-valuemax="100"><span style="width:${(pct * 100).toFixed(1)}%"></span></div>` : ''}`
+    $$('#sched-list [data-period]').forEach((row) => row.classList.toggle('on', row.dataset.period === current?.id))
+  }
+  $('#sched-list').innerHTML = list.length ? list.map((p) => `<div class="archive-row period-row" data-period="${p.id}">
+      <span class="archive-title">${esc(p.name)}<span class="small muted num">${clock(p.start)} – ${clock(p.end)}</span></span>
+      <span class="small muted num">${minutesOf(p.end) - minutesOf(p.start)} min</span>${delBtn('periods', p.id)}</div>`).join('')
+    : '<p class="muted" style="padding:20px;text-align:center">No periods yet.</p>'
+  clearInterval(scheduleTimer); const timer = scheduleTimer = setInterval(tick, 1000)
+  tick()
+}
+
+/* ---------- Student Links ---------- */
+function pageLinks(main) {
+  const links = portalList('links').sort((a, b) => a.title.localeCompare(b.title))
+  main.innerHTML = `${toolHead('Quick access', 'Student', 'Links.')}
+    <div class="tools-grid reveal d1">${links.map((l) => `<div class="card feature" style="position:relative">
+        <span class="ic" style="font-family:var(--head);font-weight:900;color:var(--brand)">${esc(l.title[0].toUpperCase())}</span>
+        <h3><a class="card-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a></h3>
+        <p>${esc(l.note || new URL(l.url).hostname)}</p>
+        <span class="foot" style="position:relative;z-index:1"><span class="open">Open</span>${delBtn('links', l.id) || `<span class="circ">${icon('ne', 16)}</span>`}</span>
+      </div>`).join('')}</div>
+    ${links.length ? '' : `<div class="empty"><p style="font-size:34px">🔗</p><p class="big">No links yet</p><p>${isMod() ? 'Add Canvas, Skyward and other resources below.' : 'A moderator will add Canvas, Skyward and more soon.'}</p></div>`}
+    ${isMod() ? `<form class="card card-pad stack" id="link-form" style="margin-top:18px">
+      <h2 style="font-size:18px">Add a link</h2>
+      <label class="field"><span>Name</span><input class="input" name="title" maxlength="60" placeholder="Canvas" required></label>
+      <label class="field"><span>Web address</span><input class="input" name="url" type="url" maxlength="500" placeholder="https://…" required></label>
+      <label class="field"><span>Short note <span class="muted" style="font-weight:400">(optional)</span></span><input class="input" name="note" maxlength="140" placeholder="Assignments and grades"></label>
+      <button class="btn btn-primary" type="submit" style="justify-self:start">Add link</button></form>` : ''}`
+  if (isMod()) bindPortalForm($('#link-form'), 'links', (f) => {
+    const title = f.title.value.trim(), url = f.url.value.trim(), note = f.note.value.trim()
+    if (!title) throw new Error('Give the link a name.')
+    let u; try { u = new URL(url) } catch (e) { throw new Error('That web address doesn’t look right.') }
+    if (u.protocol !== 'https:') throw new Error('Use a secure https:// address.')
+    return { title, url: u.href, ...(note ? { note } : {}), createdAt: stamp() }
+  })
+}
+
+/* ---------- Campus Calendar + WWHS Events ---------- */
+function calendarListHTML(items, emptyText) {
+  if (!items.length) return `<div class="empty"><p style="font-size:34px">📅</p><p class="big">Nothing scheduled</p><p>${emptyText}</p></div>`
+  const months = new Map()
+  for (const c of items) {
+    const d = parseDay(c.date), k = c.date.slice(0, 7)
+    if (!months.has(k)) months.set(k, { label: d.toLocaleDateString(undefined, { month: 'long', year: 'numeric' }), items: [] })
+    months.get(k).items.push(c)
+  }
+  return [...months.values()].map((m) => `<section class="archive-month">
+    <h2 class="archive-head"><span>${m.label}</span><span class="muted num">${plural(m.items.length, 'date')}</span></h2>
+    <div class="card archive-card">${m.items.map((c) => {
+      const d = parseDay(c.date), [emoji, label] = KINDS[c.kind] || ['📌', 'Date']
+      const range = c.endDate && c.endDate !== c.date ? ` – ${parseDay(c.endDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}` : ''
+      return `<div class="archive-row">
+        <span class="archive-day num">${d.getDate()}</span>
+        <span class="archive-title">${esc(c.title)}
+          <span class="small muted">${d.toLocaleDateString(undefined, { weekday: 'long' })}${range}${c.note ? ' · ' + esc(c.note) : ''}</span></span>
+        <span class="chip">${emoji} ${label}</span>${delBtn('calendar', c.id)}</div>`
+    }).join('')}</div></section>`).join('')
+}
+function calendarForm(kinds) {
+  return `<form class="card card-pad stack" id="cal-form" style="margin-top:18px">
+    <h2 style="font-size:18px">Add a date</h2>
+    <label class="field"><span>What</span><input class="input" name="title" maxlength="120" placeholder="Thanksgiving break" required></label>
+    <div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+      <label class="field"><span>Date</span><input class="input" type="date" name="date" required></label>
+      <label class="field"><span>Until <span class="muted" style="font-weight:400">(optional)</span></span><input class="input" type="date" name="endDate"></label>
+      <label class="field"><span>Type</span><select class="input" name="kind">${kinds.map((k) => `<option value="${k}">${KINDS[k][0]} ${KINDS[k][1]}</option>`).join('')}</select></label>
+    </div>
+    <label class="field"><span>Details <span class="muted" style="font-weight:400">(optional)</span></span><input class="input" name="note" maxlength="300" placeholder="Room, time, dress-up theme…"></label>
+    <button class="btn btn-primary" type="submit" style="justify-self:start">Add date</button></form>`
+}
+function bindCalendarForm() {
+  bindPortalForm($('#cal-form'), 'calendar', (f) => {
+    const title = f.title.value.trim(), date = f.date.value, endDate = f.endDate.value, note = f.note.value.trim()
+    if (!title || !date) throw new Error('Add a name and a date.')
+    if (endDate && endDate < date) throw new Error('The end date is before the start date.')
+    return { title, date, kind: f.kind.value, ...(endDate && endDate !== date ? { endDate } : {}), ...(note ? { note } : {}) }
+  })
+}
+function pageCalendar(main, q) {
+  const past = q.get('past') === '1', today = ymd(new Date())
+  const items = portalList('calendar').filter((c) => past ? (c.endDate || c.date) < today : (c.endDate || c.date) >= today)
+    .sort((a, b) => past ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date))
+  main.innerHTML = `${toolHead('Important dates', 'Campus', 'Calendar.')}
+    <div class="seg-row reveal d1"><nav class="seg" aria-label="Which dates">
+      <a class="${past ? '' : 'on'}" href="#/calendar">Upcoming</a><a class="${past ? 'on' : ''}" href="#/calendar?past=1">Past</a></nav></div>
+    <div class="reveal d2">${calendarListHTML(items, past ? 'No past dates yet.' : isMod() ? 'Add holidays and important dates below.' : 'A moderator will add dates soon.')}</div>
+    ${isMod() ? calendarForm(Object.keys(KINDS)) : ''}`
+  if (isMod()) bindCalendarForm()
+}
+function pageEvents(main) {
+  const today = ymd(new Date())
+  const items = portalList('calendar').filter((c) => EVENT_KINDS.includes(c.kind) && (c.endDate || c.date) >= today).sort((a, b) => a.date.localeCompare(b.date))
+  main.innerHTML = `${toolHead('Spirit weeks · clubs · games', 'WWHS', 'Events.')}
+    <div class="row reveal d1" style="margin-bottom:18px">${arrowLink('#/b/events', 'Events board', 'ne')}${arrowLink('#/announcements', 'Announcements', 'ne')}</div>
+    <div class="reveal d2">${calendarListHTML(items, isMod() ? 'Add spirit weeks, club meetings and games below.' : 'Nothing coming up yet. Check back soon.')}</div>
+    ${isMod() ? calendarForm(EVENT_KINDS) : ''}`
+  if (isMod()) bindCalendarForm()
+}
+
+/* ---------- Photo Portal (only moderator-approved images) ---------- */
+function pagePhotos(main) {
+  const tok = routeToken
+  main.innerHTML = `${toolHead('Approved by moderators', 'Photo', 'Portal.')}
+    <p class="muted reveal d1" style="margin:-4px 0 18px;max-width:560px">Every photo here was checked by a moderator first. Don’t post photos of people who didn’t agree to it.</p>
+    <div id="photo-grid" class="photo-grid reveal d2"></div>`
+  api.listPosts({ sort: 'new' }).then((posts) => {
+    if (tok !== routeToken) return
+    const withImg = posts.filter((p) => p.status === 'published' && p.image?.status === 'approved')
+    $('#photo-grid').outerHTML = withImg.length ? `<div class="photo-grid">${withImg.map((p) => `<a class="photo-tile" href="#/p/${p.id}" title="${esc(p.title)}">
+        <div class="img-wrap" data-img-id="${p.id}" data-alt="${esc(p.title)}" style="background-image:url('${p.image.thumb}')"></div>
+        <span class="photo-cap">${esc(p.title)}</span></a>`).join('')}</div>`
+      : `<div class="empty"><p style="font-size:34px">📸</p><p class="big">No photos yet</p><p>Add a photo to a post. Once a moderator approves it, it shows up here.</p>
+         <a class="btn btn-primary" style="margin-top:18px" href="#/submit">${icon('image', 16)} Post a photo</a></div>`
+  })
+}
+
+/** Announcements: newest first, pinned on top. Moderators get a form to post new ones. */
+function pageAnnouncements(main) {
+  const tok = routeToken, mod = session?.role === 'moderator'
+  main.innerHTML = `<div class="page-head reveal"><div><span class="eyebrow">From the WWHS Hub team</span>
+      <h1 class="page-title" style="margin-top:14px">School<br><span class="accent">Announcements.</span></h1></div></div>
+    ${mod ? `<form id="ann-form" class="card composer" style="margin-bottom:18px">
+      <input name="title" maxlength="200" placeholder="Announcement title" aria-label="Announcement title"
+        style="display:block;width:100%;border:0;background:none;outline:none;padding:18px 18px 6px;font-size:18px;font-weight:600">
+      <textarea name="body" rows="3" maxlength="5000" placeholder="Details (dates, times, rooms, links)" aria-label="Announcement details"></textarea>
+      <div class="composer-foot"><label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" name="pinned" style="accent-color:var(--brand);width:18px;height:18px"> Pin to top</label>
+        <button class="btn btn-primary btn-sm" type="submit">Post announcement</button></div></form>` : ''}
+    <div id="ann-list" class="stack">${skeletonCards(2)}</div>`
+  if (mod) $('#ann-form').addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const f = e.target, btn = f.querySelector('[type=submit]'); if (btn.disabled) return
+    btn.disabled = true
+    try { await api.createAnnouncement({ title: f.title.value, body: f.body.value, pinned: f.pinned.checked }); f.reset(); toast.ok('Announcement posted'); render() }
+    catch (err) { toast.error(err.message) } finally { btn.disabled = false }
+  })
+  api.listAnnouncements().then((list) => {
+    if (tok !== routeToken) return
+    $('#ann-list').innerHTML = list.length ? list.map((a) => announcementHTML(a, mod)).join('')
+      : `<div class="empty"><p style="font-size:34px">📣</p><p class="big">No announcements yet</p>${mod ? '<p>Post the first one above.</p>' : '<p>Check back soon.</p>'}</div>`
+  })
+}
+function announcementHTML(a, mod, compact = false) {
+  return `<article class="card card-pad ann ${a.pinned ? 'pinned' : ''}" data-ann="${a.id}">
+    <div class="meta">${a.pinned ? `<span class="chip">${icon('pin', 13)} Pinned</span>` : `<span class="chip">${icon('megaphone', 13)} Announcement</span>`}
+      <time class="num" title="${fullDate(a.createdAt)}">${new Date(a.createdAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}</time>
+      ${compact ? '' : `<span>by ${esc(a.author.username)}</span>`}</div>
+    <h2 class="post-title" style="margin-top:8px">${compact ? `<a href="#/announcements">${esc(a.title)}</a>` : esc(a.title)}</h2>
+    ${a.body ? `<p class="post-body ${compact ? 'clamp' : ''}" style="margin-top:6px">${esc(a.body)}</p>` : ''}
+    ${mod && !compact ? `<div class="post-foot" style="margin-top:12px">
+      <button class="act" data-act="ann-pin" data-id="${a.id}" data-pinned="${a.pinned ? '' : '1'}">${icon('pin', 16)} ${a.pinned ? 'Unpin' : 'Pin'}</button>
+      <button class="act" data-act="ann-delete" data-id="${a.id}">${icon('trash', 16)} Delete</button></div>` : ''}
+  </article>`
+}
+
+/** Archive: every post, grouped by month, newest first. Filter by board. */
+function pageArchive(main, q) {
+  const tok = routeToken, boardId = q.get('board') || ''
+  main.innerHTML = `<div class="page-head reveal"><div><span class="eyebrow">Everything ever posted</span>
+      <h1 class="page-title" style="margin-top:14px">The<br><span class="accent">Archive.</span></h1></div></div>
+    <div class="seg-row"><nav class="seg" aria-label="Filter by board">
+      <a class="${boardId ? '' : 'on'}" href="#/archive">All boards</a>
+      ${BOARDS.map((b) => `<a class="${boardId === b.id ? 'on' : ''}" href="#/archive?board=${b.id}">${b.emoji} ${esc(b.name)}</a>`).join('')}
+    </nav></div>
+    <div id="archive-list">${skeletonCards(2)}</div>`
+  api.listPosts({ boardId: boardId || undefined, sort: 'new' }).then((posts) => {
+    if (tok !== routeToken) return
+    posts = posts.filter((p) => p.status === 'published')
+    const months = new Map()
+    for (const p of posts) {
+      const d = new Date(p.createdAt), k = d.getFullYear() * 100 + d.getMonth()
+      if (!months.has(k)) months.set(k, { label: d.toLocaleDateString(undefined, { month: 'long', year: 'numeric' }), posts: [] })
+      months.get(k).posts.push(p)
+    }
+    $('#archive-list').innerHTML = posts.length ? [...months.values()].map((m) => `<section class="archive-month">
+        <h2 class="archive-head"><span>${m.label}</span><span class="muted num">${plural(m.posts.length, 'post')}</span></h2>
+        <div class="card archive-card">${m.posts.map((p) => {
+          const b = boardById(p.boardId)
+          return `<a class="archive-row" href="#/p/${p.id}" data-pf-post="${p.id}">
+            <span class="archive-day num">${new Date(p.createdAt).getDate()}</span>
+            <span class="archive-title">${esc(p.title)}<span class="small muted">${b ? b.emoji + ' ' + esc(b.name) + ' · ' : ''}<span class="num">${plural(p.score, 'point')} · ${plural(p.commentCount, 'comment')}</span></span></span>
+            ${icon('chevR', 16)}</a>`
+        }).join('')}</div></section>`).join('')
+      : `<div class="empty"><p style="font-size:34px">🗂️</p><p class="big">Nothing archived yet</p><p>Posts show up here as people share them.</p></div>`
+  })
+}
+
 function pageRules(main) {
   const rules = [
     ['Don’t name, target, or film other students', 'No names, initials, nicknames, “you know who”, descriptions that identify someone, or photos/videos of students who didn’t agree to be posted. This applies on every board, including Confessions.'],
@@ -1806,19 +2377,40 @@ function pageAuth(main, mode, q) {
 
 /** What visitors see before they log in. Reading requires an account so the forum stays a student space. */
 function pageWelcome(main) {
-  main.innerHTML = `<section class="card" style="overflow:hidden">
-      <div class="board-hero" style="margin:0;box-shadow:none;background:none">
-        <div class="band"><span class="glass">${icon('shield', 16)} Student-run · moderated</span></div>
-      </div>
-      <div style="padding:0 24px 28px;margin-top:-4px;position:relative">
-        <p class="muted" style="font-weight:600;margin-bottom:6px">WWHS Hub</p>
-        <h1 class="page-title">The student board<br>for WWHS</h1>
-        <p class="muted" style="margin-top:10px;max-width:520px">Lunch takes, game recaps, homework help, events, and lost &amp; found. Usernames only, no real names.</p>
-        <div class="row" style="margin-top:20px"><a class="btn btn-primary" href="#/signup">Create an account</a><a class="btn" href="#/login">Log in</a></div>
+  const feature = (ic, title, text, tags, href) => `<a class="card feature" href="${href}">
+    <span class="ic">${icon(ic, 18)}</span><h3>${title}</h3><p>${text}</p>
+    <span class="foot"><span>${tags.map((t) => '# ' + t).join('&nbsp;&nbsp;')}</span><span class="circ">${icon('ne', 16)}</span></span></a>`
+  main.innerHTML = `<section class="hero reveal">
+      <span class="eyebrow lime">${icon('home', 14)} WWHS · Hernando County, FL</span>
+      <h1 class="hero-title">Speak <span class="pic" aria-hidden="true"></span> Up.<br><span class="accent">Be Heard.</span></h1>
+      <p class="hero-lead">WWHS Hub is the student-run, moderated board for our school. Share ideas, ask for help, and keep up with what’s happening, with a username instead of your real name.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#/signup">Join WWHS Hub</a>${arrowLink('#/login', 'Log in', 'ne')}</div>
+      <div class="hero-strip">
+        <div class="item">${icon('shield', 22)}<span>Moderated<small>Real people review reports</small></span></div>
+        <div class="item">${icon('user', 22)}<span>Usernames only<small>No real names, ever</small></span></div>
+        <div class="item">${icon('grid', 22)}<span>${BOARDS.length} boards<small>Something for everyone</small></span></div>
+        <div class="item desktop-only">${icon('megaphone', 22)}<span>Announcements<small>School news, one place</small></span></div>
       </div>
     </section>
-    <div class="row" style="margin:18px 0">${BOARDS.map((b) => `<span class="chip">${b.emoji} ${esc(b.name)}</span>`).join('')}</div>
-    ${rulesCardHTML()}`
+
+    <div class="section reveal d1"><span class="eyebrow">What it is</span><h2 class="section-title">More than just<br>a group chat.</h2></div>
+    <div class="features reveal d2">
+      ${feature('grid', 'Boards for everything', 'Lunch Talk, Sports &amp; Clubs, Homework Help, Memes, Events, Confessions and Lost &amp; Found.', ['Boards', 'Community'], '#/signup')}
+      ${feature('megaphone', 'School announcements', 'Dances, spirit weeks, deadlines and game days, pinned where everyone will see them.', ['News', 'Events'], '#/signup')}
+      ${feature('archive', 'A real archive', 'Every post is saved and sorted by month, so the good stuff never gets lost.', ['Archive', 'History'], '#/signup')}
+    </div>
+
+    <div class="section reveal d3"><span class="eyebrow">WWHS Hub tools</span><h2 class="section-title">Everything for<br><span style="color:var(--brand)">the school day.</span></h2></div>
+    <div class="reveal d3">${toolsGridHTML(true)}</div>
+
+    <div class="section reveal d3"><span class="eyebrow">Safe by design</span><h2 class="section-title">Kind. Moderated.<br><span style="color:var(--brand)">Student-run.</span></h2></div>
+    <div class="reveal d3">${rulesCardHTML()}</div>
+
+    <div class="section" style="padding:64px 0 20px">
+      <h2 class="hero-title" style="font-size:clamp(40px,7vw,96px)">Join the<br><span class="accent">Conversation.</span></h2>
+      <p class="hero-lead">It takes a minute. All you need is an email address.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#/signup">Create an account</a></div>
+    </div>`
 }
 
 /* ---------- auth state ---------- */
@@ -1951,8 +2543,8 @@ async function renderChrome() {
 
   $('#header').innerHTML = `
     <a class="logo" href="#/">
-      <span style="width:40px;height:40px;border-radius:50%;background:var(--btn);color:var(--neon);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13C12 8 8.5 5 4 5c0 4.5 3 8 8 8z"/><path d="M12 11c0-4 3-7 8-7 0 4.5-3 7-8 7z"/></svg></span>
-      <span>WWHS <b>Hub</b></span></a>
+      <span class="logo-mark"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13C12 8 8.5 5 4 5c0 4.5 3 8 8 8z"/><path d="M12 11c0-4 3-7 8-7 0 4.5-3 7-8 7z"/></svg></span>
+      <span class="logo-text">WWHS<span>Hub</span><small>Student board</small></span></a>
     <div class="menu-wrap desktop-only"><button class="btn btn-ghost btn-sm" data-act="toggle-browse" aria-haspopup="menu" aria-expanded="false" id="browse-btn">Browse ${icon('chevD', 16)}</button></div>
     <form class="header-search" role="search" id="header-search">
       <label class="search-box">${icon('search', 18)}<input name="q" placeholder="Search WWHS Hub" aria-label="Search posts" data-global-search><kbd>/</kbd></label>
@@ -1972,7 +2564,9 @@ async function renderChrome() {
 
   const nav = (href, label, ic, extra = '') => `<a class="nav-link ${path === href ? 'active' : ''}" href="#${href}">${ic}<span>${label}</span>${extra}</a>`
   $('#side-left').innerHTML = `<nav aria-label="Boards">
-    ${nav('/', 'Home', icon('home', 18))}${nav('/search', 'Search', icon('search', 18), '<kbd>/</kbd>')}${nav('/rules', 'Rules', icon('book', 18))}
+    ${nav('/', 'Home', icon('home', 18))}${nav('/search', 'Search', icon('search', 18), '<kbd>/</kbd>')}${nav('/announcements', 'Announcements', icon('megaphone', 18))}${nav('/archive', 'Archive', icon('archive', 18))}${nav('/rules', 'Rules', icon('book', 18))}
+    <div class="side-label">Tools</div>
+    ${TOOLS.map((t) => `<a class="nav-link ${path === '/' + t.id ? 'active' : ''}" href="#/${t.id}"><span class="emoji">${t.emoji}</span><span>${t.title}</span></a>`).join('')}
     <div class="side-label">Boards</div>
     ${BOARDS.map((b) => `<a class="nav-link ${path === '/b/' + b.id ? 'active' : ''}" href="#/b/${b.id}" data-pf-board="${b.id}"><span class="emoji">${b.emoji}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(b.name)}</span></a>`).join('')}
     <a class="btn btn-primary btn-block" style="margin-top:16px" href="#/submit">${icon('plus', 18)} Create post <kbd>C</kbd></a>
@@ -1989,6 +2583,9 @@ async function renderChrome() {
       <span style="min-width:0"><span class="clamp" style="-webkit-line-clamp:2;font-size:13px;font-weight:650;line-height:1.35">${esc(p.title)}</span>
       <span class="small muted num">${plural(p.score, 'point')} · ${plural(p.commentCount, 'comment')}</span></span></a>`).join('') : '<p class="small muted">Nothing yet today.</p>'
   })
+
+  $('#site-foot').innerHTML = `<div class="dots"><span>© ${new Date().getFullYear()} WWHS Hub</span><span class="dot"></span><span>Student-run</span><span class="dot"></span><span>Moderated</span><span class="dot"></span><span>Hernando County, Florida</span></div>
+    <button class="arrow-link" data-act="to-top">Back to top <span class="circ">${icon('up', 16)}</span></button>`
 
   const tab = (href, label, ic, match) => `<a href="#${href}" class="${match ? 'active' : ''}" aria-label="${label}">${ic}<span>${label}</span></a>`
   $('#tabbar').innerHTML = tab('/', 'Explore', icon('home', 22), path === '/') + tab('/boards', 'Boards', icon('grid', 22), path === '/boards' || path.startsWith('/b/')) +
@@ -2248,6 +2845,9 @@ function openCmdk() {
     { group: 'Actions', label: document.documentElement.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode', ic: icon('moon', 18), kbd: ['T'], run: toggleTheme },
     { group: 'Go to', label: 'Home feed', ic: icon('home', 18), run: () => go('/') },
     { group: 'Go to', label: 'Search', ic: icon('search', 18), kbd: ['/'], run: () => go('/search') },
+    { group: 'Go to', label: 'Announcements', ic: icon('megaphone', 18), run: () => go('/announcements') },
+    ...TOOLS.map((t) => ({ group: 'Tools', label: t.title, hint: t.desc, ic: `<span>${t.emoji}</span>`, run: () => go('/' + t.id) })),
+    { group: 'Go to', label: 'Archive', ic: icon('archive', 18), run: () => go('/archive') },
     { group: 'Go to', label: 'Community rules', ic: icon('book', 18), run: () => go('/rules') },
     ...(session ? [{ group: 'Go to', label: 'My profile', ic: icon('user', 18), run: () => go('/u/' + session.username) },
       { group: 'Go to', label: 'Settings', ic: icon('gear', 18), run: () => go('/settings') }]
@@ -2300,6 +2900,24 @@ function setTheme(t) {
    9. ACTIONS (click handlers), ROUTER, KEYBOARD SHORTCUTS, STARTUP
    ========================================================================== */
 const actions = {
+  async 'portal-del'(el) {
+    const { kind, id } = el.dataset
+    try {
+      const copy = await api.portalRemove(kind, id); render({ soft: true })
+      toast.undo('Deleted', async () => { await api.portalRestore(kind, id, copy); render({ soft: true }) })
+    } catch (e) { toast.error(e.message) }
+  },
+  'to-top'() { window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' }) },
+  async 'ann-pin'(el) {
+    try { await api.pinAnnouncement(el.dataset.id, !!el.dataset.pinned); render() } catch (e) { toast.error(e.message) }
+  },
+  async 'ann-delete'(el) {
+    const id = el.dataset.id
+    try {
+      const copy = await api.deleteAnnouncement(id); render()
+      toast.undo('Announcement deleted', async () => { await api.restoreAnnouncement(id, copy); render() })
+    } catch (e) { toast.error(e.message) }
+  },
   vote: (el) => vote(el.dataset.type, el.dataset.id, +el.dataset.dir),
   report: (el) => openReport(el.dataset.type, el.dataset.id),
   reload: () => render(),
@@ -2443,10 +3061,10 @@ function render({ soft = false } = {}) {
   routeToken++
   if (!soft) { closeMenus(); closeCmdk(); closeSheet() }
   const pathChanged = path !== lastPath; lastPath = path
-  const open = ['login', 'signup', 'reset', 'rules'].includes(parts[0])
+  const open = ['login', 'signup', 'reset', 'rules', 'schedule', 'links', 'calendar', 'events'].includes(parts[0])
   const page = () => {
     if (!booted) main.innerHTML = `<div class="stack" role="status" aria-label="Loading">${skeletonCards()}</div>`
-    else if (authUser && !session && parts[0] !== 'rules') pageAuth(main, 'profile', q)     // signed in, no username yet
+    else if (authUser && !session && !['rules', 'schedule', 'links', 'calendar', 'events'].includes(parts[0])) pageAuth(main, 'profile', q)     // signed in, no username yet
     else if (!session && !open) pageWelcome(main)
     else if (!parts.length) pageHome(main, q)
     else if (parts[0] === 'b' && parts[1]) pageBoard(main, parts[1], q)
@@ -2456,11 +3074,19 @@ function render({ soft = false } = {}) {
     else if (parts[0] === 'submit') pageSubmit(main, q)
     else if (parts[0] === 'search') pageSearch(main, q)
     else if (parts[0] === 'rules') pageRules(main)
+    else if (parts[0] === 'announcements') pageAnnouncements(main)
+    else if (parts[0] === 'schedule') pageSchedule(main)
+    else if (parts[0] === 'links') pageLinks(main)
+    else if (parts[0] === 'calendar') pageCalendar(main, q)
+    else if (parts[0] === 'events') pageEvents(main)
+    else if (parts[0] === 'photos') pagePhotos(main)
+    else if (parts[0] === 'archive') pageArchive(main, q)
     else if (parts[0] === 'mod') pageMod(main)
     else if (parts[0] === 'settings') pageSettings(main)
     else if (['login', 'signup', 'reset'].includes(parts[0])) pageAuth(main, parts[0], q)
     else pageNotFound(main)
     if (pathChanged) window.scrollTo(0, 0)
+    uniqueTransitionNames()
     renderChrome()
   }
   // View transition: the old page fades out, the new one fades in, and post titles morph between feed and post.
@@ -2484,6 +3110,7 @@ new MutationObserver(hydrateImages).observe($('#main'), { childList: true, subtr
       fa.connectAuthEmulator(fauth, 'http://127.0.0.1:9099', { disableWarnings: true })
       fd.connectDatabaseEmulator(fdb, '127.0.0.1', 9000)
     }
+    listen('portal', (v) => { portal = { periods: {}, links: {}, calendar: {}, ...(v || {}) }; changed() }, [])  // redraw on first load too
     fa.onAuthStateChanged(fauth, onAuthChange)
   } catch (e) {
     console.error(e)
