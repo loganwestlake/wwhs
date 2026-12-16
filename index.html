@@ -1212,7 +1212,7 @@ const dbRef = (path) => fd.ref(fdb, path)
 const serverNow = () => Date.now() + store.offset
 const stamp = () => fd.serverTimestamp()
 /** Shown in the footer and Settings. Bump it with every release: year.month.day.letter (a, b, c… for more than one a day). */
-const APP_VERSION = '2026.12.16.a'
+const APP_VERSION = '2026.12.16.b'
 const newId = (prefix, key = uuid()) => prefix + key.replace(/-/g, '').slice(0, 19)
 const DELETED = { id: 'deleted', username: '[deleted]', avatarSeed: 'deleted', role: 'student' }
 const uid = () => authUser?.uid || null
@@ -2954,7 +2954,7 @@ function pageAuth(main, mode, q) {
     if (form.password && !password) return showError('Enter your password.')
     if (form.password && password.length < 6) return showError('Passwords need at least 6 characters.')
     if (form.password2 && form.password2.value !== password) return showError('The two passwords don’t match.')
-    btn.disabled = true; authBusy = true; btn.classList.add('busy')
+    btn.disabled = true; authBusy = mode; btn.classList.add('busy')
     try {
       if (mode === 'reset') {
         await api.resetPassword(email)
@@ -3113,7 +3113,7 @@ function setSession() {
   if (session && !prev) { sessionWaiters.forEach((r) => r(session)); sessionWaiters = [] }
 }
 let booted = false
-let authBusy = false   // true while the auth form is submitting
+let authBusy = false   // the auth form's mode ('login', 'signup'…) while it is submitting, else false
 /** True while the person is typing or has a menu/sheet open, so we must not rebuild the page under them. */
 function isBusy() {
   const path = location.hash.slice(1).split('?')[0] || '/'
@@ -3158,7 +3158,9 @@ function onAuthChange(user) {
   ready = user ? attach(user.uid) : Promise.resolve()
   ready.then(async () => {
     const name = user?.email?.endsWith('@' + LOGIN_DOMAIN) ? user.email.split('@')[0] : null
-    if (user && name && !meRaw() && !authBusy) { try { await api.createProfile(name) } catch (e) { console.warn(e.message) } }
+    // A username account with no profile yet (e.g. made outside the app): create it now.
+    // Sign-up makes its own profile, so leave that case to the form.
+    if (user && name && !meRaw() && (!authBusy || authBusy === 'login')) { try { await api.createProfile(name) } catch (e) { console.warn(e.message) } }
     setSession(); booted = true; if (!authBusy) render()
   })
 }
