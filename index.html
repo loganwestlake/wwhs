@@ -771,6 +771,7 @@ body.auth-mode #main { padding: 0; }
 .auth-steps span { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; background: var(--line); color: var(--ink-2); }
 .auth-steps .on { color: var(--ink); } .auth-steps .on span { background: var(--brand); color: #fff; }
 .badge svg { margin-right: 4px; vertical-align: -2px; }
+.af-box.bad { border-color: var(--danger) !important; }
 .agree-list { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; }
 .agree-list li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
 .agree-list strong { font-size: 15px; }
@@ -1136,22 +1137,357 @@ function scanText(...parts) {
   return hits
 }
 /* ---------- Class & teacher tags ----------
-   A tag is a short id: "c-ap-biology" for a class, "t-mr-smith" for a teacher.
-   The display name lives in directory/, shared by everyone so tags match. */
+   A tag is a short id: "c-ap-biology" for a class, "t-corinne-keiper" for a teacher.
+   Names come from the built-in lists below, plus any a moderator adds (catalog/). */
 const slugify = (kind, name) => kind + '-' + name.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40)
 const cleanName = (n) => n.replace(/\s+/g, ' ').trim()
-function tagName(slug) {
-  const kind = slug[0] === 't' ? 'teachers' : 'classes'
-  return store.directory?.[kind]?.[slug] || slug.slice(2).replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+/* ---------- Built-in class and teacher lists ----------
+   One line per class: "emoji|Name|other spellings;separated;by;semicolons".
+   Other spellings are matched (ignoring case and punctuation) so an old or
+   misspelled entry still lands on the right class. Moderators can add more
+   from the class setup page; those live in the database under catalog/. */
+const CLASS_DATA = `
+➗|Algebra 1|algebra;algbra 1;algabra;algebraa;algebra algebra
+➗|Algebra 1 Honors|
+➗|Algebra 2|alg 2;algerbra 2
+➗|Algebra 2 Honors|
+➗|Pre-AP Algebra 2|pre ap algebra 2
+📐|Geometry|geometry 1;royce geometry
+📐|Geometry Honors|
+🧮|Liberal Arts Math|
+🧮|Mathematics for College Liberal Arts|
+📊|Mathematics for Data and Financial Literacy|
+🧮|Foundational Skills in Mathematics 9-12|fdn skis math 9 12;fnd skls math 9 12;foundational skills in math 9 12;foundational skills in mathematics
+🧮|Intensive Math|
+📈|College Algebra|
+📈|Advanced College Algebra|
+📈|FACT College Algebra|fact college algebra;florida advanced course and test fact college algebra;florida advanced course and test fact college;florida advanced course and test fact;florida advanced course te;florida advaned course and test college algebra
+📈|Pre-Calculus Honors|precalc;pre calculus honors;precalculus
+📈|AP Precalculus|
+♾️|AP Calculus AB|
+♾️|AP Calculus BC|
+📊|AP Statistics|
+🧬|Biology 1|biology
+🧬|Biology 1 Honors|
+🧬|AP Biology|
+⚗️|Chemistry Honors|chemistry hon
+⚗️|Pre-AP Chemistry|
+⚗️|AP Chemistry|
+🧲|Physical Science|
+🧲|Physics 1 Honors|
+🌍|Earth/Space Science|earth and space;earth space science
+🌱|Environmental Science|
+🌱|AP Environmental Science|
+🐠|Marine Biology Honors|
+🌊|Marine Science 1 Honors|
+🌊|Oceanography|
+🦁|Zoology|
+🫀|Anatomy and Physiology Honors|
+🫀|AP Anatomy and Physiology|advanced placement anatomy and physiology
+🔍|Forensic Science 1|forensic science;forensics;forensic scientis
+🔍|Forensic Science 2|forensics science 2
+🧪|Principles of Biomedical Sciences|biomedical
+📖|English 1|
+📖|English 2|
+📖|English 3|
+📖|English 4|
+📖|Pre-AP English 1|pre ap english 1;pre avances placement english 1
+📖|Pre-AP English 2|pre ap english 2;pre advanced placement english 2
+✍️|AP English Language and Composition|advanced placement english
+📚|AP English Literature and Composition|advanced placement english literature
+📝|AICE General English Paper (AS Level)|aice gen eng paper;cambridge aice general english paper as level
+✍️|DE English Composition|
+📰|Journalism 1|
+📰|Journalism 2|
+📰|Journalism 4|
+📘|Reading|
+📘|Intensive Reading|intensive reading rotach
+📘|Intensive Reading 2|intensive read 2
+📘|Intensive Reading 3|
+📘|Intensive Reading 4|
+💬|Applied Communication 1|applied communication;applied communications;applied communications 1
+🎤|Intro to Public Speaking|intro public spk
+🧠|Critical Thinking|
+🌍|World History|
+🌍|Pre-AP World History & Geography|pre ap wrld history;pre advanced world history;pre avance world history and geography;pre ap wrld hist geo;per advanced placement world;pre ap world history and geography
+🌍|AP World History: Modern|ap world history;ap world history modern
+🗺️|World Cultural Geography|
+🗺️|AP Human Geography|advanced placment human geography;advanced placement human geography
+🇺🇸|US History|history of us;united state history;united states history
+🇺🇸|AP US History|advanced placement us history;ap us history and geography
+🇺🇸|DE US History|
+🏛️|US Government|
+🏛️|US Government Honors|
+🏛️|AP US Government and Politics|ap government and politics us
+🏛️|AP Comparative Government and Politics|ap government and politics comparative
+💵|Economics with Financial Literacy|economics
+📉|AP Macroeconomics|
+📉|AP Microeconomics|
+🏰|AP European History|
+🖼️|AP Art History|
+📜|African American History Honors|
+🕯️|Holocaust History Honors|
+📜|Humanities 1|
+🧠|Psychology 1|phycology 1
+🧠|AP Psychology|ap phycology
+🧠|AICE Psychology|
+👥|Intro to Sociology|
+🗳️|Intro to Politics|
+🤝|Intro to Diversity|
+🤝|Diverse Populations|
+♀️|Women's Studies|woman study;womens studies
+🎓|AP Seminar|ap capstone seminar
+🔎|AP Research|advanced placement capstone research
+🔎|Research 1|
+🇪🇸|Spanish 1|spanish
+🇪🇸|Spanish 2|
+🇪🇸|AP Spanish Language and Culture|
+🇪🇸|AP Spanish Literature and Culture|
+🇫🇷|French|
+🎨|2D Studio Art 1|
+🎨|2D Studio Art 2|
+🎨|AP 2-D Art and Design|ap studio art 2d design
+🏺|AP 3-D Art and Design|ap 3d art
+🗂️|AP Portfolio|
+🗂️|Portfolio Development|
+🏺|Ceramics/Pottery 1|ceramics;ceramics pottery 1
+📷|Photography|
+🖌️|Commercial Art|commercial arts
+🎺|Band 1|
+🎺|Band 2|
+🎺|Band 3|
+🎺|Band 4|
+🎺|Band 5 Honors|
+🎺|Concert Band|
+🎷|Wind Ensemble|
+🎷|Jazz Ensemble|jazz ensemble 3
+🥁|Percussion|
+🎻|Instrumental Ensemble 1|
+🎻|Instrumental Ensemble 2|
+🎻|Instrumental Ensemble 3|
+🎶|Chorus 1|
+🎶|Chorus 2|
+🎶|Chorus 3|
+🎶|Chorus 4|
+🎶|Chorus 5|
+🎶|Chorus 6|
+🎶|Vocal Ensemble 2|
+🎙️|Vocal Techniques|
+💚|Emerald Choir|
+🟢|Jade Choir|jade chours
+🖤|Obsidian Choir|obsidian chior
+🤍|Platinum Choir|platinum
+💃|Eurythmics 1|
+💃|Eurythmics 2|
+💃|Eurythmics 3|
+🎼|AP Music Theory|eap music theory
+🎼|Music Techniques 1|
+🎵|Music of the World|
+🎭|Theatre|theater
+🎭|Musical Theatre|musical theater
+🎭|Advanced Musical Theatre|
+🎬|Theatre, Cinema & Film Production|theatre cinema film production
+💪|HOPE (Health & Physical Education)|hope
+🏃|Personal Fitness|pres fit
+🏋️|Fitness Lifestyle Design|
+🏋️|Comprehensive Fitness|compre fitness
+🏋️|Weight Training 1|
+🏋️|Weight Training 2|
+🏋️|Weight Training 3|
+🤸|Aerobics 1|
+🏸|Individual and Dual Sports 1|
+🏸|Individual and Dual Sports 2|individual duel sports 2
+🏸|Individual and Dual Sports 3|individual duel sports 3;individual dual sports 3
+🏀|Basketball|
+🏐|Volleyball 1|volleyball
+🏐|Volleyball 2|
+🏐|Volleyball 3|
+⚽|Soccer|
+🥎|Softball|
+⛳|Golf|
+🎾|Tennis 1|
+🎾|Tennis 3|
+🏕️|Outdoor Education|outdoor education and tennis 2
+🏃|Track and Field|
+📣|Cheer|cheer class
+🚗|Driver's Ed|drivers ed
+🍳|Culinary Arts 2|culinary 2
+🍳|Advanced Culinary Technology|advanced tech culinary
+💻|Digital Information Technology|digital information technology 1 level 3;digital information technology level one;digital information technology level 2
+🖥️|Digital Design 1|digital design 1 level 3
+🖥️|Digital Design 2|
+🖥️|Digital Design 3|
+🎞️|Digital Media/Multimedia Foundations 1|digital media multimedia foundation 1 level 2
+🎥|Digital Video Technology 1|digital video technology 1 level 3;computer video tech
+🎥|Digital Video Technology 2|digital video technology2 level 3
+🎬|Digital Cinema Production 1|digital cinema production;digital cinema production 1 level 2
+🎮|Game & Simulation Foundations|game sim design;game and design;game and simulation;gaming and simulation
+🎮|Game & Simulation Graphic Artist 2|
+💻|AP Computer Science Principles|
+🔐|AP Cybersecurity|ap cyber security
+🔐|Cybersecurity|cyber security
+💡|Emerging Technology in Business|emerg tech business;emerging technology in business level 2
+💼|Intro to Business|
+💼|Practical Business|
+💼|DE Business|de buisness
+🛒|Introduction to E-Commerce|intorduction to e commerce;intro to e commerce level 2;intro to e commerce leval 2
+🛒|E-Commerce Entrepreneur|e commerce entrepreneur level 2
+🚀|Principles of Entrepreneurship|
+💰|AP Business with Personal Finance|ap business and personal finance
+💰|Personal Finance and Money Management|
+💰|Personal Finance and Literacy Honors|
+🩺|Medical Skills and Services|medical skills;medical skls sers;medical skills and services level 2
+💊|Pharmacy Technician|
+🚒|Fire Academy|
+👶|Human Growth and Development|
+🍼|Parenting Skills|
+🧭|Life Management Skills|
+🍎|Intro to the Teaching Profession|intro to teaching;intro to teaching profession level 2;intro to the teaching profession level 2;intro to the teaching profession level2
+📋|Foundations of Curriculum and Instruction|foundations of curriculum and instruction lv13
+🍎|Teaching Year 3|
+🧭|Leadership Skills Development|lead skls dev;leader ship;leadership skills
+🧭|Leadership Techniques Honors|
+🎯|AVID|
+🧭|Personal, Career, and School Development Skills|pers car sch dev 1;personal career and school development skills
+🛤️|Journey to Success|
+🤝|Peers as Partners in Learning|peer as partners in learning
+📝|Learning Strategies|
+🌐|ESOL|
+🔁|Credit Recovery|
+🧩|Unique Skills|
+🧩|Resource|
+🛠️|Diversified Career Technology|
+🛠️|On-the-Job Training (OJT)|ojt
+🗂️|Office Aide|office aid
+💻|Educational Technology|educational tech
+💻|Edgenuity|edgenuity holding;edenuity holding;edgenuitv 2;edgenuity 3
+💻|FLVS|flvs holding
+💻|E-School|eschool holding;e school
+🎓|PHSC Dual Enrollment|phsc holding
+`
+/* Teachers, from the WWHS staff directory. "First Last|Subject". */
+const TEACHER_DATA = `
+Bridgit Judson|Science
+Tina Kanaris|ESE
+Corinne Keiper|Math
+Donald Kendall|Science
+Kimberly Lapp|English
+Marlise Linauer|Spanish
+Tammy Martin|ESE
+Stephanie Martinez|English
+Adam Maternowski|Social Studies
+Patrick McHugh|PE
+Tonya Mello|Math
+Kirsten Mihok|ESE
+Taylor Miller|ESE
+Karen Mooney|ESE
+Teresa Morris|CTE
+Matthew Mulock|
+Shanna Noa|English
+Heather Nugent|English
+Ruth Pica|Math
+Chris Prewitt|Science
+Ryan Quigley|Social Studies
+Bruce Royce|Computer Lab
+Allie Santiago|English
+Laura Santiago|CTE
+Sarah Santiago|Science
+Hunter Schwefringhaus|CTE
+Stephen Scire|PE
+Colleen Scroggins|Math
+Keith Shaffer|Social Studies
+Patrick Skipper|CTE
+Christina Stenstrom|Art
+Donna Taylor|ESE
+Kathleen Valentine|English
+Bonnie White|
+John Alaimo|ESE
+Dawn Ali-Carr|English
+Racquel Armstrong|ESE
+Dheron Barnes|Math
+Susann Braden|Art
+Debra Brooks|Social Studies
+Adam Buckey|Math
+Shayna Carr|Science
+Kasey Cavanaugh|
+Tom Child|ESE
+Ashley Childs|English
+Damien Clark|Social Studies
+Erin Clark|PE
+Greg Climan|Reading
+Crystal Cox|English
+Nicole Crosby|Science
+Robert Croyle|PE
+Kylie Currie|Science
+Jason Daly|Social Studies
+Dan Dronov|Math
+Natalie Durrum|English
+Justen Early|CTE
+Amy Earnest|Fine Arts
+Carissa Edwards|ESE
+Amy Eldreth|ESE
+Christine Ferro|ESE
+Patrick Foley|Math
+Ashley Getz|Science
+Kelsa Gratereaux|Social Studies
+Hugh Grubbs|Band
+Mike Hafliger|Math
+A.J. Holmes|Reading
+Billy Hughes|Computer Lab
+Ryan Johnson|PE
+Jeremy Woolcock|Math
+`
+const SUBJECT_EMOJI = { Science: '🔬', ESE: '🧩', Math: '➗', English: '📖', Spanish: '🇪🇸', 'Social Studies': '🌎', PE: '🏃', CTE: '🛠️',
+  Art: '🎨', 'Fine Arts': '🎭', Band: '🎺', Reading: '📘', 'Computer Lab': '💻' }
+const normName = (n) => n.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim()
+/** slug -> { name, emoji, sub } for every built-in class and teacher, plus a lookup from any known spelling to its slug. */
+const CATALOG = { c: {}, t: {} }, CATALOG_LOOKUP = new Map()
+for (const line of CLASS_DATA.trim().split('\n')) {
+  const [emoji, name, alts = ''] = line.split('|'), slug = slugify('c', name)
+  CATALOG.c[slug] = { name, emoji }
+  for (const a of [name, ...alts.split(';')].filter(Boolean)) CATALOG_LOOKUP.set('c:' + normName(a), slug)
 }
-const tagEmoji = (slug) => (slug[0] === 't' ? '🍎' : '📚')
+{
+  const lastCount = {}
+  const rows = TEACHER_DATA.trim().split('\n').map((l) => l.split('|'))
+  for (const [name] of rows) { const last = normName(name.split(' ').slice(-1)[0]); lastCount[last] = (lastCount[last] || 0) + 1 }
+  for (const [name, sub = ''] of rows) {
+    const slug = slugify('t', name), last = normName(name.split(' ').slice(-1)[0])
+    CATALOG.t[slug] = { name, emoji: SUBJECT_EMOJI[sub] || '🍎', sub }
+    CATALOG_LOOKUP.set('t:' + normName(name), slug)
+    // "Keiper", "Mr. Keiper" and "Coach Keiper" work when only one teacher has that last name.
+    if (lastCount[last] === 1) for (const pre of ['', 'mr ', 'mrs ', 'ms ', 'miss ', 'dr ', 'coach ']) CATALOG_LOOKUP.set('t:' + pre + last, slug)
+  }
+}
+
+const kindKey = (k) => (k === 't' ? 'teachers' : 'classes')
+/** { name, emoji, sub } for a class or teacher slug, built-in or added by a moderator. */
+function catalogEntry(slug) {
+  const k = slug[0], extra = store.catalog?.[kindKey(k)]?.[slug]
+  return CATALOG[k]?.[slug] || (extra ? { name: extra, emoji: k === 't' ? '🍎' : '📚', sub: '', extra: true } : null)
+}
+/** Finds the slug for a typed class ('c') or teacher ('t') name, or null if it isn't on the list. */
+function resolveName(k, name) {
+  const n = normName(name || ''); if (!n) return null
+  return CATALOG_LOOKUP.get(k + ':' + n) || Object.entries(store.catalog?.[kindKey(k)] || {}).find(([, v]) => normName(v) === n)?.[0] || null
+}
+/** Every class or teacher, sorted, for pickers. */
+function catalogOptions(k) {
+  const extra = Object.keys(store.catalog?.[kindKey(k)] || {}).filter((sl) => !CATALOG[k][sl])
+  return [...Object.keys(CATALOG[k]), ...extra].map((sl) => ({ slug: sl, ...catalogEntry(sl) })).sort((a, b) => a.name.localeCompare(b.name))
+}
+const optionsHTML = (k) => catalogOptions(k).map((o) => `<option value="${esc(o.name)}" label="${esc(o.emoji + (o.sub ? ' ' + o.sub : ''))}">`).join('')
+function tagName(slug) {
+  return catalogEntry(slug)?.name || slug.slice(2).replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+}
+const tagEmoji = (slug) => catalogEntry(slug)?.emoji || (slug[0] === 't' ? '🍎' : '📚')
 const tagChipHTML = (slug) => `<a class="tag-chip" href="#/t/${slug}">${tagEmoji(slug)} ${esc(tagName(slug))}</a>`
 /** The tags from my schedule: every class and teacher I listed. */
 function myTags() {
   const out = new Set()
   for (const r of Object.values(store.schedule?.periods || {})) {
-    if (r.cls) out.add(slugify('c', r.cls))
-    if (r.teacher) out.add(slugify('t', r.teacher))
+    if (r.cls) out.add(resolveName('c', r.cls) || slugify('c', r.cls))
+    if (r.teacher) out.add(resolveName('t', r.teacher) || slugify('t', r.teacher))
   }
   return [...out]
 }
@@ -1201,7 +1537,7 @@ class ApiError extends Error {
 let fa = null, fd = null        // Firebase Auth / Database modules (loaded in start())
 let fauth = null, fdb = null    // Firebase Auth / Database instances
 let authUser = null             // signed-in Firebase user (holds the private email)
-const emptyStore = () => ({ users: {}, posts: {}, votes: {}, comments: {}, cvotes: {}, held: {}, myHeld: {}, reports: {}, warnings: {}, hidden: {}, announcements: {}, lastPost: 0, offset: 0, schedule: null, agreed: undefined, directory: { teachers: {}, classes: {} } })
+const emptyStore = () => ({ users: {}, posts: {}, votes: {}, comments: {}, cvotes: {}, held: {}, myHeld: {}, reports: {}, warnings: {}, hidden: {}, announcements: {}, lastPost: 0, offset: 0, schedule: null, agreed: undefined, catalog: { teachers: {}, classes: {} } })
 let store = emptyStore()
 let ready = Promise.resolve()
 let portal = { periods: {}, links: {}, calendar: {} }   // school tools: public, loaded once at startup
@@ -1212,7 +1548,7 @@ const dbRef = (path) => fd.ref(fdb, path)
 const serverNow = () => Date.now() + store.offset
 const stamp = () => fd.serverTimestamp()
 /** Shown in the footer and Settings. Bump it with every release: year.month.day.letter (a, b, c… for more than one a day). */
-const APP_VERSION = '2026.12.16.b'
+const APP_VERSION = '2026.12.16.c'
 const newId = (prefix, key = uuid()) => prefix + key.replace(/-/g, '').slice(0, 19)
 const DELETED = { id: 'deleted', username: '[deleted]', avatarSeed: 'deleted', role: 'student' }
 const uid = () => authUser?.uid || null
@@ -1333,7 +1669,7 @@ async function attach(id) {
     listen('announcements', (v) => { store.announcements = v || {} }),
     listen('schedules/' + id, (v) => { store.schedule = v || null }),
     listen('agreed/' + id, (v) => { store.agreed = v || null }),
-    listen('directory', (v) => { store.directory = { teachers: {}, classes: {}, ...(v || {}) } }),
+    listen('catalog', (v) => { store.catalog = { teachers: {}, classes: {}, ...(v || {}) } }),
   ])
   syncModListeners()
 }
@@ -1611,18 +1947,27 @@ const api = {
   },
 
   /* ----- classes ----- */
-  /** rows: [{ period, cls, teacher }]. Saves my schedule and adds any new class/teacher names to the shared list. */
+  /** rows: [{ period, cls, teacher }]. Classes and teachers must come from the lists.
+      A moderator can type a new one, and it's added to the list for everyone. */
   async saveSchedule(rows) {
-    const me = needUser()
+    const me = needUser(), mod = isModNow()
     const periods = {}, u = {}
     rows.forEach((r, i) => {
       const period = cleanName(r.period || '') || DEFAULT_PERIODS[i] || `Period ${i + 1}`
-      const cls = cleanName(r.cls || ''), teacher = cleanName(r.teacher || '')
+      let cls = cleanName(r.cls || ''), teacher = cleanName(r.teacher || '')
       if (!cls && !teacher) return
-      for (const [n, what] of [[cls, 'class'], [teacher, 'teacher']]) if (n) { const e = validateTagName(n, what); if (e) throw new ApiError('validation', e) }
+      for (const [k, what] of [['c', 'class'], ['t', 'teacher']]) {
+        const typed = k === 'c' ? cls : teacher; if (!typed) continue
+        let slug = resolveName(k, typed)
+        if (!slug && mod) {
+          const e = validateTagName(typed, what); if (e) throw new ApiError('validation', e)
+          slug = slugify(k, typed); u[`catalog/${kindKey(k)}/${slug}`] = typed
+          store.catalog[kindKey(k)][slug] = typed
+        }
+        if (!slug) throw new ApiError('validation', `Pick “${typed}” from the ${what} list. Can’t find your ${what}? Ask a moderator to add it.`)
+        if (k === 'c') cls = tagName(slug); else teacher = tagName(slug)
+      }
       periods['p' + i] = { period: period.slice(0, 40), ...(cls ? { cls } : {}), ...(teacher ? { teacher } : {}) }
-      if (cls && !store.directory.classes[slugify('c', cls)]) u['directory/classes/' + slugify('c', cls)] = cls
-      if (teacher && !store.directory.teachers[slugify('t', teacher)]) u['directory/teachers/' + slugify('t', teacher)] = teacher
     })
     u['schedules/' + me.id] = { periods, updatedAt: stamp() }
     await write(u)
@@ -1630,7 +1975,7 @@ const api = {
   },
   async removeTagName(slug) {
     needMod()
-    await write({ [`directory/${slug[0] === 't' ? 'teachers' : 'classes'}/${slug}`]: null })
+    await write({ [`catalog/${kindKey(slug[0])}/${slug}`]: null })
   },
 
   async stats() {
@@ -2292,7 +2637,7 @@ function pageSubmit(main, q) {
       <div class="tag-row" id="tag-picks"></div>
       <div class="row" style="flex-wrap:nowrap"><input class="input" id="tag-input" list="dl-tags" placeholder="Search classes and teachers" autocomplete="off">
         <button class="btn btn-sm" type="button" id="tag-add">Add</button></div>
-      <datalist id="dl-tags">${[...Object.values(store.directory.classes), ...Object.values(store.directory.teachers)].sort().map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
+      <datalist id="dl-tags">${optionsHTML('c')}${optionsHTML('t')}</datalist>
     </fieldset>
     <div class="warn-box" id="flag-warning" hidden>${icon('alert', 18)} <span id="flag-text"></span></div>
     <div class="row" style="justify-content:flex-end">
@@ -2318,9 +2663,8 @@ function pageSubmit(main, q) {
   })
   const addTyped = () => {
     const name = cleanName($('#tag-input').value); if (!name) return
-    const slug = Object.entries(store.directory.classes).find(([, n]) => n.toLowerCase() === name.toLowerCase())?.[0]
-      || Object.entries(store.directory.teachers).find(([, n]) => n.toLowerCase() === name.toLowerCase())?.[0]
-    if (!slug) return toast.error('Pick a class or teacher from the list.', { desc: 'New names are added when someone saves them in My classes.' })
+    const slug = resolveName('c', name) || resolveName('t', name)
+    if (!slug) return toast.error('Pick a class or teacher from the list.')
     if (picked.size >= 4) return toast('Up to 4 tags per post')
     picked.add(slug); $('#tag-input').value = ''; drawTags(); update()
   }
@@ -3019,7 +3363,7 @@ function pageSetup(main, q) {
   const row = (r, i) => `<div class="cls-row" data-row>
       <input class="cls-period" name="period" value="${esc(r.period || base[i] || `Period ${i + 1}`)}" maxlength="40" aria-label="Period name">
       <div class="af-box">${icon('book', 17)}<input name="cls" list="dl-classes" value="${esc(r.cls || '')}" maxlength="60" placeholder="Class, e.g. AP Biology" aria-label="Class for ${esc(r.period || base[i] || '')}"></div>
-      <div class="af-box">${icon('user', 17)}<input name="teacher" list="dl-teachers" value="${esc(r.teacher || '')}" maxlength="60" placeholder="Teacher, e.g. Mr. Smith" aria-label="Teacher for ${esc(r.period || base[i] || '')}"></div>
+      <div class="af-box">${icon('user', 17)}<input name="teacher" list="dl-teachers" value="${esc(r.teacher || '')}" maxlength="60" placeholder="Teacher, e.g. Corinne Keiper" aria-label="Teacher for ${esc(r.period || base[i] || '')}"></div>
       <button type="button" class="cls-del" data-del aria-label="Remove this period">${icon('x', 16)}</button>
     </div>`
   const steps = first ? signupSteps(3) : ''
@@ -3030,8 +3374,9 @@ function pageSetup(main, q) {
       <div class="cls-head" aria-hidden="true"><span>Period</span><span>Class</span><span>Teacher</span><span></span></div>
       <div id="cls-rows">${rows.map(row).join('')}</div>
       <button type="button" class="auth-link add-row" id="add-row">${icon('plus', 16)} Add a period</button>
-      <datalist id="dl-classes">${Object.values(store.directory.classes).sort().map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
-      <datalist id="dl-teachers">${Object.values(store.directory.teachers).sort().map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
+      <datalist id="dl-classes">${optionsHTML('c')}</datalist>
+      <datalist id="dl-teachers">${optionsHTML('t')}</datalist>
+      <p class="small muted" style="margin:4px 0 0">${isModNow() ? 'As a moderator, typing a name that isn’t on the list adds it for everyone.' : 'Can’t find your class or teacher? Ask a moderator to add it.'}</p>
       <p class="af-error" role="alert" hidden></p>
       <div class="auth-actions">
         <a class="auth-submit ghost" href="#${next}" id="skip-classes"><span>${first ? 'Skip for now' : 'Cancel'}</span></a>
@@ -3046,6 +3391,14 @@ function pageSetup(main, q) {
   })
   box.addEventListener('click', (e) => { const d = e.target.closest('[data-del]'); if (d) d.closest('[data-row]').remove() })
   form.addEventListener('input', () => { errBox.hidden = true })
+  // Tidy a typed name into the list's spelling ("ap bio" stays, "algbra 1" becomes "Algebra 1") and mark unknown ones.
+  form.addEventListener('focusout', (e) => {
+    const inp = e.target; if (inp.name !== 'cls' && inp.name !== 'teacher') return
+    const k = inp.name === 'cls' ? 'c' : 't', v = cleanName(inp.value)
+    const slug = v && resolveName(k, v)
+    if (slug) inp.value = tagName(slug)
+    inp.closest('.af-box').classList.toggle('bad', !!v && !slug && !isModNow())
+  })
   form.addEventListener('submit', async (e) => {
     e.preventDefault()
     const btn = form.querySelector('[type=submit]'); if (btn.disabled) return
@@ -3371,7 +3724,7 @@ function pageTag(main, slug, q) {
       <span class="eyebrow">${teacher ? '🍎 Teacher' : '📚 Class'}${inMine ? ' · in your schedule' : ''}</span>
       <h1 class="page-title" style="margin-top:14px">${esc(tagName(slug))}<span class="accent">.</span></h1>
       <p class="muted" style="margin-top:10px">Posts tagged with this ${teacher ? 'teacher' : 'class'}.</p></div>
-      ${isModNow() ? `<button class="btn btn-sm" data-act="tag-remove" data-slug="${slug}">${icon('trash', 15)} Remove name</button>` : ''}</div>
+      ${isModNow() && catalogEntry(slug)?.extra ? `<button class="btn btn-sm" data-act="tag-remove" data-slug="${slug}">${icon('trash', 15)} Remove name</button>` : ''}</div>
     <div class="reveal d1">${sortBarHTML('/t/' + slug, q)}</div><div id="feed"></div>`
   mountFeed($('#feed'), { tags: [slug], ...sortParams(q) }, { empty: `<p style="font-size:34px">${tagEmoji(slug)}</p><p class="big">No posts yet</p><p>Tag this ${teacher ? 'teacher' : 'class'} when you post.</p><a class="btn btn-primary" style="margin-top:18px" href="#/submit?tag=${slug}">${icon('plus', 16)} Create a post</a>` })
 }
@@ -3774,7 +4127,7 @@ function setTheme(t) {
    ========================================================================== */
 const actions = {
   async 'tag-remove'(el) {
-    if (!confirm('Remove this name from the shared list? Posts keep their tag.')) return
+    if (!confirm('Remove this name from the list? Posts keep their tag.')) return
     try { await api.removeTagName(el.dataset.slug); toast.ok('Removed'); go('/') } catch (e) { toast.error(e.message) }
   },
   async 'admin-pause'() {

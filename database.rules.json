@@ -379,17 +379,17 @@
         }
       }
     },
-    "directory": {
+    "catalog": {
       ".read": "auth != null",
       "teachers": {
         "$slug": {
-          ".write": "((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin'))) || (auth != null && root.child('users').child(auth.uid).exists() && !data.exists())",
+          ".write": "((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin')))",
           ".validate": "$slug.matches(/^t-[a-z0-9-]{1,40}$/) && newData.isString() && newData.val().length >= 2 && newData.val().length <= 60"
         }
       },
       "classes": {
         "$slug": {
-          ".write": "((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin'))) || (auth != null && root.child('users').child(auth.uid).exists() && !data.exists())",
+          ".write": "((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin')))",
           ".validate": "$slug.matches(/^c-[a-z0-9-]{1,40}$/) && newData.isString() && newData.val().length >= 2 && newData.val().length <= 60"
         }
       }

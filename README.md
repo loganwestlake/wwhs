@@ -32,14 +32,14 @@ Plain HTML, CSS and JavaScript with no build step. Accounts and data are on Fire
   - add extra blocked words to the filter
 - **Sign in / sign up** is a full-screen page. Sign-up checks that the username is free as you type and shows password strength.
 - **Rules step:** sign-up's second step shows the community rules once, and the student taps **I agree**. Anyone who hasn't agreed (including older accounts) is sent there before they can use the Hub, and the server won't take their posts or comments until they do. The rules aren't repeated around the site after that; they're still in the sidebar under **Rules**.
-- **Your classes:** right after the rules step, students list their periods with the class and teacher for each (they can skip and do it later from Settings). Class and teacher names are shared so people pick the same spelling; the schedule itself is private to the student.
+- **Your classes:** right after the rules step, students list their periods with the class and teacher for each (they can skip and do it later from Settings). Classes and teachers are picked from built-in lists (about 220 classes, each with an emoji, and the teachers from the staff directory). Common misspellings snap to the right name. A moderator can add a missing class or teacher by typing it on the same page. The schedule itself is private to the student.
 - **Moderators** handle reports, flagged posts, images, announcements and the school tools. Only the admin can promote people.
 
 ## What's in it
 
 - **Boards, posts, comments and votes**, with reports, a moderator queue, a banned-word filter and image approval.
 - **Slurs are marked for review.** A post or comment with a slur, even one disguised with numbers, symbols, stretched or spaced-out letters, shows a **Marked for review** badge, only its author can see it, and it appears in the moderator queue labelled **Slur**. The composer warns before posting.
-- **Class and teacher tags:** a post can be tagged with up to 4 classes or teachers. The home page has a **My classes** feed that shows posts tagged with your classes and teachers, and an **Everything** feed. Each tag has its own page (`#/t/...`); moderators can remove a bad class or teacher name from there.
+- **Class and teacher tags:** a post can be tagged with up to 4 classes or teachers. The home page has a **My classes** feed that shows posts tagged with your classes and teachers, and an **Everything** feed. Each tag has its own page (`#/t/...`); moderators can remove a name they added from there. The built-in lists are at the top of the script (`CLASS_DATA`, `TEACHER_DATA`).
 - **Announcements:** moderators post them and can pin one to the top of the home page.
 - **Archive:** every post, grouped by month, with a board filter.
 - **School tools.** Moderators fill these in from each page; nothing is pre-filled.
@@ -59,7 +59,7 @@ The schedule, links, calendar and events can be viewed without an account. Every
 - When the admin pauses posting, the server refuses new posts and comments from everyone except moderators.
 - Students can only create, delete or restore their own posts and comments, and can't edit what they wrote.
 - Images stay hidden from other students until a moderator approves them.
-- Each student's class schedule can only be read by that student. Class and teacher names can be added by anyone with a profile but only changed or removed by moderators. Tags must be valid class or teacher names.
+- Each student's class schedule can only be read by that student. Only moderators can add class or teacher names beyond the built-in lists (`catalog/`). Tags must be valid class or teacher names.
 - Posting and commenting need an agreement to the rules on record (`agreed/`).
 - Usernames are unique. Emails are never shown to other users.
 - Accounts with 3 warnings can't post for 24 hours.
