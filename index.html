@@ -767,6 +767,14 @@ body.auth-mode #main { padding: 0; }
 .auth-steps li + li::before { content: ""; width: 26px; height: 2px; border-radius: 2px; background: var(--line); margin-right: 2px; }
 .auth-steps span { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; background: var(--line); color: var(--ink-2); }
 .auth-steps .on { color: var(--ink); } .auth-steps .on span { background: var(--brand); color: #fff; }
+.badge svg { margin-right: 4px; vertical-align: -2px; }
+.agree-list { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; }
+.agree-list li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+.agree-list strong { font-size: 15px; }
+.agree-list p { margin: 3px 0 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
+.agree-ic { width: 38px; height: 38px; border-radius: 50%; background: var(--mint); display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.agree-note { font-size: 13px; color: var(--ink-3); margin: 0 0 18px; }
+.danger-badge { background: var(--danger, #c0392b); color: #fff; text-transform: none; }
 .auth-steps .done span { background: var(--neon); color: #12300c; }
 .auth-title { font-family: var(--head); font-weight: 900; font-size: clamp(34px, 4vw, 46px); letter-spacing: -.045em; line-height: 1; }
 .auth-sub { color: var(--ink-2); margin: 10px 0 24px; font-size: 15.5px; }
@@ -1101,12 +1109,26 @@ const PII_PATTERNS = [
   ['@mention', /(^|\s)@[a-z][a-z0-9_.]{2,}/i],
   ['social handle', /\b(snap|insta|ig|tiktok)\s*[:@]\s*\S+/i],
 ]
-/** Returns the terms that tripped the filter ([] = clean). Handles l33tspeak. */
+/* Slurs. Stored base64-encoded so the page source doesn't spell them out.
+   Each entry is "word" (whole word, plus s/z/es) or "word*" (any ending).
+   Matching ignores l33tspeak, stretched letters ("niiice") and spaced letters ("s l u r"). */
+const SLURS = atob('bmlnZ2VyKixuaWdnYSosbmlnZ2FoKixuaWdndWgqLG5pZ2xldCosc2FuZG5pZ2dlcioscG9yY2ggbW9ua2V5LGppZ2Fib28sY29vbixmYWdnb3QqLGZhZ290KixmYWdnaXQqLGZhZyxmYWdnLGR5a2UsdHJhbm55LHRyYW5uaWVzLHNoZW1hbGUscmV0YXJkLHJldGFyZGVkLHRhcmQsc3BpYyxzcGljayxjaGluayxnb29rLGtpa2Usa3lrZSx3ZXRiYWNrKixiZWFuZXIscmFnaGVhZCosdG93ZWxoZWFkKixwYWtpLGNoaW5hbWFuLHppcHBlcmhlYWQqLG1vbmdvbG9pZA==').split(',')
+const SLUR_RES = SLURS.map((w) => {
+  const any = w.endsWith('*'), body = w.replace('*', '').split('').map((c) => c === ' ' ? ' ?' : c + '+').join('')
+  return new RegExp(`(^| )${body}${any ? '[a-z]*' : '(s|z|es)?'}(?= |$)`)
+})
+/** True if the text has a slur. */
+function hasSlur(norm) {
+  const squashed = norm.replace(/(^| )((?:[a-z] ){2,}[a-z])(?= |$)/g, (m, a, letters) => a + letters.replace(/ /g, ''))
+  return SLUR_RES.some((re) => re.test(norm) || re.test(squashed))
+}
+const normalize = (raw) => ' ' + raw.toLowerCase().replace(/0/g, 'o').replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/[4@]/g, 'a')
+  .replace(/[5$]/g, 's').replace(/7/g, 't').replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ') + ' '
+/** Returns the terms that tripped the filter ([] = clean). "slur" is listed first when there is one. */
 function scanText(...parts) {
-  const raw = parts.join('\n')
-  const norm = ' ' + raw.toLowerCase().replace(/0/g, 'o').replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/[4@]/g, 'a')
-    .replace(/[5$]/g, 's').replace(/7/g, 't').replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ')
+  const raw = parts.join('\n'), norm = normalize(raw)
   const hits = [...BANNED_TERMS, ...Object.keys(settings.words || {})].filter((t) => norm.includes(' ' + t))
+  if (hasSlur(norm)) hits.unshift('slur')
   for (const [label, re] of PII_PATTERNS) if (re.test(raw)) hits.push(label)
   return hits
 }
@@ -1176,7 +1198,7 @@ class ApiError extends Error {
 let fa = null, fd = null        // Firebase Auth / Database modules (loaded in start())
 let fauth = null, fdb = null    // Firebase Auth / Database instances
 let authUser = null             // signed-in Firebase user (holds the private email)
-const emptyStore = () => ({ users: {}, posts: {}, votes: {}, comments: {}, cvotes: {}, held: {}, myHeld: {}, reports: {}, warnings: {}, hidden: {}, announcements: {}, lastPost: 0, offset: 0, schedule: null, directory: { teachers: {}, classes: {} } })
+const emptyStore = () => ({ users: {}, posts: {}, votes: {}, comments: {}, cvotes: {}, held: {}, myHeld: {}, reports: {}, warnings: {}, hidden: {}, announcements: {}, lastPost: 0, offset: 0, schedule: null, agreed: undefined, directory: { teachers: {}, classes: {} } })
 let store = emptyStore()
 let ready = Promise.resolve()
 let portal = { periods: {}, links: {}, calendar: {} }   // school tools: public, loaded once at startup
@@ -1291,6 +1313,7 @@ async function attach(id) {
     listen('.info/serverTimeOffset', (v) => { store.offset = v || 0 }),
     listen('announcements', (v) => { store.announcements = v || {} }),
     listen('schedules/' + id, (v) => { store.schedule = v || null }),
+    listen('agreed/' + id, (v) => { store.agreed = v || null }),
     listen('directory', (v) => { store.directory = { teachers: {}, classes: {}, ...(v || {}) } }),
   ])
   syncModListeners()
@@ -1348,6 +1371,11 @@ const api = {
     await api.createProfile(username)
   },
   /** Claims the username and creates the public profile. */
+  async agreeRules() {
+    const me = needUser()
+    await fd.set(fd.ref(fdb, 'agreed/' + me.id), stamp())
+    store.agreed = Date.now()
+  },
   async createProfile(username) {
     const err = validateUsername(username); if (err) throw new ApiError('validation', err)
     const id = fauth.currentUser.uid
@@ -1817,7 +1845,7 @@ function metaHTML(p, showBoard = true) {
     ${p.author.id === 'deleted' ? '<span>[deleted]</span>' : `<a class="user" href="#/u/${esc(p.author.username)}">${avatar(p.author.avatarSeed, 20)}${esc(p.author.username)}</a>`}
     ${roleBadge(p.author.role)}
     <time class="num" datetime="${p.createdAt}" title="${fullDate(p.createdAt)}">${temp ? 'posting…' : timeAgo(p.createdAt)}</time>
-    ${p.status === 'flagged' ? '<span class="badge warn">Under review</span>' : ''}
+    ${p.status === 'flagged' ? `<span class="badge warn">${icon('alert', 12)} Marked for review</span>` : ''}
   </div>${p.tags?.length ? `<div class="tag-row">${p.tags.map(tagChipHTML).join('')}</div>` : ''}`
 }
 
@@ -1966,14 +1994,14 @@ function commentsTreeHTML(postId, opId) {
             ${!gone && c.authorId === opId ? '<span class="badge brand">OP</span>' : ''}
             ${gone ? '' : roleBadge(c.author.role)}
             <time class="num muted" title="${fullDate(c.createdAt)}">${temp ? 'sending…' : timeAgo(c.createdAt)}</time>
-            ${c.status === 'flagged' ? '<span class="badge warn">Under review</span>' : ''}
+            ${c.status === 'flagged' ? `<span class="badge warn">${icon('alert', 12)} Marked for review</span>` : ''}
             ${collapsed ? `<button class="num" style="color:var(--brand);font-weight:650" data-act="collapse" data-id="${c.id}">+${plural(hidden, 'comment')} hidden</button>` : ''}
           </div>
           ${gone ? '' : `<p class="comment-body">${esc(c.body)}</p>`}
           ${gone || temp ? '' : `<div class="comment-acts">
             ${voteHTML('comment', c, true)}
             <button class="act" data-act="reply" data-id="${c.id}">${icon('comment', 16)} Reply</button>
-            ${c.isMine && c.status === 'flagged' ? '<span class="small muted">Waiting for review</span>'
+            ${c.isMine && c.status === 'flagged' ? '<span class="small muted">Only you can see this until a moderator approves it</span>'
               : c.isMine
               ? `<button class="act" data-act="delete-comment" data-id="${c.id}" aria-label="Delete comment">${icon('trash', 16)}</button>`
               : `<button class="act" data-act="report" data-type="comment" data-id="${c.id}" aria-label="Report comment">${icon('flag', 16)}</button>`}
@@ -1996,7 +2024,7 @@ function composerHTML(postId, parentId = '', placeholder = 'Add a comment…') {
   if (settings.postingPaused && !isModNow()) return `<div class="card card-pad muted">⏸️ Posting and commenting are paused right now.</div>`
   return `<form class="card composer" data-composer data-post="${postId}" data-parent="${parentId}" data-key="${uuid()}">
     <textarea rows="3" maxlength="5000" placeholder="${esc(placeholder)}" aria-label="${esc(placeholder)}"></textarea>
-    <div class="composer-foot"><span><span class="desktop-only" style="gap:3px;align-items:center"><kbd>${MOD_KEY}</kbd><kbd>↵</kbd>&nbsp;to send ·&nbsp;</span>Be kind, no names</span>
+    <div class="composer-foot"><span><span class="desktop-only" style="gap:3px;align-items:center"><kbd>${MOD_KEY}</kbd><kbd>↵</kbd>&nbsp;to send</span></span>
       <button class="btn btn-primary btn-sm" type="submit">${parentId ? 'Reply' : 'Comment'}</button></div>
   </form>`
 }
@@ -2115,8 +2143,7 @@ function pageBoards(main) {
     <h2 class="archive-head" style="padding:6px 6px 10px">Boards</h2>
     <div class="grid-2">${BOARDS.map((b) => `<a class="card card-pad row" style="flex-wrap:nowrap;gap:14px" href="#/b/${b.id}" data-pf-board="${b.id}">
       <span style="width:52px;height:52px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">${b.emoji}</span>
-      <span style="min-width:0"><strong>${esc(b.name)}</strong><br><span class="muted small">${esc(b.description)}</span></span></a>`).join('')}</div>
-    <div style="margin-top:16px">${rulesCardHTML()}</div>`
+      <span style="min-width:0"><strong>${esc(b.name)}</strong><br><span class="muted small">${esc(b.description)}</span></span></a>`).join('')}</div>`
 }
 
 function pagePost(main, id) {
@@ -2127,7 +2154,7 @@ function pagePost(main, id) {
     $('#post-area').innerHTML = `
       ${b ? `<a href="#/b/${b.id}" class="row" style="min-height:44px;font-weight:650;color:var(--ink-2);margin-bottom:4px">← ${b.emoji} ${esc(b.name)}</a>` : ''}
       <article class="card" style="padding:20px">
-        ${p.status === 'flagged' ? `<div class="warn-box" style="margin-bottom:14px">${icon('alert', 18)}<span><strong>Waiting for a moderator.</strong> Our filter flagged something in this post, so only you can see it until it’s reviewed.</span></div>` : ''}
+        ${p.status === 'flagged' ? `<div class="warn-box" style="margin-bottom:14px">${icon('alert', 18)}<span><strong>Marked for review.</strong> ${p.flaggedTerms?.includes('slur') || p.slur ? 'This post has language that isn’t allowed here.' : 'Our filter flagged something in this post.'} Only you can see it until a moderator approves it.</span></div>` : ''}
         <div style="display:flex;gap:16px">
           <div class="vote-col">${live ? voteHTML('post', p) : ''}</div>
           <div class="post-main" style="gap:12px">
@@ -2225,14 +2252,6 @@ function pageSubmit(main, q) {
   const suspended = session.suspendedUntil && new Date(session.suspendedUntil) > new Date()
   main.innerHTML = `<form id="post-form" class="stack" style="max-width:720px;margin:0 auto" data-key="${uuid()}">
     <h1 class="page-title">Create a post</h1>
-    <div class="banner">
-      <span style="color:var(--brand);flex-shrink:0">${icon('shield', 20)}</span>
-      <div><strong>Before you post</strong><ul>
-        <li><strong>Don’t name, target, or film</strong> specific students, not even initials or “you know who”.</li>
-        <li><strong>No fights.</strong> Don’t promote, plan, or share fight content.</li>
-        <li>No personal info, bullying, or anything you wouldn’t say in front of a teacher.</li></ul>
-        <a href="#/rules" style="color:var(--brand);font-weight:650;display:inline-block;padding:8px 0 0">Full rules →</a></div>
-    </div>
     ${suspended ? `<div class="warn-box" role="alert">${icon('alert', 18)} Your posting is paused until ${fullDate(session.suspendedUntil)}.</div>` : ''}
     <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:650;margin-bottom:8px">Board</legend>
       <div class="board-pick">${BOARDS.map((b) => `<label><input type="radio" name="board" value="${b.id}" ${b.id === boardId ? 'checked' : ''}>${b.emoji} ${esc(b.name)}</label>`).join('')}</div>
@@ -2256,7 +2275,7 @@ function pageSubmit(main, q) {
         <button class="btn btn-sm" type="button" id="tag-add">Add</button></div>
       <datalist id="dl-tags">${[...Object.values(store.directory.classes), ...Object.values(store.directory.teachers)].sort().map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
     </fieldset>
-    <div class="warn-box" id="flag-warning" hidden>${icon('alert', 18)} Heads up: something in your post will hold it for moderator review before others can see it.</div>
+    <div class="warn-box" id="flag-warning" hidden>${icon('alert', 18)} <span id="flag-text"></span></div>
     <div class="row" style="justify-content:flex-end">
       <span class="desktop-only small muted" style="margin-right:auto;gap:4px;align-items:center"><kbd>${MOD_KEY}</kbd><kbd>↵</kbd>&nbsp;to post</span>
       <span class="small muted num" id="rate-note" role="status"></span>
@@ -2293,7 +2312,11 @@ function pageSubmit(main, q) {
     const title = form.title.value, body = form.body.value, b = boardById(form.board.value)
     $('#title-count').textContent = `${title.length}/200`
     $('#board-note').textContent = b?.note ? '📌 ' + b.note : ''
-    $('#flag-warning').hidden = scanText(title, body).length === 0
+    const hits = scanText(title, body)
+    $('#flag-warning').hidden = hits.length === 0
+    $('#flag-text').innerHTML = hits[0] === 'slur'
+      ? '<strong>This will be marked for review.</strong> It has a slur. A moderator has to approve it before anyone else can see it.'
+      : '<strong>This will be marked for review.</strong> Something in it needs a moderator to approve it first.'
     const wait = Math.max(0, Math.ceil((waitUntil - Date.now()) / 1000))
     $('#rate-note').textContent = wait ? `You can post again in ${wait}s` : ''
     const btn = $('#post-submit')
@@ -2349,7 +2372,7 @@ async function submitPost(input, key) {
     localStorage.removeItem(draftStorageKey())
     const card = $(`[data-post-card="${temp.id}"]`)
     if (card) card.outerHTML = postCardHTML(post, false)
-    if (post.status === 'flagged') toast('Your post is waiting for a moderator', { desc: 'Our filter flagged something. Only you can see it until it’s reviewed.', duration: 8000 })
+    if (post.status === 'flagged') toast('Your post was marked for review', { desc: post.flaggedTerms?.[0] === 'slur' || scanText(post.title, post.body)[0] === 'slur' ? 'Slurs aren’t allowed here. A moderator will review it.' : 'Only you can see it until a moderator approves it.', duration: 8000 })
     else if (post.image) toast.ok('Posted! Your image will appear once a moderator approves it.')
     else toast.ok('Posted!', { action: { label: 'View', fn: () => go('/p/' + post.id) } })
   } catch (e) {
@@ -2645,7 +2668,7 @@ function pageEvents(main) {
 function pagePhotos(main) {
   const tok = routeToken
   main.innerHTML = `${toolHead('Approved by moderators', 'Photo', 'Portal.')}
-    <p class="muted reveal d1" style="margin:-4px 0 18px;max-width:560px">Every photo here was checked by a moderator first. Don’t post photos of people who didn’t agree to it.</p>
+    <p class="muted reveal d1" style="margin:-4px 0 18px;max-width:560px">Every photo here was checked by a moderator first.</p>
     <div id="photo-grid" class="photo-grid reveal d2"></div>`
   api.listPosts({ sort: 'new' }).then((posts) => {
     if (tok !== routeToken) return
@@ -2728,8 +2751,7 @@ function pageArchive(main, q) {
   })
 }
 
-function pageRules(main) {
-  const rules = [
+const RULES = [
     ['Don’t name, target, or film other students', 'No names, initials, nicknames, “you know who”, descriptions that identify someone, or photos/videos of students who didn’t agree to be posted. This applies on every board, including Confessions.'],
     ['No fights or violence', 'Don’t promote, plan, hype, or share fight videos or “meet me at…” posts. Threats are removed and may be shared with school staff.'],
     ['No bullying or harassment', 'Disagree with ideas, not people. No piling on, mocking, rating people’s looks, or slurs.'],
@@ -2737,7 +2759,10 @@ function pageRules(main) {
     ['Keep it school-appropriate', 'If you wouldn’t say it in class, don’t post it here.'],
     ['Homework Help means help', 'Explain, don’t just give answers. No answer keys or test questions.'],
     ['No spam', 'No repeat posts, ads, or chain messages.'],
-  ]
+]
+const RULE_ICONS = ['🙈', '🚫', '🤝', '🔒', '🏫', '📚', '🧹']
+function pageRules(main) {
+  const rules = RULES
   main.innerHTML = `<h1 class="page-title">Community rules</h1>
     <p class="muted" style="margin:4px 0 16px">WWHS Hub works because everyone keeps it kind. Break these and your post comes down.</p>
     <ol class="rules-list">${rules.map(([t, d]) => `<li class="card"><div><h2 style="font-size:16px">${t}</h2><p class="muted" style="margin-top:4px">${d}</p></div></li>`).join('')}</ol>
@@ -2813,7 +2838,6 @@ function pageAuth(main, mode, q) {
       <a href="#/login${next !== '/' ? '?next=' + encodeURIComponent(next) : ''}" class="${mode === 'login' ? 'on' : ''}" ${mode === 'login' ? 'aria-current="page"' : ''}>Sign in</a>
       <a href="#/signup${next !== '/' ? '?next=' + encodeURIComponent(next) : ''}" class="${mode === 'signup' ? 'on' : ''}" ${mode === 'signup' ? 'aria-current="page"' : ''}>Sign up</a>
       <span class="auth-tabs-pill" aria-hidden="true"></span></nav>` : ''
-  const steps = (n) => `<ol class="auth-steps" aria-label="Sign-up steps"><li class="${n === 1 ? 'on' : 'done'}"><span>${n > 1 ? '✓' : '1'}</span>Account</li><li class="${n === 2 ? 'on' : ''}"><span>2</span>Your classes</li></ol>`
   const userField = authField({ name: 'username', label: 'Username', ic: 'user', auto: 'username', attrs: 'maxlength="20" required',
     hint: '<p class="af-hint" id="name-hint">Lowercase letters, numbers and _. Don’t use your real name.</p>' })
   const content = {
@@ -2827,14 +2851,13 @@ function pageAuth(main, mode, q) {
         <button class="auth-submit" type="submit"><span>Sign in</span>${icon('arrowR', 18)}</button>
       </form>
       <p class="auth-alt">New here? <a href="#/signup" class="auth-link">Create an account</a></p>`,
-    signup: `${tabs}${steps(1)}
+    signup: `${tabs}${signupSteps(1)}
       <h2 class="auth-title">Join WWHS Hub.</h2><p class="auth-sub">Pick a username and password. No email needed.</p>
       <form id="auth-form" class="auth-form" novalidate>
         ${userField}
         ${authField({ name: 'password', label: 'Password', type: 'password', ic: 'lock', auto: 'new-password', attrs: 'minlength="6" required',
           hint: '<div class="af-meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="af-hint" id="pw-hint">At least 6 characters. There’s no way to reset it, so pick one you’ll remember.</p><p class="af-hint af-caps" hidden>Caps Lock is on</p>' })}
         ${authField({ name: 'password2', label: 'Confirm password', type: 'password', ic: 'lock', auto: 'new-password', attrs: 'required' })}
-        <label class="auth-check"><input type="checkbox" name="agree" required><span>I’ll follow the <a href="#/rules" class="auth-link" target="_blank">community rules</a>: no names, no fights, no bullying.</span></label>
         <p class="af-error" role="alert" hidden></p>
         <button class="auth-submit" type="submit"><span>Continue</span>${icon('arrowR', 18)}</button>
       </form>
@@ -2912,7 +2935,6 @@ function pageAuth(main, mode, q) {
     if (form.password && !password) return showError('Enter your password.')
     if (form.password && password.length < 6) return showError('Passwords need at least 6 characters.')
     if (form.password2 && form.password2.value !== password) return showError('The two passwords don’t match.')
-    if (form.agree && !form.agree.checked) return showError('Please agree to the community rules.')
     btn.disabled = true; authBusy = true; btn.classList.add('busy')
     try {
       if (mode === 'reset') {
@@ -2924,7 +2946,7 @@ function pageAuth(main, mode, q) {
       if (mode === 'signup') await api.signUp({ password, username })
       if (mode === 'profile') await api.createProfile(username)
       await whenSession()
-      if (mode === 'signup') { toast.ok(`Welcome to WWHS Hub, ${session.username}!`); return go('/setup?new=1' + (next !== '/' ? '&next=' + encodeURIComponent(next) : ''), true) }
+      if (mode === 'signup') { toast.ok(`Welcome to WWHS Hub, ${session.username}!`); return go('/agree?new=1' + (next !== '/' ? '&next=' + encodeURIComponent(next) : ''), true) }
       toast.ok(`Welcome back, ${session.username}`)
       go(next, true)
     } catch (err) {
@@ -2934,7 +2956,38 @@ function pageAuth(main, mode, q) {
   })
 }
 
-/** Step 2 of sign up (and "Edit my classes" later): your periods, classes and teachers. */
+const signupSteps = (n) => `<ol class="auth-steps" aria-label="Sign-up steps">${['Account', 'Rules', 'Your classes'].map((t, i) =>
+  `<li class="${i + 1 === n ? 'on' : i + 1 < n ? 'done' : ''}"><span>${i + 1 < n ? '✓' : i + 1}</span>${t}</li>`).join('')}</ol>`
+
+/** Step 2 of sign up: read and agree to the rules, once. Anyone who hasn't agreed yet is sent here. */
+function pageAgree(main, q) {
+  if (!session) return go('/login', true)
+  const first = q.get('new') === '1'
+  let next = q.get('next') || '/'
+  if (!next.startsWith('/') || /^\/(login|signup|reset|setup|agree)/.test(next)) next = '/'
+  const after = first ? '/setup?new=1' + (next !== '/' ? '&next=' + encodeURIComponent(next) : '') : next
+  if (store.agreed) return go(after, true)
+  main.innerHTML = authShell(`${first ? signupSteps(2) : ''}
+    <h2 class="auth-title">${first ? 'The ground rules.' : 'One quick thing.'}</h2>
+    <p class="auth-sub">${first ? 'Read these once. They’re what keep the Hub a place people want to be.' : 'Read the community rules once before you keep going.'}</p>
+    <ol class="agree-list">${RULES.slice(0, 5).map(([t, d], i) => `<li><span class="agree-ic" aria-hidden="true">${RULE_ICONS[i]}</span><div><strong>${t}</strong><p>${d}</p></div></li>`).join('')}</ol>
+    <p class="agree-note">Posts with slurs or risky words are marked for review, and every image is checked first. Anything that breaks the rules comes down.</p>
+    <p class="af-error" role="alert" hidden></p>
+    <div class="auth-actions">
+      <a class="auth-submit ghost" href="#/rules" target="_blank"><span>All rules</span></a>
+      <button class="auth-submit" type="button" id="agree-btn"><span>I agree</span>${icon('arrowR', 18)}</button>
+    </div>`, { wide: true })
+  const btn = $('#agree-btn'), errBox = $('.af-error', main)
+  btn.addEventListener('click', async () => {
+    if (btn.disabled) return
+    btn.disabled = true; btn.classList.add('busy')
+    try { await api.agreeRules(); go(after, true) }
+    catch (err) { errBox.textContent = err.message; errBox.hidden = false }
+    finally { if (btn.isConnected) { btn.disabled = false; btn.classList.remove('busy') } }
+  })
+}
+
+/** Step 3 of sign up (and "Edit my classes" later): your periods, classes and teachers. */
 function pageSetup(main, q) {
   if (!session) return go('/login?next=/setup', true)
   const first = q.get('new') === '1'
@@ -2950,7 +3003,7 @@ function pageSetup(main, q) {
       <div class="af-box">${icon('user', 17)}<input name="teacher" list="dl-teachers" value="${esc(r.teacher || '')}" maxlength="60" placeholder="Teacher, e.g. Mr. Smith" aria-label="Teacher for ${esc(r.period || base[i] || '')}"></div>
       <button type="button" class="cls-del" data-del aria-label="Remove this period">${icon('x', 16)}</button>
     </div>`
-  const steps = first ? `<ol class="auth-steps" aria-label="Sign-up steps"><li class="done"><span>✓</span>Account</li><li class="on"><span>2</span>Your classes</li></ol>` : ''
+  const steps = first ? signupSteps(3) : ''
   main.innerHTML = authShell(`${steps}
     <h2 class="auth-title">${first ? 'What are your classes?' : 'My classes.'}</h2>
     <p class="auth-sub">Add your class and teacher for each period. Your <strong>My classes</strong> feed shows posts tagged with them. <span class="lock-note">${icon('lock', 13)} Only you can see your schedule.</span></p>
@@ -3022,7 +3075,7 @@ function pageWelcome(main) {
 
     <div class="section" style="padding:64px 0 20px">
       <h2 class="hero-title" style="font-size:clamp(40px,7vw,96px)">Join the<br><span class="accent">Conversation.</span></h2>
-      <p class="hero-lead">It takes a minute. All you need is an email address.</p>
+      <p class="hero-lead">It takes a minute. Just pick a username.</p>
       <div class="hero-actions"><a class="btn btn-primary" href="#/signup">Create an account</a></div>
     </div>`
 }
@@ -3138,7 +3191,7 @@ function pageMod(main) {
     <div class="meta">${avatar(x.author.avatarSeed, 18)} <strong style="color:var(--ink-2)">${esc(x.author.username)}</strong> ${kind} · <span class="num">${timeAgo(x.createdAt)}</span></div>
     ${kind === 'post' ? `<p style="font-weight:750;margin-top:4px">${esc(x.title)}</p>` : `<p class="small muted">on “${esc(x.postTitle || '')}”</p>`}
     ${x.body ? `<p class="clamp" style="margin-top:4px;white-space:pre-line">${esc(x.body)}</p>` : ''}
-    ${x.flaggedTerms?.length ? `<p class="small" style="margin-top:6px"><strong style="color:var(--warn-ink)">Filter matched:</strong> ${x.flaggedTerms.map((t) => `<span class="badge warn" style="text-transform:none">${esc(t)}</span>`).join(' ')}</p>` : ''}
+    ${x.flaggedTerms?.length ? `<p class="small" style="margin-top:6px"><strong style="color:var(--warn-ink)">Filter matched:</strong> ${x.flaggedTerms.map((t) => t === 'slur' ? '<span class="badge danger-badge">Slur</span>' : `<span class="badge warn" style="text-transform:none">${esc(t)}</span>`).join(' ')}</p>` : ''}
     <a href="#/p/${kind === 'post' ? x.id : x.postId}" style="color:var(--brand);font-weight:650;font-size:13px;display:inline-block;padding:10px 0 0">Open in context →</a></div>`
   const body = $('#mod-body')
   const empty = (t) => `<div class="empty">✅<br>${t}</div>`
@@ -3283,7 +3336,7 @@ function pageAdmin(main) {
     } catch (err) { toast.error(err.message) }
     drawPeople(); drawStats()
   })
-  $('#admin-controls').addEventListener('focusout', () => setTimeout(() => { if (controlsStale && !$('#admin-controls').contains(document.activeElement)) drawControls() }, 200))
+  $('#admin-controls').addEventListener('focusout', () => setTimeout(() => { const box = $('#admin-controls'); if (box && controlsStale && !box.contains(document.activeElement)) drawControls() }, 200))
   drawStats(); drawChart(); drawControls(); drawPeople()
   pageAdmin.redrawPeople = drawPeople; pageAdmin.redrawControls = () => drawControls(true)
   pageRefresh = () => { drawStats(); drawChart(); drawControls(); if (!$('#admin-people').contains(document.activeElement)) drawPeople() }
@@ -3295,7 +3348,7 @@ function pageTag(main, slug, q) {
   main.innerHTML = `<div class="page-head reveal"><div>
       <span class="eyebrow">${teacher ? '🍎 Teacher' : '📚 Class'}${inMine ? ' · in your schedule' : ''}</span>
       <h1 class="page-title" style="margin-top:14px">${esc(tagName(slug))}<span class="accent">.</span></h1>
-      <p class="muted" style="margin-top:10px">Posts tagged with this ${teacher ? 'teacher' : 'class'}.${teacher ? ' Keep it respectful: talk about the class, not the person.' : ''}</p></div>
+      <p class="muted" style="margin-top:10px">Posts tagged with this ${teacher ? 'teacher' : 'class'}.</p></div>
       ${isModNow() ? `<button class="btn btn-sm" data-act="tag-remove" data-slug="${slug}">${icon('trash', 15)} Remove name</button>` : ''}</div>
     <div class="reveal d1">${sortBarHTML('/t/' + slug, q)}</div><div id="feed"></div>`
   mountFeed($('#feed'), { tags: [slug], ...sortParams(q) }, { empty: `<p style="font-size:34px">${tagEmoji(slug)}</p><p class="big">No posts yet</p><p>Tag this ${teacher ? 'teacher' : 'class'} when you post.</p><a class="btn btn-primary" style="margin-top:18px" href="#/submit?tag=${slug}">${icon('plus', 16)} Create a post</a>` })
@@ -3357,9 +3410,8 @@ async function renderChrome() {
   </nav>`)
 
   setHTML($('#side-right'), `${counts ? `<a class="card card-pad row" href="#/mod" style="justify-content:space-between"><span class="row">${icon('shield')} <strong>Mod queue</strong></span><span class="count-dot num" style="position:static">${modTotal}</span></a>` : ''}
-    ${rulesCardHTML()}
     ${session ? '' : '<!--'}<section class="card card-pad"><h2 style="font-size:14px;margin-bottom:6px">🔥 Top today</h2><div id="top-today">${'<div class="skel" style="height:38px;margin:8px 0"></div>'.repeat(4)}</div></section>${session ? '' : '-->'}
-    <p class="small muted" style="padding:0 4px">WWHS Hub is student-run and moderated. Usernames only, no real names. Need help? Talk to a counselor or trusted adult.</p>`)
+`)
   if (session) api.listPosts({ sort: 'top', range: 'day' }).then((ps) => {
     const el = $('#top-today'); if (!el) return
     setHTML(el, ps.length ? ps.slice(0, 5).map((p, i) => `<a class="top-link" href="#/p/${p.id}" data-pf-post="${p.id}">
@@ -3512,7 +3564,7 @@ async function submitComment(form) {
     const c = await api.createComment({ postId, parentId, body }, key)
     ent.comment.delete(temp.id); ent.comment.set(c.id, c)
     commentIds.set(postId, (commentIds.get(postId) || []).map((id) => (id === temp.id ? c.id : id)))
-    if (c.status === 'flagged') toast('Your comment is waiting for a moderator', { desc: 'Only you can see it until it’s reviewed.' })
+    if (c.status === 'flagged') toast('Your comment was marked for review', { desc: scanText(c.body)[0] === 'slur' ? 'Slurs aren’t allowed here. A moderator will review it.' : 'Only you can see it until a moderator approves it.' })
   } catch (e) {
     ent.comment.delete(temp.id); commentIds.set(postId, (commentIds.get(postId) || []).filter((id) => id !== temp.id))
     if (post) post.commentCount--
@@ -3900,6 +3952,7 @@ function render({ soft = false } = {}) {
     if (!booted) main.innerHTML = `<div class="stack" role="status" aria-label="Loading">${skeletonCards()}</div>`
     else if (authUser && !session && !['rules', 'schedule', 'links', 'calendar', 'events'].includes(parts[0])) pageAuth(main, 'profile', q)     // signed in, no username yet
     else if (!session && !open) pageWelcome(main)
+    else if (session && store.agreed === null && !['agree', 'rules', 'login', 'signup', 'reset'].includes(parts[0])) go('/agree?next=' + encodeURIComponent(path + (qs ? '?' + qs : '')), true)
     else if (!parts.length) pageHome(main, q)
     else if (parts[0] === 'b' && parts[1]) pageBoard(main, parts[1], q)
     else if (parts[0] === 'p' && parts[1]) pagePost(main, parts[1])
@@ -3921,6 +3974,7 @@ function render({ soft = false } = {}) {
     else if (parts[0] === 'settings') pageSettings(main)
     else if (['login', 'signup', 'reset'].includes(parts[0])) pageAuth(main, parts[0], q)
     else if (parts[0] === 'setup') pageSetup(main, q)
+    else if (parts[0] === 'agree') pageAgree(main, q)
     else pageNotFound(main)
     document.body.classList.toggle('auth-mode', authLayout)
     if (pathChanged) window.scrollTo(0, traversing && scrollMemory.has(location.hash) ? scrollMemory.get(location.hash) : 0)

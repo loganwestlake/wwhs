@@ -53,7 +53,7 @@
     "posts": {
       ".read": "auth != null",
       "$id": {
-        ".write": "((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin'))) || (auth != null && !data.exists() && (root.child('users').child(auth.uid).exists() && (!root.child('users').child(auth.uid).child('suspendedUntil').exists() || root.child('users').child(auth.uid).child('suspendedUntil').val() < now) && root.child('settings').child('postingPaused').val() !== true) && newData.child('authorId').val() === auth.uid && newData.parent().parent().child('lastPost').child(auth.uid).val() === now) || (auth != null && data.exists() && newData.exists() && data.child('authorId').val() === auth.uid)",
+        ".write": "((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin'))) || (auth != null && !data.exists() && (root.child('users').child(auth.uid).exists() && (!root.child('users').child(auth.uid).child('suspendedUntil').exists() || root.child('users').child(auth.uid).child('suspendedUntil').val() < now) && root.child('settings').child('postingPaused').val() !== true && root.child('agreed').child(auth.uid).exists()) && newData.child('authorId').val() === auth.uid && newData.parent().parent().child('lastPost').child(auth.uid).val() === now) || (auth != null && data.exists() && newData.exists() && data.child('authorId').val() === auth.uid)",
         ".validate": "newData.hasChildren(['boardId', 'authorId', 'title', 'body', 'createdAt', 'status'])",
         "boardId": {
           ".validate": "((data.exists() && newData.val() === data.val()) || (!data.exists() && newData.isString() && newData.val().matches(/^(lunch-talk|sports-clubs|memes|homework-help|events|confessions|lost-found)$/)))"
@@ -99,7 +99,7 @@
       ".read": "((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin')))",
       "$id": {
         ".read": "auth != null && data.child('authorId').val() === auth.uid",
-        ".write": "((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin'))) || (auth != null && !data.exists() && (root.child('users').child(auth.uid).exists() && (!root.child('users').child(auth.uid).child('suspendedUntil').exists() || root.child('users').child(auth.uid).child('suspendedUntil').val() < now) && root.child('settings').child('postingPaused').val() !== true) && newData.child('authorId').val() === auth.uid && newData.parent().parent().child('heldByUser').child(auth.uid).child($id).val() === true && (newData.child('kind').val() === 'comment' || newData.parent().parent().child('lastPost').child(auth.uid).val() === now))",
+        ".write": "((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin'))) || (auth != null && !data.exists() && (root.child('users').child(auth.uid).exists() && (!root.child('users').child(auth.uid).child('suspendedUntil').exists() || root.child('users').child(auth.uid).child('suspendedUntil').val() < now) && root.child('settings').child('postingPaused').val() !== true && root.child('agreed').child(auth.uid).exists()) && newData.child('authorId').val() === auth.uid && newData.parent().parent().child('heldByUser').child(auth.uid).child($id).val() === true && (newData.child('kind').val() === 'comment' || newData.parent().parent().child('lastPost').child(auth.uid).val() === now))",
         ".validate": "newData.hasChildren(['kind', 'authorId', 'body', 'createdAt'])",
         "kind": {
           ".validate": "newData.val() === 'post' || newData.val() === 'comment'"
@@ -165,7 +165,7 @@
       ".read": "auth != null",
       "$postId": {
         "$cid": {
-          ".write": "((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin'))) || (auth != null && !data.exists() && (root.child('users').child(auth.uid).exists() && (!root.child('users').child(auth.uid).child('suspendedUntil').exists() || root.child('users').child(auth.uid).child('suspendedUntil').val() < now) && root.child('settings').child('postingPaused').val() !== true) && newData.child('authorId').val() === auth.uid && root.child('posts').child($postId).child('status').val() === 'published') || (auth != null && data.exists() && newData.exists() && data.child('authorId').val() === auth.uid)",
+          ".write": "((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin'))) || (auth != null && !data.exists() && (root.child('users').child(auth.uid).exists() && (!root.child('users').child(auth.uid).child('suspendedUntil').exists() || root.child('users').child(auth.uid).child('suspendedUntil').val() < now) && root.child('settings').child('postingPaused').val() !== true && root.child('agreed').child(auth.uid).exists()) && newData.child('authorId').val() === auth.uid && root.child('posts').child($postId).child('status').val() === 'published') || (auth != null && data.exists() && newData.exists() && data.child('authorId').val() === auth.uid)",
           ".validate": "newData.hasChildren(['authorId', 'body', 'createdAt', 'status'])",
           "authorId": {
             ".validate": "((data.exists() && newData.val() === data.val()) || (!data.exists() && newData.isString()))"
@@ -341,6 +341,13 @@
             ".validate": false
           }
         }
+      }
+    },
+    "agreed": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && !data.exists()",
+        ".validate": "newData.val() === now"
       }
     },
     "schedules": {
