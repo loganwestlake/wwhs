@@ -45,6 +45,7 @@ Plain HTML, CSS and JavaScript with no build step. Accounts and data are on Fire
 - **Announcements:** moderators post them and can pin one to the top of the home page. Every announcement opens its own page (`#/a/...`) with the full text, clickable links, share, and (for moderators) edit, pin and delete.
 - **Dates:** every calendar date opens its own page (`#/d/...`) with a countdown, **Add to my calendar** (.ics download), share, and nearby dates. The home page shows the next few dates under **Coming up**.
 - **Notifications:** anyone signed in can turn them on per device (home page card, Activity, Settings or `#/notifications`, which also has setup steps for iPhone, Android and computers). Moderators send them from **Staff tools → Send a notification**, from the **Also send a notification** box when posting an announcement (on by default), or with **Notify everyone** on an announcement or date page. They arrive even when the app is closed. Everything sent is also saved in everyone's Activity (`#/n/...`), so nobody misses it if a phone doesn't get it. On iPhone/iPad, notifications only work after adding WWHS Hub to the Home Screen (iOS 16.4+); that's Apple's rule.
+- **Editing posts:** authors get one edit of the title and text, within an hour of posting; the post then shows **Edited**. They can also move a post to a different board up to 3 times. Moderators can move any post.
 - **Saved posts:** anyone signed in can save a post; the list is private (`#/saved`).
 - **Activity:** the bell in the header counts new comments on your posts, replies to your comments and new announcements (`#/activity`).
 - **Pin and lock:** moderators can pin a post to the top of its board or lock it so students can't comment.
@@ -70,6 +71,7 @@ The schedule, links, calendar and events can be viewed without an account. Every
 - Each student's class schedule can only be read by that student. Only moderators can add class or teacher names beyond the built-in lists (`catalog/`). Tags must be valid class or teacher names.
 - Only moderators can add, change or delete boards (`boards/`), pin or lock posts, or post on a mods-only board. Nobody but moderators can comment on a locked post.
 - Only moderators can send notifications or read the list of devices (`push/`); each person can only add or remove their own devices. Only moderators can create alerts (`alerts/`).
+- Post edits: one per post, only in the first hour, always marked with `editedAt` (which can't be removed). Board changes by the author: at most 3, counted in `boardMoves` (which can't be reset).
 - Saved posts (`saved/`) can only be read and changed by their owner.
 - Posting and commenting need an agreement to the rules on record (`agreed/`).
 - Usernames are unique. Emails are never shown to other users.

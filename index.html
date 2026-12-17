@@ -26,15 +26,15 @@
 <meta charset="utf-8">
 <!-- viewport-fit=cover lets the page use the full phone screen; we pad around the notch with env(safe-area-inset-*) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fafbf9">
+<meta name="theme-color" content="#f3f4f1">
 <title>WWHS Hub</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="description" content="The student-run, moderated discussion board for WWHS.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2315803d'/%3E%3Cpath d='M14 20l6 24 6-16 6 16 6-24' stroke='%23fff' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='40' r='5' fill='%23bef264'/%3E%3C/svg%3E">
 <script>
   // Apply the saved theme before the page paints (prevents a white/dark flash).
@@ -1143,6 +1143,244 @@ a.archive-title:hover { color: var(--brand); }
   .quick-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .detail-title { font-size: 28px; }
 }
+
+/* ==========================================================================
+   APP LAYER (v2026.12.18). Airy and confident: soft off-white canvas, white
+   rounded cards, a white top bar, dark-green pill buttons, and big tight
+   Geist headlines. The welcome page centers one large headline with board
+   tiles floating around it. Comes last, so it settles every rule above.
+   ========================================================================== */
+:root {
+  --head: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --body: var(--head);
+  --bg: #f3f4f1; --bg-2: #f3f4f1; --cream: #ffffff; --cream-2: #f7f8f6;
+  --surface: #ffffff; --surface-grad: #ffffff; --surface-2: #eef0ec; --white: #ffffff;
+  --line: #e3e6e1; --ink: #121714; --ink-2: #49524c; --ink-3: #868e88;
+  --brand: #0f6b43; --brand-2: #138052; --brand-d: #0b3d29; --neon: #9be3b5;
+  --mint: #dff3e6; --mint-ink: #0c5535; --btn: #0e2f21; --btn-ink: #ffffff; --up: #0f6b43;
+  --badge-red: #e5484d;
+  --shadow: 0 1px 2px rgba(18, 23, 20, .04); --shadow-sm: 0 1px 2px rgba(18, 23, 20, .05);
+  --shadow-lift: 0 10px 30px -12px rgba(18, 23, 20, .18);
+  --r-card: 20px; --r-ctl: 999px;
+}
+.dark {
+  --bg: #0e110f; --bg-2: #0e110f; --cream: #161a17; --cream-2: #161a17;
+  --surface: #161a17; --surface-grad: #161a17; --surface-2: #1f2420; --white: #1f2420;
+  --line: #2a302b; --ink: #edf1ee; --ink-2: #b6beb8; --ink-3: #848c86;
+  --brand: #5ccf91; --brand-2: #4bbd80; --brand-d: #8fe0b4; --neon: #5ccf91; --mint: #183526; --mint-ink: #97e3ba;
+  --btn: #e9efeb; --btn-ink: #0e2f21; --up: #5ccf91; --shadow: none; --shadow-sm: none; --shadow-lift: 0 10px 30px -12px rgba(0,0,0,.6);
+}
+body { background: var(--bg); font: 15px/1.55 var(--body); letter-spacing: -.006em; }
+h1, h2, h3, .page-title, .post-title, .logo, .btn, .seg > *, .nav-link, .side-label, .chip, .badge, .act, .tabbar a,
+.cmdk-group, .score, .eyebrow, .arrow-link, .stat-num, .site-foot, .archive-head, .archive-day { font-family: var(--head); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Motion: nothing drifts in on load except the welcome tiles. */
+.reveal { animation: none !important; opacity: 1 !important; transform: none !important; }
+.post { transition: box-shadow .2s, border-color .2s; }
+.post:hover { transform: none; box-shadow: var(--shadow-lift); border-color: var(--line); }
+
+/* Type: big, tight headlines; sentence case everywhere */
+.page-title, .home-title, .detail-title, .auth-title, .auth-copy h1, .hero-title, h2.section-title, .post-page-title {
+  font-family: var(--head); font-weight: 600; letter-spacing: -.035em; line-height: 1.08; text-transform: none; color: var(--ink);
+}
+.page-title, .home-title { font-size: clamp(30px, 3.4vw, 40px); margin: 0; }
+.page-sub { color: var(--ink-3); font-size: 15px; margin-top: 6px; }
+.page-head { align-items: flex-end; margin: 10px 0 22px; }
+.detail-title { font-size: clamp(26px, 3vw, 34px); margin: 12px 0 6px; }
+.post-page-title { font-size: clamp(24px, 2.8vw, 32px); overflow-wrap: anywhere; }
+h2.section-title { font-size: clamp(24px, 2.6vw, 30px); margin: 56px 0 16px; text-align: center; }
+.section-sub { color: var(--ink-3); margin: -8px 0 18px; text-align: center; }
+.post-title { font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
+.archive-head { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.archive-head .muted, .coming-head strong, .staff-stat span, .cls-head span, .side-label, .badge, .date-badge span { text-transform: none; letter-spacing: 0; }
+.side-label { font-size: 13px; font-weight: 500; color: var(--ink-3); margin: 22px 14px 6px; }
+.eyebrow, .eyebrow.lime { background: none; padding: 0; box-shadow: none; color: var(--ink-3); font-size: 14px; font-weight: 500; }
+
+/* Controls: pills, dark-green primary, no all-caps */
+.btn, .btn-sm, .seg > *, .act, .nav-link, .feed-tabs a, .tool-chip, .arrow-link, .glass, .auth-tabs a, .auth-back, .auth-submit, .feature .open {
+  text-transform: none !important; letter-spacing: -.005em !important; font-family: var(--head);
+}
+.btn { min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 500; box-shadow: none; border: 1px solid var(--line); background: var(--surface); }
+.btn-sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.btn:hover { filter: none; background: var(--surface-2); }
+.btn:active { transform: scale(.97); }
+.btn-primary, .btn-primary:hover { background: var(--btn); color: var(--btn-ink); border-color: transparent; box-shadow: none; }
+.btn-primary:hover { background: #164a34; }
+.dark .btn-primary:hover { background: #fff; }
+.icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; box-shadow: none; color: var(--ink-2); }
+.icon-btn:hover { background: var(--surface-2); color: var(--ink); }
+.count-dot { background: var(--badge-red); color: #fff; min-width: 18px; height: 18px; font-size: 11px; font-weight: 600; top: 2px; right: 2px; border: 2px solid var(--surface); }
+.count-dot[hidden] { display: none !important; }
+.input, .textarea, select.input { border-radius: 14px; border-color: var(--line); background: var(--surface); }
+.input { min-height: 46px; }
+.input:focus, .textarea:focus { border-color: var(--ink-3); box-shadow: 0 0 0 4px var(--surface-2); }
+.seg { gap: 2px; background: var(--surface-2); border-radius: 999px; padding: 4px; }
+.seg > * { min-height: 34px; padding: 0 16px; border-radius: 999px; border: 0; background: transparent; font-size: 14px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.seg > .on, .seg > .on:hover { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(18,23,20,.1); }
+.seg > *:hover { background: transparent; color: var(--ink); }
+.chip { border-radius: 999px; font-size: 13px; font-weight: 500; padding: 3px 10px; background: var(--surface-2); color: var(--ink-2); }
+.badge { border-radius: 999px; font-size: 12px; font-weight: 500; padding: 1px 8px; }
+.arrow-link { min-height: 40px; font-size: 15px; font-weight: 500; color: var(--ink); gap: 6px; }
+.arrow-link .circ { display: none; }
+.edited { color: var(--ink-3); font-size: 13px; }
+
+/* Cards */
+.card, .empty { border-radius: var(--r-card); box-shadow: var(--shadow); border: 1px solid var(--line); }
+.card-link::after { border-radius: var(--r-card); }
+.post { padding: 18px 20px; gap: 14px; }
+.post-main { gap: 8px; }
+.meta { font-size: 13px; gap: 6px; color: var(--ink-3); }
+
+/* Votes and post actions: light, round */
+.vote { gap: 2px; }
+.vote-btn { width: 34px; height: 34px; border-radius: 50%; border: 0; background: transparent; color: var(--ink-3); }
+.vote-btn:hover { background: var(--surface-2); color: var(--ink); }
+.vote-btn.up.on { background: var(--mint); color: var(--brand); }
+.vote-btn.down.on { background: #fde8e4; color: #b4432f; }
+.score { font-size: 14px; font-weight: 600; }
+.act { min-height: 34px; padding: 0 12px; border-radius: 999px; border: 0; background: transparent; color: var(--ink-3); font-size: 13.5px; font-weight: 500; gap: 6px; }
+.act:hover { background: var(--surface-2); color: var(--ink); }
+.save-btn.on { color: var(--brand); }
+
+/* Top bar: white, quiet, a rounded search in the middle */
+.header { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.header-inner { height: 64px; }
+.logo { color: var(--ink); }
+.logo-mark { color: var(--brand); }
+.logo-text { display: flex; gap: 5px; white-space: nowrap; font-size: 17px; font-weight: 600; letter-spacing: -.02em; text-transform: none; line-height: 1; }
+.logo-text span { color: var(--ink-3); font-weight: 500; }
+.logo-text small { display: none; }
+.search-box { height: 42px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.search-box:focus-within { border-color: var(--ink-3); }
+.header .btn { min-height: 40px; }
+.sticky-side { top: calc(84px + env(safe-area-inset-top)); }
+
+/* Left nav */
+.nav-link { min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--ink-2); gap: 12px; }
+.nav-link:hover { background: var(--surface-2); color: var(--ink); }
+.nav-link.active, .nav-link.active:hover { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line); font-weight: 600; }
+
+/* Home */
+.home-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; padding: 0; margin: 10px 0 20px; background: none; border: 0; }
+.home-head::before, .home-head::after { content: none; }
+.home-now { margin-left: 8px; color: var(--brand); font-weight: 500; }
+.tool-chips { gap: 8px; margin-bottom: 18px; }
+.tool-chip { min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 500; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.tool-chip:hover { box-shadow: var(--shadow-lift); }
+.feed-tabs { gap: 2px; padding: 4px; border-radius: 999px; background: var(--surface-2); border: 0; width: fit-content; }
+.feed-tabs a { height: 34px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.feed-tabs a.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(18,23,20,.1); }
+.coming-head strong { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.date-badge { border-radius: 14px; }
+.date-badge span { font-size: 12px; font-weight: 600; }
+.date-badge strong { font-size: 24px; font-weight: 600; }
+.staff-stat strong { font-size: 30px; font-weight: 600; letter-spacing: -.03em; color: var(--ink); }
+.staff-stat span { font-size: 13px; font-weight: 500; }
+
+/* ---------- Welcome page: one big headline with tiles floating around it ---------- */
+body.landing .side-left, body.landing .side-right { display: none !important; }
+body.landing .layout { grid-template-columns: minmax(0, 1fr) !important; max-width: 1180px; }
+.landing-hero { position: relative; min-height: min(78vh, 720px); display: grid; place-items: center; text-align: center; padding: 48px 0 56px; overflow: hidden; }
+.landing-hero .inner { position: relative; z-index: 2; max-width: 720px; padding: 0 12px; }
+.landing-hero .hero-title { font-size: clamp(48px, 8.2vw, 104px); font-weight: 600; letter-spacing: -.055em; line-height: .96; }
+.landing-hero .hero-title span { color: var(--brand); }
+.landing-hero .hero-lead { margin: 22px auto 0; max-width: 34ch; font-size: clamp(16px, 1.6vw, 19px); color: var(--ink-2); }
+.landing-hero .hero-actions { justify-content: center; gap: 10px; margin-top: 28px; }
+.landing-hero .hero-actions .btn { min-height: 48px; padding: 0 24px; font-size: 16px; }
+.landing-note { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px; padding: 6px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); font-size: 13.5px; color: var(--ink-2); }
+.landing-note b { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px #22c55e22; }
+.float { position: absolute; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px; border-radius: 18px; background: var(--surface);
+  border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(18, 23, 20, .28); font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap;
+  transform: rotate(var(--r, 0deg)); animation: drift 9s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.float .em { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; background: var(--c, var(--surface-2)); }
+.float.big .em { width: 54px; height: 54px; border-radius: 16px; font-size: 28px; }
+.float.only { padding: 0; border-radius: 20px; }
+.float.only .em { width: 72px; height: 72px; border-radius: 20px; font-size: 36px; }
+@keyframes drift { from { transform: translateY(-8px) rotate(var(--r, 0deg)); } to { transform: translateY(10px) rotate(calc(var(--r, 0deg) * -1)); } }
+.landing-fade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(closest-side, var(--bg) 46%, transparent 100%); opacity: .95; }
+.hero-facts { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 14px; max-width: 980px; }
+.hero-facts li { display: flex; gap: 12px; align-items: flex-start; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 18px; box-shadow: var(--shadow); }
+.hero-facts li svg { color: var(--brand); flex-shrink: 0; margin-top: 2px; }
+.hero-facts strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+@media (min-width: 800px) { .hero-facts { grid-template-columns: repeat(3, 1fr); } }
+.features { gap: 14px; }
+.feature { padding: 22px; gap: 8px; }
+.feature h3 { font-size: 18px; font-weight: 600; letter-spacing: -.02em; margin-top: 6px; }
+.feature .ic { border-radius: 14px; background: var(--mint); color: var(--brand); width: 42px; height: 42px; }
+.feature .foot { display: none; }
+.join-row { display: grid; justify-items: center; gap: 18px; margin: 72px 0 24px; text-align: center; }
+.join-row h2 { font-size: clamp(32px, 4.6vw, 56px); font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+.join-row p { color: var(--ink-2); }
+
+/* Sign in / sign up: light, with a dark-green side panel */
+.auth-art { background: var(--btn); }
+.auth-art-bg { opacity: .35; }
+.auth-logo, .auth-logo b { color: #fff; }
+.auth-copy h1 { color: #fff; font-size: clamp(34px, 4vw, 54px); letter-spacing: -.045em; line-height: 1; margin: 18px 0 14px; }
+.auth-foot { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500; }
+.auth-back { font-size: 14px; font-weight: 500; }
+.auth-tabs { border-radius: 999px; padding: 4px; background: var(--surface-2); border: 0; }
+.auth-tabs a { height: 40px; border-radius: 999px; font-size: 15px; font-weight: 500; }
+.auth-tabs-pill { border-radius: 999px; background: var(--surface) !important; box-shadow: 0 1px 3px rgba(18,23,20,.1); }
+.auth-title { font-size: clamp(30px, 3vw, 38px); }
+.auth-submit { border-radius: 999px; min-height: 50px; font-size: 16px; font-weight: 500; box-shadow: none; background: var(--btn); }
+
+/* Post page: edit / change board */
+.manage { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 14px; display: grid; gap: 10px; }
+.manage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.manage-note { color: var(--ink-3); font-size: 13.5px; }
+.manage-form { display: grid; gap: 12px; padding: 16px; background: var(--surface-2); border-radius: 16px; }
+.manage-form[hidden] { display: none; }
+.manage-hint { color: var(--ink-3); font-size: 13px; }
+
+/* Toasts */
+.toast { border-radius: 18px; padding: 10px 10px 10px 18px; background: #121714; }
+.toast button { border-radius: 999px; }
+
+/* Phones */
+@media (max-width: 767px) {
+  .header-inner { height: 56px; }
+  .logo-mark { width: 30px; height: 30px; }
+  .layout { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .page-title, .home-title { font-size: 30px; }
+  .home-actions { display: none; }
+  .card, .empty, .push-card { border-radius: 18px; }
+  .post { padding: 14px 16px; }
+  .tabbar {
+    left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); padding: 6px; gap: 0; border-radius: 24px;
+    background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line); box-shadow: 0 12px 30px -12px rgba(18,23,20,.25);
+  }
+  .tabbar a, .tabbar a.active { flex: 1; min-height: 52px; flex-direction: column; gap: 3px; padding: 0; border-radius: 18px; background: none; color: var(--ink-3); font-size: 11px; font-weight: 500; }
+  .tabbar a.active { color: var(--ink); }
+  .tabbar a.active svg { color: var(--brand); }
+  .tabbar a.active .avatar, .tabbar a.active img { box-shadow: 0 0 0 2px var(--brand); }
+  .tabbar a.plus .plus-dot, .tabbar .plus-dot { width: 48px; height: 40px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); }
+  .tabbar a.plus > span:not(.plus-dot) { display: none; }
+  .dark .tabbar { background: color-mix(in srgb, var(--surface) 88%, transparent); }
+  .dark .tabbar a, .dark .tabbar a.active { color: var(--ink-3); }
+  .dark .tabbar a.active { color: var(--ink); }
+  .toasts { bottom: calc(86px + env(safe-area-inset-bottom)); }
+  .landing-hero { min-height: 0; padding: 120px 0 130px; }
+  .float { font-size: 12.5px; padding: 6px 10px 6px 6px; border-radius: 14px; }
+  .float .em { width: 30px; height: 30px; font-size: 16px; border-radius: 9px; }
+  .float.only .em { width: 52px; height: 52px; font-size: 26px; }
+  .float.hide-sm { display: none; }
+  h2.section-title { margin-top: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+.float { left: var(--x); top: var(--y); }
+.landing-hero { padding-bottom: 96px; }
+.hero-facts { margin-top: 8px; }
+@media (max-width: 767px) {
+  .float { left: var(--mx); top: var(--my); }
+  .landing-hero { padding: 96px 0 104px; }
+  .landing-hero .hero-lead { max-width: 30ch; }
+}
+
+.auth-tabs a.on { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -1202,6 +1440,7 @@ const ICONS = {
   lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   arrowR: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   bookmark: '<path d="M6 3h12v18l-6-4.5L6 21z"/>',
+  pencil: '<path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
   bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
   school: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
@@ -1722,6 +1961,8 @@ const FIREBASE_VERSION = '13.5.0'
 // For local testing only: open http://localhost:8080/?emulator to use the Firebase emulators.
 const USE_EMULATOR = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('emulator')
 const POST_COOLDOWN_MS = 60000
+const EDIT_WINDOW = 3600000   // posts can be edited once, in the first hour
+const MAX_MOVES = 3           // and moved to another board 3 times
 
 class ApiError extends Error {
   constructor(code, message, extra = {}) { super(message); this.code = code; Object.assign(this, extra) }
@@ -1741,7 +1982,7 @@ const dbRef = (path) => fd.ref(fdb, path)
 const serverNow = () => Date.now() + store.offset
 const stamp = () => fd.serverTimestamp()
 /** Shown in the footer and Settings. Bump it with every release: year.month.day.letter (a, b, c… for more than one a day). */
-const APP_VERSION = '2026.12.17.f'
+const APP_VERSION = '2026.12.18.a'
 const newId = (prefix, key = uuid()) => prefix + key.replace(/-/g, '').slice(0, 19)
 const DELETED = { id: 'deleted', username: '[deleted]', avatarSeed: 'deleted', role: 'student' }
 const uid = () => authUser?.uid || null
@@ -1880,6 +2121,7 @@ function postView(id, p, flagged = false) {
     status: flagged ? 'flagged' : p.status, upvotes: t.up, downvotes: t.down, score: t.up - t.down,
     myVote: store.votes[id]?.[me] || 0, isMine: mine, author: pub(p.authorId), commentCount: countComments(id),
     tags: Object.keys(p.tags || {}), pinned: p.pinned === true, locked: p.locked === true,
+    editedAt: p.editedAt || 0, boardMoves: p.boardMoves || 0,
   }
   if (mod && flagged) v.flaggedTerms = terms(p.flaggedTerms)
   // Unapproved images are only shown (blurred) to their author and moderators.
@@ -2012,6 +2254,34 @@ const api = {
     await write({ [`posts/${id}/status`]: 'deleted' })
   },
   async restorePost(id) { needUser(); await write({ [`posts/${id}/status`]: 'published' }) },
+  /** One edit of the title and text, within an hour of posting. The post shows "Edited" afterwards. */
+  async editPost(id, { title, body }) {
+    const me = needUser(), p = store.posts[id]
+    if (!p || p.authorId !== me.id || p.status !== 'published') throw new ApiError('forbidden', 'You can only edit your own posts.')
+    if (p.editedAt) throw new ApiError('forbidden', 'You’ve already used your one edit on this post.')
+    if (serverNow() - p.createdAt > EDIT_WINDOW) throw new ApiError('forbidden', 'Posts can only be edited in the first hour.')
+    title = title.trim(); body = body.trim()
+    if (title.length < 3) throw new ApiError('validation', 'Title needs at least 3 characters.')
+    if (title.length > 200 || body.length > 10000) throw new ApiError('validation', 'That’s too long.')
+    if (title === p.title && body === (p.body || '')) throw new ApiError('validation', 'Nothing changed. Your edit is still unused.')
+    if (scanText(title, body).length) throw new ApiError('validation', 'Your edit has words that aren’t allowed here. Change them and try again.')
+    await write({ [`posts/${id}/title`]: title, [`posts/${id}/body`]: body, [`posts/${id}/editedAt`]: stamp() })
+  },
+  /** Move a post to another board. Authors get 3 moves; moderators can move any post. */
+  async movePost(id, boardId) {
+    const me = needUser(), p = store.posts[id], b = boardById(boardId)
+    if (!p || p.status !== 'published') throw new ApiError('forbidden', 'That post can’t be moved.')
+    if (!b) throw new ApiError('validation', 'Pick a board.')
+    if (boardId === p.boardId) throw new ApiError('validation', 'It’s already in that board.')
+    if (b.modOnly && !isModNow()) throw new ApiError('forbidden', 'Only moderators can post in that board.')
+    if (p.authorId !== me.id) {
+      if (!isModNow()) throw new ApiError('forbidden', 'You can only move your own posts.')
+      return write({ [`posts/${id}/boardId`]: boardId })
+    }
+    const moves = p.boardMoves || 0
+    if (moves >= MAX_MOVES) throw new ApiError('forbidden', 'You’ve used all 3 board changes on this post.')
+    await write({ [`posts/${id}/boardId`]: boardId, [`posts/${id}/boardMoves`]: moves + 1 })
+  },
   async hidePost(id) { const me = needUser(); await write({ [`hidden/${me.id}/${id}`]: true }) },
   async unhidePost(id) { const me = needUser(); await write({ [`hidden/${me.id}/${id}`]: null }) },
 
@@ -2477,6 +2747,7 @@ function metaHTML(p, showBoard = true) {
     ${p.author.id === 'deleted' ? '<span>[deleted]</span>' : `<a class="user" href="#/u/${esc(p.author.username)}">${avatar(p.author.avatarSeed, 20)}${esc(p.author.username)}</a>`}
     ${roleBadge(p.author.role)}
     <time class="num" datetime="${p.createdAt}" title="${fullDate(p.createdAt)}">${temp ? 'posting…' : timeAgo(p.createdAt)}</time>
+    ${p.editedAt ? `<span class="edited" title="Edited ${fullDate(p.editedAt)}">Edited</span>` : ''}
     ${p.status === 'flagged' ? `<span class="badge warn">${icon('alert', 12)} Marked for review</span>` : ''}
     ${p.pinned ? `<span class="badge brand">${icon('pin', 12)} Pinned</span>` : ''}${p.locked ? `<span class="badge">${icon('lock', 12)} Locked</span>` : ''}
   </div>${p.tags?.length ? `<div class="tag-row">${p.tags.map(tagChipHTML).join('')}</div>` : ''}`
@@ -2507,6 +2778,53 @@ function postActionsHTML(p, inFeed) {
   else html += `<button class="act" data-act="hide-post" data-id="${p.id}" data-tip="Hide from my feed" aria-label="Hide">${icon('hide', 18)}</button>
     <button class="act" data-act="report" data-type="post" data-id="${p.id}" data-tip="Report" aria-label="Report">${icon('flag', 18)}</button>`
   return html
+}
+
+/** Under your own post: one edit in the first hour, and up to 3 board changes. */
+function postManageHTML(p) {
+  const mod = isModNow()
+  if (!p.isMine && !mod) return ''
+  const left = EDIT_WINDOW - (serverNow() - p.createdAt), mins = Math.min(60, Math.ceil(left / 60000))
+  const canEdit = p.isMine && !p.editedAt && left > 0
+  const movesLeft = p.isMine ? MAX_MOVES - p.boardMoves : Infinity
+  const boards = boardsList().filter((b) => b.id !== p.boardId && (!b.modOnly || mod))
+  const editNote = !p.isMine ? '' : p.editedAt ? 'You’ve used your one edit.' : left > 0 ? `You can edit once in the next ${plural(mins, 'minute')}.` : 'The hour to edit has passed.'
+  const moveNote = !p.isMine ? 'As a moderator, you can move this post to another board.' : movesLeft > 0 ? `You can change boards ${movesLeft === 1 ? '1 more time' : movesLeft + ' more times'}.` : 'You’ve used all 3 board changes.'
+  return `<div id="post-manage" class="manage">
+    <div class="manage-row">
+      ${canEdit ? `<button class="btn btn-sm" data-act="post-manage" data-open="edit">${icon('pencil', 16)} Edit</button>` : ''}
+      ${movesLeft > 0 && boards.length ? `<button class="btn btn-sm" data-act="post-manage" data-open="move">${icon('grid', 16)} Change board</button>` : ''}
+    </div>
+    <p class="manage-note">${[editNote, moveNote].filter(Boolean).join(' ')}</p>
+    ${canEdit ? `<form id="post-edit-form" class="manage-form" hidden>
+      <label class="field"><span>Title</span><input class="input" name="title" maxlength="200" value="${esc(p.title)}" required></label>
+      <label class="field"><span>Text</span><textarea class="input" name="body" rows="6" maxlength="10000">${esc(p.body)}</textarea></label>
+      <p class="manage-hint">You get one edit, and your post will say “Edited”.</p>
+      <div class="row"><button class="btn btn-primary btn-sm" type="submit">Save edit</button><button class="btn btn-sm" type="button" data-act="post-manage" data-open="">Cancel</button></div>
+    </form>` : ''}
+    ${movesLeft > 0 && boards.length ? `<form id="post-move-form" class="manage-form" hidden>
+      <label class="field"><span>Move to</span><select class="input" name="board">${boards.map((b) => `<option value="${b.id}">${b.emoji} ${esc(b.name)}</option>`).join('')}</select></label>
+      ${p.isMine ? `<p class="manage-hint">${movesLeft === 1 ? 'This is your last board change for this post.' : `You can change boards ${movesLeft} more times.`}</p>` : ''}
+      <div class="row"><button class="btn btn-primary btn-sm" type="submit">Move post</button><button class="btn btn-sm" type="button" data-act="post-manage" data-open="">Cancel</button></div>
+    </form>` : ''}
+  </div>`
+}
+function bindPostManage(p) {
+  const edit = $('#post-edit-form'), move = $('#post-move-form')
+  const busy = async (form, fn) => {
+    const btn = form.querySelector('[type=submit]'); if (btn.disabled) return
+    btn.disabled = true
+    try { await fn() } catch (err) { toast.error(err.message) } finally { btn.disabled = false }
+  }
+  edit?.addEventListener('submit', (e) => { e.preventDefault(); busy(edit, async () => {
+    await api.editPost(p.id, { title: edit.elements.title.value, body: edit.elements.body.value })
+    toast.ok('Edit saved'); edit.hidden = true; pageRefresh?.()
+  }) })
+  move?.addEventListener('submit', (e) => { e.preventDefault(); busy(move, async () => {
+    const to = boardById(move.elements.board.value)
+    await api.movePost(p.id, to.id)
+    toast.ok(`Moved to ${to.name}`); move.hidden = true; pageRefresh?.()
+  }) })
 }
 
 function postCardHTML(p, showBoard = true) {
@@ -2727,13 +3045,12 @@ function pageHome(main, q) {
       <a class="${mine ? '' : 'on'}" href="#/?feed=all">${icon('grid', 16)} Everything</a></nav>`
   // A short greeting instead of a big banner, so posts are on screen right away.
   const h = new Date().getHours(), part = h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'
-  main.innerHTML = `<section class="home-head reveal">
+  main.innerHTML = `<section class="home-head">
       <div style="min-width:0">
-        <span class="eyebrow lime">${new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</span>
-        <h1 class="home-title">Good ${part},<br><span class="accent">${esc(session.username)}.</span></h1>
-        <a class="home-now" href="#/schedule" id="home-now" hidden></a>
+        <h1 class="home-title">Good ${part}, ${esc(session.username)}</h1>
+        <p class="page-sub">${new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}<a class="home-now" href="#/schedule" id="home-now" hidden></a></p>
       </div>
-      <div class="home-actions"><a class="btn btn-primary" href="#/submit">${icon('plus', 16)} Create a post</a>${arrowLink('#/archive', 'Archive', 'ne')}</div>
+      <div class="home-actions"><a class="btn btn-primary" href="#/submit">${icon('plus', 16)} Create a post</a></div>
     </section>
     <nav class="tool-chips reveal d1" aria-label="School tools">${TOOLS.map((t) => `<a class="tool-chip" href="#/${t.id}"><span>${t.emoji}</span>${t.title}</a>`).join('')}</nav>
     <div id="home-ann" class="reveal d1" style="margin-bottom:18px"></div>
@@ -2808,16 +3125,18 @@ function pagePost(main, id) {
           <div class="vote-col">${live ? voteHTML('post', p) : ''}</div>
           <div class="post-main" style="gap:12px">
             ${metaHTML(p)}
-            <h1 style="font-size:clamp(26px,3.6vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.05">${esc(p.title)}</h1>
+            <h1 class="post-page-title">${esc(p.title)}</h1>
             ${p.body ? `<div style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px">${esc(p.body)}</div>` : ''}
             ${imageHTML(p, true)}
             <div class="post-foot">
               ${live ? `<span class="vote-inline">${voteHTML('post', p, true)}</span>` : ''}
               ${postActionsHTML(p, false)}
             </div>
+            ${live ? postManageHTML(p) : ''}
           </div>
         </div>
       </article>`
+    bindPostManage(p)
   }
   const drawComments = (fromRemote = false) => {
     const p = ent.post.get(id); if (!p || !$('#comment-list')) return
@@ -2835,7 +3154,7 @@ function pagePost(main, id) {
       if (tok !== routeToken) return
       const before = ent.post.get(id)
       ent.post.set(p.id, p)
-      if (!before || before.status !== p.status || before.pinned !== p.pinned || before.locked !== p.locked) { drawPost(p); fillComposer(p) } else paintVotes('post', id)
+      if (!before || before.status !== p.status || before.pinned !== p.pinned || before.locked !== p.locked || before.editedAt !== p.editedAt || before.boardId !== p.boardId) { if (!document.querySelector('#post-manage form:not([hidden])')) { drawPost(p); fillComposer(p) } } else paintVotes('post', id)
       const temps = (commentIds.get(id) || []).filter((x) => x.startsWith('temp_'))
       commentIds.set(id, [...keepComments(cs), ...temps])
       drawComments(true)
@@ -3152,8 +3471,7 @@ const periodsSorted = () => portalList('periods').sort((a, b) => minutesOf(a.sta
 const calendarOn = (day) => portalList('calendar').filter((c) => c.date <= day && (c.endDate || c.date) >= day)
 
 /** Header used by every tool page. */
-const toolHead = (eyebrow, first, accent) => `<div class="page-head reveal"><div><span class="eyebrow">${eyebrow}</span>
-  <h1 class="page-title" style="margin-top:14px">${first}<br><span class="accent">${accent}</span></h1></div></div>`
+const toolHead = (eyebrow, first, accent) => `<div class="page-head"><div><h1 class="page-title">${first} ${accent.replace(/\.$/, '')}</h1><p class="page-sub">${eyebrow}</p></div></div>`
 const isMod = () => isStaff(session?.role)
 /** Wires a moderator "add" form: collects named fields, validates, saves, resets. */
 function bindPortalForm(form, kind, collect) {
@@ -3172,7 +3490,7 @@ const delBtn = (kind, id) => isMod() ? `<button class="icon-btn" style="width:40
 /* ---------- Schedule Tracker ---------- */
 let scheduleTimer   // one countdown at a time, even when the page redraws
 function pageSchedule(main) {
-  main.innerHTML = `${toolHead('Live · updates every second', 'Schedule', 'Tracker.')}
+  main.innerHTML = `${toolHead('Updates every second', 'Schedule', 'Tracker.')}
     <section class="hero reveal d1" style="padding-bottom:36px" id="sched-now" aria-live="polite"></section>
     <div class="card reveal d2" id="sched-list" style="padding:6px"></div>
     ${isMod() ? `<form class="card card-pad stack" id="period-form" style="margin-top:18px">
@@ -3211,8 +3529,8 @@ function pageSchedule(main) {
         sub = `until ${esc(next.name)} at ${clock(next.start)}`
       } else { label = 'School’s out'; big = '🎒'; sub = 'See you tomorrow.' }
     }
-    box.innerHTML = `<span class="eyebrow lime">${now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</span>
-      <p class="stat-label" style="margin-top:18px;font-size:20px">${label}</p>
+    box.innerHTML = `<p class="page-sub">${now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
+      <p class="stat-label" style="margin-top:12px;font-size:18px">${label}</p>
       <p class="hero-title num" style="font-size:clamp(48px,18cqi,128px);margin-top:6px;color:var(--brand)">${big}</p>
       <p class="hero-lead" style="margin-top:12px">${sub}</p>
       ${pct !== null ? `<div class="progress" role="progressbar" aria-valuenow="${Math.round(pct * 100)}" aria-valuemin="0" aria-valuemax="100"><span style="width:${(pct * 100).toFixed(1)}%"></span></div>` : ''}`
@@ -3307,7 +3625,7 @@ function pageCalendar(main, q) {
 function pageEvents(main) {
   const today = ymd(new Date())
   const items = portalList('calendar').filter((c) => EVENT_KINDS.includes(c.kind) && (c.endDate || c.date) >= today).sort((a, b) => a.date.localeCompare(b.date))
-  main.innerHTML = `${toolHead('Spirit weeks · clubs · games', 'WWHS', 'Events.')}
+  main.innerHTML = `${toolHead('Spirit weeks, clubs and games', 'WWHS', 'Events.')}
     <div class="row reveal d1" style="margin-bottom:18px">${arrowLink('#/b/events', 'Events board', 'ne')}${arrowLink('#/announcements', 'Announcements', 'ne')}</div>
     <div class="reveal d2">${calendarListHTML(items, isMod() ? 'Add spirit weeks, club meetings and games below.' : 'Nothing coming up yet. Check back soon.')}</div>
     ${isMod() ? calendarForm(EVENT_KINDS) : ''}`
@@ -3334,8 +3652,7 @@ function pagePhotos(main) {
 /** Announcements: newest first, pinned on top. Moderators get a form to post new ones. */
 function pageAnnouncements(main) {
   const tok = routeToken, mod = isStaff(session?.role)
-  main.innerHTML = `<div class="page-head reveal"><div><span class="eyebrow">From the WWHS Hub team</span>
-      <h1 class="page-title" style="margin-top:14px">School<br><span class="accent">Announcements.</span></h1></div></div>
+  main.innerHTML = `<div class="page-head"><div><h1 class="page-title">School Announcements</h1><p class="page-sub">From the WWHS Hub team</p></div></div>
     ${mod ? `<form id="ann-form" class="card composer" style="margin-bottom:18px">
       <input name="title" maxlength="200" placeholder="Announcement title" aria-label="Announcement title"
         style="display:block;width:100%;border:0;background:none;outline:none;padding:18px 18px 6px;font-size:18px;font-weight:600">
@@ -3381,8 +3698,7 @@ function announcementHTML(a, mod, compact = false) {
 /** Archive: every post, grouped by month, newest first. Filter by board. */
 function pageArchive(main, q) {
   const tok = routeToken, boardId = q.get('board') || ''
-  main.innerHTML = `<div class="page-head reveal"><div><span class="eyebrow">Everything ever posted</span>
-      <h1 class="page-title" style="margin-top:14px">The<br><span class="accent">Archive.</span></h1></div></div>
+  main.innerHTML = `<div class="page-head"><div><h1 class="page-title">The Archive</h1><p class="page-sub">Everything ever posted</p></div></div>
     <div class="seg-row"><nav class="seg" aria-label="Filter by board">
       <a class="${boardId ? '' : 'on'}" href="#/archive">All boards</a>
       ${boardsList().map((b) => `<a class="${boardId === b.id ? 'on' : ''}" href="#/archive?board=${b.id}">${b.emoji} ${esc(b.name)}</a>`).join('')}
@@ -3450,8 +3766,7 @@ function authShell(inner, { wide = false } = {}) {
       <div class="auth-art-bg" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="dots"></span></div>
       <a class="auth-logo" href="#/">${LOGO_SVG}<span>WWHS<b>Hub</b></span></a>
       <div class="auth-copy">
-        <span class="eyebrow lime">WWHS · Hernando County, FL</span>
-        <h1>Your school.<br><span>Your voice.</span></h1>
+        <h1>The student board for WWHS</h1>
         <p>The student-run board for WWHS. Talk about your classes, find what’s happening, and stay on top of the school day.</p>
         <ul class="auth-points">
           <li><span>📚</span><div><strong>A feed for your classes</strong><small>Posts tagged with your classes and teachers, all in one place.</small></div></li>
@@ -3459,7 +3774,7 @@ function authShell(inner, { wide = false } = {}) {
           <li><span>🛡️</span><div><strong>Safe by design</strong><small>Usernames only, no email, and real moderators.</small></div></li>
         </ul>
       </div>
-      <p class="auth-foot">Student-run · Moderated · No real names</p>
+      <p class="auth-foot">Student-run and moderated. No real names.</p>
     </aside>
     <section class="auth-main">
       <a class="auth-back" href="#/">${icon('chevR', 14)} Back to WWHS Hub</a>
@@ -3501,7 +3816,7 @@ function pageAuth(main, mode, q) {
     hint: '<p class="af-hint" id="name-hint">Lowercase letters, numbers and _. Don’t use your real name.</p>' })
   const content = {
     login: `${tabs}
-      <h2 class="auth-title">Welcome back.</h2><p class="auth-sub">Sign in with your username and password.</p>
+      <h2 class="auth-title">Sign in</h2><p class="auth-sub">Sign in with your username and password.</p>
       <form id="auth-form" class="auth-form" novalidate>
         ${authField({ name: 'login', label: 'Username', ic: 'user', auto: 'username', attrs: 'required' })}
         ${authField({ name: 'password', label: 'Password', type: 'password', ic: 'lock', auto: 'current-password', attrs: 'required', hint: '<p class="af-hint af-caps" hidden>Caps Lock is on</p>' })}
@@ -3511,7 +3826,7 @@ function pageAuth(main, mode, q) {
       </form>
       <p class="auth-alt">New here? <a href="#/signup" class="auth-link">Create an account</a></p>`,
     signup: `${tabs}${signupSteps(1)}
-      <h2 class="auth-title">Join WWHS Hub.</h2><p class="auth-sub">Pick a username and password. No email needed.</p>
+      <h2 class="auth-title">Create an account</h2><p class="auth-sub">Pick a username and password. No email needed.</p>
       <form id="auth-form" class="auth-form" novalidate>
         ${userField}
         ${authField({ name: 'password', label: 'Password', type: 'password', ic: 'lock', auto: 'new-password', attrs: 'minlength="6" required',
@@ -3531,7 +3846,7 @@ function pageAuth(main, mode, q) {
           <button class="auth-submit ghost" type="submit"><span>Send reset link</span>${icon('arrowR', 18)}</button>
         </form></details>
       <p class="auth-alt"><a href="#/login" class="auth-link">← Back to sign in</a></p>`,
-    profile: `<h2 class="auth-title">Pick a username.</h2><p class="auth-sub">You’re signed in. One last step: the name people will see.</p>
+    profile: `<h2 class="auth-title">Pick a username</h2><p class="auth-sub">You’re signed in. One last step: the name people will see.</p>
       <form id="auth-form" class="auth-form" novalidate>${userField}
         <p class="af-error" role="alert" hidden></p>
         <button class="auth-submit" type="submit"><span>Continue</span>${icon('arrowR', 18)}</button>
@@ -3627,7 +3942,7 @@ function pageAgree(main, q) {
   const after = first ? '/setup?new=1' + (next !== '/' ? '&next=' + encodeURIComponent(next) : '') : next
   if (store.agreed) return go(after, true)
   main.innerHTML = authShell(`${first ? signupSteps(2) : ''}
-    <h2 class="auth-title">${first ? 'The ground rules.' : 'One quick thing.'}</h2>
+    <h2 class="auth-title">${first ? 'Community rules' : 'Before you continue'}</h2>
     <p class="auth-sub">${first ? 'Read these once. They’re what keep the Hub a place people want to be.' : 'Read the community rules once before you keep going.'}</p>
     <ol class="agree-list">${RULES.slice(0, 5).map(([t, d], i) => `<li><span class="agree-ic" aria-hidden="true">${RULE_ICONS[i]}</span><div><strong>${t}</strong><p>${d}</p></div></li>`).join('')}</ol>
     <p class="agree-note">Posts with slurs or risky words are marked for review, and every image is checked first. Anything that breaks the rules comes down.</p>
@@ -3664,7 +3979,7 @@ function pageSetup(main, q) {
     </div>`
   const steps = first ? signupSteps(3) : ''
   main.innerHTML = authShell(`${steps}
-    <h2 class="auth-title">${first ? 'What are your classes?' : 'My classes.'}</h2>
+    <h2 class="auth-title">${first ? 'Your classes' : 'My classes'}</h2>
     <p class="auth-sub">Add your class and teacher for each period. Your <strong>My classes</strong> feed shows posts tagged with them. <span class="lock-note">${icon('lock', 13)} Only you can see your schedule.</span></p>
     <form id="classes-form" class="auth-form" novalidate>
       <div class="cls-head" aria-hidden="true"><span>Period</span><span>Class</span><span>Teacher</span><span></span></div>
@@ -3714,38 +4029,49 @@ function pageSetup(main, q) {
 function pageWelcome(main) {
   const feature = (ic, title, text, tags, href) => `<a class="card feature" href="${href}">
     <span class="ic">${icon(ic, 18)}</span><h3>${title}</h3><p>${text}</p>
-    <span class="foot"><span>${tags.map((t) => '# ' + t).join('&nbsp;&nbsp;')}</span><span class="circ">${icon('ne', 16)}</span></span></a>`
-  main.innerHTML = `<section class="hero reveal">
-      <span class="eyebrow lime">${icon('home', 14)} WWHS · Hernando County, FL</span>
-      <h1 class="hero-title">Speak <span class="pic" aria-hidden="true"></span> Up.<br><span class="accent">Be Heard.</span></h1>
-      <p class="hero-lead">WWHS Hub is the student-run, moderated board for our school. Share ideas, ask for help, and keep up with what’s happening, with a username instead of your real name.</p>
-      <div class="hero-actions"><a class="btn btn-primary" href="#/signup">Join WWHS Hub</a>${arrowLink('#/login', 'Log in', 'ne')}</div>
-      <div class="hero-strip">
-        <div class="item">${icon('shield', 22)}<span>Moderated<small>Real people review reports</small></span></div>
-        <div class="item">${icon('user', 22)}<span>Usernames only<small>No real names, ever</small></span></div>
-        <div class="item">${icon('grid', 22)}<span>${boardsList().length} boards<small>Something for everyone</small></span></div>
-        <div class="item desktop-only">${icon('megaphone', 22)}<span>Announcements<small>School news, one place</small></span></div>
+    </a>`
+  // Board and tool tiles float around the headline. Positions are in % of the hero; some hide on phones.
+  const bs = boardsList(), pastel = ['#fde7d9', '#e3eefe', '#fff1c2', '#e6f6e9', '#f3e5fb', '#ffe2e6', '#dff5f4', '#ece9fe']
+  // [x, y, tilt, phone x, phone y]; tiles without a phone spot are hidden on phones so they never cover the text
+  const spots = [[6, 14, -6, 4, 2], [74, 12, 5, 58, 5], [4, 60, 4], [77, 58, -4], [14, 84, 3, 4, 90], [68, 84, -5, 74, 87], [30, 3, 3], [56, 2, -3]]
+  const tiles = bs.slice(0, 8).map((b, i) => {
+    const [x, y, r, mx, my] = spots[i]
+    return `<span class="float ${i % 3 === 2 ? 'only' : ''} ${mx === undefined ? 'hide-sm' : ''}" style="--x:${x}%;--y:${y}%;--mx:${mx ?? x}%;--my:${my ?? y}%;--r:${r}deg;--d:-${i * 1.3}s;--c:${pastel[i % pastel.length]}" aria-hidden="true">
+      <span class="em">${b.emoji}</span>${i % 3 === 2 ? '' : esc(b.name)}</span>`
+  }).join('')
+  const extra = [['🕒', 'Bell schedule', 40, 90, 2, '#e3eefe'], ['📅', 'Campus calendar', 76, 34, -3, '#fff1c2'], ['📣', 'Announcements', 2, 34, 3, '#ffe2e6']]
+    .map(([e, t, x, y, r, c], i) => `<span class="float big hide-sm" style="--x:${x}%;--y:${y}%;--r:${r}deg;--d:-${i * 2.1 + 0.6}s;--c:${c}" aria-hidden="true"><span class="em">${e}</span>${t}</span>`).join('')
+  main.innerHTML = `<section class="landing-hero">
+      ${tiles}${extra}<div class="landing-fade"></div>
+      <div class="inner">
+        <span class="landing-note"><b></b>Student-run and moderated</span>
+        <h1 class="hero-title">Where WWHS talks</h1>
+        <p class="hero-lead">Ask questions, share what’s going on and keep up with school news, with a username instead of your real name.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#/signup">Create an account</a><a class="btn" href="#/login">Log in</a></div>
       </div>
     </section>
 
-    <div class="section reveal d1"><span class="eyebrow">What it is</span><h2 class="section-title">More than just<br>a group chat.</h2></div>
-    <div class="features reveal d2">
-      ${feature('grid', 'Boards for everything', 'Lunch Talk, Sports &amp; Clubs, Homework Help, Memes, Events, Confessions and Lost &amp; Found.', ['Boards', 'Community'], '#/signup')}
-      ${feature('megaphone', 'School announcements', 'Dances, spirit weeks, deadlines and game days, pinned where everyone will see them.', ['News', 'Events'], '#/signup')}
-      ${feature('archive', 'A real archive', 'Every post is saved and sorted by month, so the good stuff never gets lost.', ['Archive', 'History'], '#/signup')}
+    <ul class="hero-facts">
+      <li>${icon('shield', 20)}<span><strong>Moderated</strong>Students and staff review every report.</span></li>
+      <li>${icon('user', 20)}<span><strong>Usernames only</strong>No email or real name needed to join.</span></li>
+      <li>${icon('grid', 20)}<span><strong>${bs.length} boards</strong>${bs.slice(0, 3).map((b) => esc(b.name)).join(', ')} and more.</span></li>
+    </ul>
+
+    <h2 class="section-title">What’s on WWHS Hub</h2>
+    <div class="features">
+      ${feature('grid', 'Boards', 'Talk about lunch, clubs, homework, events and more, each in its own board.', [], '#/signup')}
+      ${feature('megaphone', 'Announcements', 'Dances, spirit weeks, deadlines and game days from the WWHS Hub team.', [], '#/signup')}
+      ${feature('archive', 'Archive', 'Every post is kept and sorted by month, so you can find it later.', [], '#/signup')}
     </div>
 
-    <div class="section reveal d3"><span class="eyebrow">WWHS Hub tools</span><h2 class="section-title">Everything for<br><span style="color:var(--brand)">the school day.</span></h2></div>
-    <div class="reveal d3">${toolsGridHTML(true)}</div>
+    <h2 class="section-title">School tools</h2>
+    <p class="section-sub">These work without an account.</p>
+    ${toolsGridHTML(true)}
 
-    <div class="section reveal d3"><span class="eyebrow">Safe by design</span><h2 class="section-title">Kind. Moderated.<br><span style="color:var(--brand)">Student-run.</span></h2></div>
-    <div class="reveal d3">${rulesCardHTML()}</div>
+    <h2 class="section-title">Community rules</h2>
+    ${rulesCardHTML()}
 
-    <div class="section" style="padding:64px 0 20px">
-      <h2 class="hero-title" style="font-size:clamp(40px,7vw,96px)">Join the<br><span class="accent">Conversation.</span></h2>
-      <p class="hero-lead">It takes a minute. Just pick a username.</p>
-      <div class="hero-actions"><a class="btn btn-primary" href="#/signup">Create an account</a></div>
-    </div>`
+    <div class="join-row"><h2>Pick a username to get started</h2><p>It takes about a minute.</p><a class="btn btn-primary" href="#/signup" style="min-height:48px;padding:0 24px">Create an account</a></div>`
 }
 
 /* ---------- auth state ---------- */
@@ -3908,8 +4234,7 @@ function pageAdmin(main) {
     return
   }
   const tok = routeToken
-  main.innerHTML = `<div class="page-head reveal"><div><span class="eyebrow">Signed in as @${esc(session.username)}</span>
-      <h1 class="page-title" style="margin-top:14px">Admin<br><span class="accent">Panel.</span></h1></div></div>
+  main.innerHTML = `<div class="page-head"><div><h1 class="page-title">Admin Panel</h1><p class="page-sub">Signed in as @${esc(session.username)}</p></div></div>
     <div class="admin-stats reveal d1" id="admin-stats"></div>
     <div class="admin-grid reveal d2">
       <section class="card card-pad stack" aria-labelledby="act-h"><h2 id="act-h" class="admin-h">Activity <span class="muted small">last 14 days</span></h2><div id="admin-chart"></div></section>
@@ -4019,10 +4344,9 @@ function pageAdmin(main) {
 function pageTag(main, slug, q) {
   if (!/^[ct]-[a-z0-9-]{1,40}$/.test(slug)) return pageNotFound(main)
   const teacher = slug[0] === 't', inMine = myTags().includes(slug)
-  main.innerHTML = `<div class="page-head reveal"><div>
-      <span class="eyebrow">${teacher ? '🍎 Teacher' : '📚 Class'}${inMine ? ' · in your schedule' : ''}</span>
-      <h1 class="page-title" style="margin-top:14px">${esc(tagName(slug))}<span class="accent">.</span></h1>
-      <p class="muted" style="margin-top:10px">Posts tagged with this ${teacher ? 'teacher' : 'class'}.</p></div>
+  main.innerHTML = `<div class="page-head"><div>
+      <h1 class="page-title">${teacher ? '🍎' : '📚'} ${esc(tagName(slug))}</h1>
+      <p class="page-sub">Posts tagged with this ${teacher ? 'teacher' : 'class'}${inMine ? '. It’s in your schedule.' : '.'}</p></div>
       ${isModNow() && catalogEntry(slug)?.extra ? `<button class="btn btn-sm" data-act="tag-remove" data-slug="${slug}">${icon('trash', 15)} Remove name</button>` : ''}</div>
     <div class="reveal d1">${sortBarHTML('/t/' + slug, q)}</div><div id="feed"></div>`
   mountFeed($('#feed'), { tags: [slug], ...sortParams(q) }, { empty: `<p style="font-size:34px">${tagEmoji(slug)}</p><p class="big">No posts yet</p><p>Tag this ${teacher ? 'teacher' : 'class'} when you post.</p><a class="btn btn-primary" style="margin-top:18px" href="#/submit?tag=${slug}">${icon('plus', 16)} Create a post</a>` })
@@ -4132,8 +4456,7 @@ function pageStaff(main) {
   const admin = isAdminNow()
   const tile = (href, emoji, title, desc, extra = '') => `<a class="card staff-tile" href="#${href}"><span class="staff-ic">${emoji}</span>
     <span class="staff-text"><strong>${title}${extra}</strong><span>${desc}</span></span><span class="staff-go">${icon('chevR', 18)}</span></a>`
-  main.innerHTML = `<div class="page-head reveal"><div><span class="eyebrow">${admin ? 'Admin' : 'Moderator'} · ${esc(session.username)}</span>
-      <h1 class="page-title" style="margin-top:14px">Staff<br><span class="accent">tools.</span></h1></div></div>
+  main.innerHTML = `<div class="page-head"><div><h1 class="page-title">Staff tools</h1><p class="page-sub">Signed in as ${esc(session.username)} (${admin ? 'admin' : 'moderator'})</p></div></div>
     <div class="staff-stats reveal d1" id="staff-stats">${'<div class="card staff-stat"><div class="skel" style="height:40px"></div></div>'.repeat(4)}</div>
     <div class="staff-grid reveal d2">
       ${tile('/mod', '🛡️', 'Mod queue', 'Reports, flagged posts and photos waiting for review', '<span class="count-dot num" id="staff-q" hidden></span>')}
@@ -4199,8 +4522,7 @@ function pageManageBoards(main) {
 
 /** Posts you saved, newest first. */
 function pageSaved(main) {
-  main.innerHTML = `<div class="page-head reveal"><div><span class="eyebrow">Only you can see these</span>
-      <h1 class="page-title" style="margin-top:14px">Saved<span class="accent">.</span></h1></div></div><div id="feed"></div>`
+  main.innerHTML = `<div class="page-head"><div><h1 class="page-title">Saved</h1><p class="page-sub">Only you can see these</p></div></div><div id="feed"></div>`
   mountFeed($('#feed'), { ids: Object.keys(store.saved || {}), sort: 'new' }, {
     empty: `<p style="font-size:34px">🔖</p><p class="big">Nothing saved yet</p><p>Tap ${icon('bookmark', 15)} on any post to keep it here.</p><a class="btn btn-primary" style="margin-top:18px" href="#/">Browse posts</a>`,
   })
@@ -4256,8 +4578,7 @@ function pageActivity(main) {
       ${n.kind !== 'ann' && n.text ? `<span class="notif-snip">${esc(n.text.slice(0, 140))}</span>` : ''}<span class="small muted num">${timeAgo(n.at)}</span></span>
       ${n.at > seen ? '<span class="notif-dot" aria-label="New"></span>' : ''}</a>`
   }
-  main.innerHTML = `<div class="page-head reveal"><div><span class="eyebrow">Replies · comments · announcements · alerts</span>
-      <h1 class="page-title" style="margin-top:14px">Activity<span class="accent">.</span></h1></div>
+  main.innerHTML = `<div class="page-head"><div><h1 class="page-title">Activity</h1><p class="page-sub">Replies to you, comments on your posts, announcements and alerts</p></div>
       <a class="btn btn-sm" href="#/notifications">${icon('bell', 16)} ${pushState() === 'on' ? 'Notifications on' : 'Notifications'}</a></div>
     ${pushPromptHTML(true) ? `<div style="margin-bottom:14px">${pushPromptHTML(true)}</div>` : ''}
     ${list.length ? `<div class="card notif-list reveal d1">${list.map(line).join('')}</div>`
@@ -4452,8 +4773,7 @@ function pageNotifications(main) {
     unsupported: ['⚠️', 'Not available in this browser', 'Use Chrome, Edge, Firefox or Safari to get notifications.'],
   }[st]
   main.innerHTML = `${backLink('/activity', 'Activity')}
-    <div class="page-head reveal"><div><span class="eyebrow">This device</span>
-      <h1 class="page-title" style="margin-top:14px">Notifi&shy;cations<span class="accent">.</span></h1></div></div>
+    <div class="page-head"><div><h1 class="page-title">Notifications</h1><p class="page-sub">This device</p></div></div>
     <section class="card card-pad push-status reveal d1">
       <span class="push-big">${status[0]}</span>
       <div style="min-width:0;flex:1"><strong style="font-size:18px">${status[1]}</strong><p class="muted">${status[2]}</p></div>
@@ -4485,8 +4805,7 @@ function pageSendNotification(main, q) {
   if (preset.url && !links.some(([u]) => u === preset.url)) links.push([preset.url, preset.title])
   const sent = entries(store.alerts).map(([id, v]) => ({ id, ...v })).sort((x, y) => y.createdAt - x.createdAt).slice(0, 15)
   main.innerHTML = `${backLink('/staff', 'Staff tools')}
-    <div class="page-head reveal"><div><span class="eyebrow">Goes to every phone and computer with notifications on</span>
-      <h1 class="page-title" style="margin-top:14px">Send a<br><span class="accent">notification.</span></h1></div></div>
+    <div class="page-head"><div><h1 class="page-title">Send a notification</h1><p class="page-sub">Goes to every phone and computer with notifications on</p></div></div>
     <form id="notify-form" class="card card-pad stack reveal d1">
       <label class="field"><span>Title</span><input class="input" name="title" maxlength="80" required value="${esc(preset.title.slice(0, 80))}" placeholder="Early release today"></label>
       <label class="field"><span>Message <span class="muted" style="font-weight:400">(optional)</span></span><textarea class="input" name="body" rows="3" maxlength="300" placeholder="Buses leave at 12:30." style="padding:12px 16px;border-radius:18px">${esc(preset.body)}</textarea></label>
@@ -4593,7 +4912,7 @@ async function renderChrome() {
     <a class="btn btn-primary btn-block" style="margin-top:16px" href="#/submit">${icon('plus', 18)} Create post <kbd>C</kbd></a>
   </nav>`)
 
-  setHTML($('#side-right'), `${counts ? `<a class="card card-pad row" href="#/mod" style="justify-content:space-between"><span class="row">${icon('shield')} <strong>Mod queue</strong></span><span class="count-dot num" style="position:static">${modTotal}</span></a>` : ''}
+  setHTML($('#side-right'), `${counts ? `<a class="card card-pad row" href="#/mod" style="justify-content:space-between"><span class="row">${icon('shield')} <strong>Mod queue</strong></span>${modTotal ? `<span class="count-dot num" style="position:static">${modTotal}</span>` : '<span class="small muted">All clear</span>'}</a>` : ''}
     ${session ? '' : '<!--'}<section class="card card-pad"><h2 style="font-size:14px;margin-bottom:6px">🔥 Top today</h2><div id="top-today">${'<div class="skel" style="height:38px;margin:8px 0"></div>'.repeat(4)}</div></section>${session ? '' : '-->'}
 `)
   if (session) api.listPosts({ sort: 'top', range: 'day' }).then((ps) => {
@@ -4940,6 +5259,11 @@ function setTheme(t) {
    9. ACTIONS (click handlers), ROUTER, KEYBOARD SHORTCUTS, STARTUP
    ========================================================================== */
 const actions = {
+  'post-manage'(el) {
+    const which = el.dataset.open
+    for (const [k, f] of [['edit', $('#post-edit-form')], ['move', $('#post-move-form')]]) if (f) f.hidden = k !== which
+    const f = which && $(`#post-${which}-form`); if (f) f.querySelector('input, select').focus()
+  },
   async 'push-on'(el) { el.disabled = true; try { await enablePush() } finally { el.disabled = false } },
   async 'push-off'() { await disablePush() },
   'push-skip'() { localStorage.setItem('wwhs-push-skip', '1'); const h = $('#home-push'); if (h) h.innerHTML = '' },
@@ -5227,7 +5551,15 @@ function render({ soft = false } = {}) {
     else if (parts[0] === 'agree') pageAgree(main, q)
     else pageNotFound(main)
     document.body.classList.toggle('auth-mode', authLayout)
-    if (pathChanged) window.scrollTo(0, traversing && scrollMemory.has(location.hash) ? scrollMemory.get(location.hash) : 0)
+    document.body.classList.toggle('landing', !!main.querySelector('.landing-hero'))
+    if (pathChanged) {
+      const want = traversing && scrollMemory.has(location.hash) ? scrollMemory.get(location.hash) : 0
+      window.scrollTo(0, want)
+      // Going back: content may still be loading, so keep restoring the spot for a moment as the page grows.
+      if (want) { const hash = location.hash; let tries = 0
+        const again = () => { if (location.hash !== hash || Math.abs(scrollY - want) < 2 || tries++ > 24) return; window.scrollTo(0, want); setTimeout(again, 50) }
+        setTimeout(again, 50) }
+    }
     traversing = false
     uniqueTransitionNames()
     renderChrome()

@@ -54,18 +54,24 @@
       ".read": "auth != null",
       "$id": {
         ".write": "((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin'))) || (auth != null && !data.exists() && (root.child('users').child(auth.uid).exists() && (!root.child('users').child(auth.uid).child('suspendedUntil').exists() || root.child('users').child(auth.uid).child('suspendedUntil').val() < now) && root.child('settings').child('postingPaused').val() !== true && root.child('agreed').child(auth.uid).exists()) && newData.child('authorId').val() === auth.uid && newData.parent().parent().child('lastPost').child(auth.uid).val() === now) || (auth != null && data.exists() && newData.exists() && data.child('authorId').val() === auth.uid)",
-        ".validate": "newData.hasChildren(['boardId', 'authorId', 'title', 'body', 'createdAt', 'status'])",
+        ".validate": "newData.hasChildren(['boardId', 'authorId', 'title', 'body', 'createdAt', 'status']) && (!data.child('editedAt').exists() || newData.child('editedAt').exists()) && (!data.child('boardMoves').exists() || newData.child('boardMoves').exists())",
         "boardId": {
-          ".validate": "((data.exists() && newData.val() === data.val()) || (!data.exists() && newData.isString() && ((!root.child('boards').exists() && newData.val().matches(/^(lunch-talk|sports-clubs|memes|homework-help|events|confessions|lost-found)$/)) || root.child('boards').child(newData.val()).exists()) && (root.child('boards').child(newData.val()).child('modOnly').val() !== true || ((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin'))))))"
+          ".validate": "(data.exists() && newData.val() === data.val()) || ((!data.exists() || ((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin'))) || (data.exists() && data.parent().child('authorId').val() === auth.uid && newData.parent().child('boardMoves').val() !== data.parent().child('boardMoves').val())) && newData.isString() && ((!root.child('boards').exists() && newData.val().matches(/^(lunch-talk|sports-clubs|memes|homework-help|events|confessions|lost-found)$/)) || root.child('boards').child(newData.val()).exists()) && (root.child('boards').child(newData.val()).child('modOnly').val() !== true || ((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin')))))"
         },
         "authorId": {
           ".validate": "((data.exists() && newData.val() === data.val()) || (!data.exists() && newData.isString()))"
         },
         "title": {
-          ".validate": "((data.exists() && newData.val() === data.val()) || (!data.exists() && newData.isString() && newData.val().length >= 3 && newData.val().length <= 200))"
+          ".validate": "(data.exists() && newData.val() === data.val()) || ((!data.exists() || (data.exists() && data.parent().child('authorId').val() === auth.uid && !data.parent().child('editedAt').exists() && newData.parent().child('editedAt').val() === now && now - data.parent().child('createdAt').val() <= 3600000)) && newData.isString() && newData.val().length >= 3 && newData.val().length <= 200)"
         },
         "body": {
-          ".validate": "((data.exists() && newData.val() === data.val()) || (!data.exists() && newData.isString() && newData.val().length >= 0 && newData.val().length <= 10000))"
+          ".validate": "(data.exists() && newData.val() === data.val()) || ((!data.exists() || (data.exists() && data.parent().child('authorId').val() === auth.uid && !data.parent().child('editedAt').exists() && newData.parent().child('editedAt').val() === now && now - data.parent().child('createdAt').val() <= 3600000)) && newData.isString() && newData.val().length >= 0 && newData.val().length <= 10000)"
+        },
+        "editedAt": {
+          ".validate": "(data.exists() && newData.val() === data.val()) || (!data.exists() && newData.val() === now && newData.parent().child('authorId').val() === auth.uid && now - newData.parent().child('createdAt').val() <= 3600000 && data.parent().exists())"
+        },
+        "boardMoves": {
+          ".validate": "(data.exists() && newData.val() === data.val()) || (newData.isNumber() && newData.val() <= 3 && newData.val() === (data.exists() ? data.val() + 1 : 1) && newData.parent().child('boardId').val() !== data.parent().child('boardId').val() && data.parent().child('authorId').val() === auth.uid)"
         },
         "createdAt": {
           ".validate": "((data.exists() && newData.val() === data.val()) || (!data.exists() && newData.isNumber() && (newData.val() === now || ((auth != null && auth.token.email === 'wwhs_admin@users.wwhs.pro') || (auth != null && (root.child('users').child(auth.uid).child('role').val() === 'moderator' || root.child('users').child(auth.uid).child('role').val() === 'admin'))))))"
