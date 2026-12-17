@@ -1,0 +1,10 @@
+{
+  "name": "wwhs-hub",
+  "private": true,
+  "type": "module",
+  "description": "WWHS Hub. The site is index.html; api/notify.js is the push notification sender (Vercel function).",
+  "dependencies": {
+    "jose": "^5.10.0",
+    "web-push": "^3.6.7"
+  }
+}

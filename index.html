@@ -1101,6 +1101,29 @@ a.archive-title:hover { color: var(--brand); }
 .board-form-row { display: flex; gap: 10px; }
 .act.save-btn.on { color: var(--brand); }
 .act.save-btn.on svg { fill: currentColor; }
+/* notifications */
+.push-card { display: flex; align-items: center; gap: 14px; padding: 16px; margin-bottom: 18px; background: var(--mint); border-color: color-mix(in srgb, var(--brand) 30%, var(--line)); }
+.push-card p { margin-top: 2px; }
+.push-ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--white); color: var(--brand-ink); flex-shrink: 0; }
+.push-ic.sm { width: 34px; height: 34px; border-radius: 11px; background: var(--mint); }
+.push-btns { display: flex; gap: 8px; flex-shrink: 0; }
+.push-status { display: flex; align-items: center; gap: 16px; }
+.push-big { font-size: 38px; line-height: 1; }
+.howto { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.howto ol { margin: 8px 0 6px 18px; display: grid; gap: 4px; font-size: 14.5px; }
+.push-preview { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 18px; background: var(--surface-2); border: 1px solid var(--line); max-width: 420px; }
+.push-preview img { width: 36px; height: 36px; border-radius: 9px; }
+.push-preview div { display: grid; gap: 2px; min-width: 0; font-size: 14px; }
+.push-preview span { color: var(--ink-2); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+@media (max-width: 640px) {
+  .push-card { flex-wrap: wrap; }
+  .push-btns { width: 100%; }
+  .push-btns .btn { flex: 1; justify-content: center; }
+  .page-head:has(> a.btn) { flex-wrap: wrap; gap: 12px; }
+}
+#ann-form .composer-foot { flex-wrap: wrap; gap: 12px; }
+#ann-form .composer-foot label { white-space: nowrap; }
+@media (max-width: 640px) { #ann-form .composer-foot > .btn { width: 100%; justify-content: center; } }
 .notif-list { padding: 6px; display: grid; }
 .notif { display: flex; align-items: flex-start; gap: 12px; padding: 12px; border-radius: 20px; position: relative; }
 .notif:hover { background: var(--surface-2); }
@@ -1707,7 +1730,7 @@ class ApiError extends Error {
 let fa = null, fd = null        // Firebase Auth / Database modules (loaded in start())
 let fauth = null, fdb = null    // Firebase Auth / Database instances
 let authUser = null             // signed-in Firebase user (holds the private email)
-const emptyStore = () => ({ users: {}, posts: {}, votes: {}, comments: {}, cvotes: {}, held: {}, myHeld: {}, reports: {}, warnings: {}, hidden: {}, announcements: {}, lastPost: 0, offset: 0, schedule: null, agreed: undefined, saved: {}, catalog: { teachers: {}, classes: {} } })
+const emptyStore = () => ({ users: {}, posts: {}, votes: {}, comments: {}, cvotes: {}, held: {}, myHeld: {}, reports: {}, warnings: {}, hidden: {}, announcements: {}, lastPost: 0, offset: 0, schedule: null, agreed: undefined, saved: {}, alerts: {}, catalog: { teachers: {}, classes: {} } })
 let store = emptyStore()
 let ready = Promise.resolve()
 let portal = { periods: {}, links: {}, calendar: {} }   // school tools: public, loaded once at startup
@@ -1718,7 +1741,7 @@ const dbRef = (path) => fd.ref(fdb, path)
 const serverNow = () => Date.now() + store.offset
 const stamp = () => fd.serverTimestamp()
 /** Shown in the footer and Settings. Bump it with every release: year.month.day.letter (a, b, c… for more than one a day). */
-const APP_VERSION = '2026.12.17.b'
+const APP_VERSION = '2026.12.17.c'
 const newId = (prefix, key = uuid()) => prefix + key.replace(/-/g, '').slice(0, 19)
 const DELETED = { id: 'deleted', username: '[deleted]', avatarSeed: 'deleted', role: 'student' }
 const uid = () => authUser?.uid || null
@@ -1840,9 +1863,11 @@ async function attach(id) {
     listen('schedules/' + id, (v) => { store.schedule = v || null }),
     listen('agreed/' + id, (v) => { store.agreed = v || null }),
     listen('saved/' + id, (v) => { store.saved = v || {} }),
+    listen('alerts', (v) => { store.alerts = v || {} }),
     listen('catalog', (v) => { store.catalog = { teachers: {}, classes: {}, ...(v || {}) } }),
   ])
   syncModListeners()
+  syncPush()
 }
 
 /* ---------- views: join raw records with authors, vote counts, and what the viewer may see ---------- */
@@ -2172,7 +2197,9 @@ const api = {
     title = title.trim(); body = body.trim()
     if (title.length < 3) throw new ApiError('validation', 'Title needs at least 3 characters.')
     if (title.length > 200 || body.length > 5000) throw new ApiError('validation', 'That’s too long.')
-    await write({ ['announcements/' + newId('a')]: { title, body, authorId: me.id, createdAt: stamp(), pinned: !!pinned } })
+    const id = newId('a')
+    await write({ ['announcements/' + id]: { title, body, authorId: me.id, createdAt: stamp(), pinned: !!pinned } })
+    return id
   },
   async pinAnnouncement(id, pinned) { needMod(); await write({ [`announcements/${id}/pinned`]: pinned }) },
   async deleteAnnouncement(id) {
@@ -2182,6 +2209,25 @@ const api = {
     return copy
   },
   async restoreAnnouncement(id, copy) { needMod(); await write({ ['announcements/' + id]: copy }) },
+  /** Save a notification for everyone's Activity, then push it to phones. The push failing doesn't undo the save. */
+  async sendAlert({ title, body = '', url = '' }) {
+    const me = needMod()
+    title = title.replace(/\s+/g, ' ').trim(); body = body.trim()
+    if (title.length < 2) throw new ApiError('validation', 'Add a title.')
+    if (title.length > 80 || body.length > 300) throw new ApiError('validation', 'That’s too long for a notification.')
+    const id = newId('n')
+    url = /^#\/[\w\-/?=&.%]{1,190}$/.test(url) ? url : '#/n/' + id
+    await write({ ['alerts/' + id]: { title, ...(body ? { body } : {}), url, authorId: me.id, createdAt: stamp() } })
+    try {
+      const result = await pushNow({ title, body, url, tag: id })
+      await write({ [`alerts/${id}/sent`]: result.sent }).catch(() => {})
+      return { id, result }
+    } catch (error) { return { id, error } }
+  },
+  async pushDeviceCount() {
+    needMod()
+    try { const snap = await fd.get(dbRef('push')); let n = 0; snap.forEach((u) => { n += u.size }); return n } catch { return null }
+  },
 
   async updateAnnouncement(id, { title, body }) {
     needMod()
@@ -2692,6 +2738,7 @@ function pageHome(main, q) {
     <nav class="tool-chips reveal d1" aria-label="School tools">${TOOLS.map((t) => `<a class="tool-chip" href="#/${t.id}"><span>${t.emoji}</span>${t.title}</a>`).join('')}</nav>
     <div id="home-ann" class="reveal d1" style="margin-bottom:18px"></div>
     ${comingUpHTML()}
+    <div id="home-push">${pushPromptHTML()}</div>
     ${feedTabsHTML}
     ${mine && tags.length ? `<div class="tag-row reveal d2" style="margin:-4px 0 14px">${tags.map(tagChipHTML).join('')}<a class="tag-chip ghost" href="#/setup">${icon('gear', 13)} Edit classes</a></div>` : ''}
     ${mine && !tags.length ? `<a class="card class-prompt reveal d2" href="#/setup"><span class="ic">📚</span><span><strong>Add your classes</strong><br><span class="muted small">Tell us your classes and teachers, and this tab fills with posts tagged with them.</span></span><span class="circ">${icon('arrowR', 16)}</span></a>` : ''}
@@ -3293,14 +3340,22 @@ function pageAnnouncements(main) {
       <input name="title" maxlength="200" placeholder="Announcement title" aria-label="Announcement title"
         style="display:block;width:100%;border:0;background:none;outline:none;padding:18px 18px 6px;font-size:18px;font-weight:600">
       <textarea name="body" rows="3" maxlength="5000" placeholder="Details (dates, times, rooms, links)" aria-label="Announcement details"></textarea>
-      <div class="composer-foot"><label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" name="pinned" style="accent-color:var(--brand);width:18px;height:18px"> Pin to top</label>
+      <div class="composer-foot"><div class="row" style="gap:16px;flex-wrap:wrap"><label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" name="pinned" style="accent-color:var(--brand);width:18px;height:18px"> Pin to top</label>
+        <label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" name="notify" checked style="accent-color:var(--brand);width:18px;height:18px"> ${icon('bell', 15)} Also send a notification</label></div>
         <button class="btn btn-primary btn-sm" type="submit">Post announcement</button></div></form>` : ''}
     <div id="ann-list" class="stack">${skeletonCards(2)}</div>`
   if (mod) $('#ann-form').addEventListener('submit', async (e) => {
     e.preventDefault()
     const f = e.target, btn = f.querySelector('[type=submit]'); if (btn.disabled) return
     btn.disabled = true
-    try { await api.createAnnouncement({ title: f.title.value, body: f.body.value, pinned: f.pinned.checked }); f.reset(); toast.ok('Announcement posted'); render() }
+    try {
+      const title = f.title.value, body = f.body.value, notify = f.notify.checked
+      const id = await api.createAnnouncement({ title, body, pinned: f.pinned.checked })
+      f.reset()
+      if (notify) await sendAlertWithToast({ title: title.trim().slice(0, 80), body: body.trim().replace(/\s+/g, ' ').slice(0, 300), url: '#/a/' + id })
+      else toast.ok('Announcement posted')
+      render()
+    }
     catch (err) { toast.error(err.message) } finally { btn.disabled = false }
   })
   api.listAnnouncements().then((list) => {
@@ -3770,6 +3825,9 @@ function pageSettings(main) {
     ${session ? `<section class="card card-pad stack"><h2 style="font-size:16px">My classes</h2>
       <p class="muted">${myTags().length ? `${plural(Object.keys(store.schedule?.periods || {}).length, 'period')} saved. Only you can see them.` : 'Add your classes to get a feed of posts tagged with them.'}</p>
       <a class="btn" href="#/setup" style="justify-self:start">${icon('school', 16)} Edit my classes</a></section>` : ''}
+    ${session ? `<section class="card card-pad stack"><h2 style="font-size:16px">Notifications</h2>
+      <p class="muted">${{ on: 'On for this device.', off: 'Off for this device.', denied: 'Blocked in this browser.', 'ios-install': 'Add WWHS Hub to your Home Screen to turn them on.', unsupported: 'Not available in this browser.' }[pushState()]}</p>
+      <div class="row">${pushState() === 'off' ? `<button class="btn btn-primary" data-act="push-on">${icon('bell', 16)} Turn on</button>` : ''}<a class="btn" href="#/notifications">${icon('bell', 16)} Notification settings</a></div></section>` : ''}
     ${session ? `<section class="card card-pad stack"><h2 style="font-size:16px">Account</h2>
       <p class="muted">Signed in as <strong style="color:var(--ink)">@${esc(session.username)}</strong>${session.role === 'admin' ? ' (admin)' : session.role === 'moderator' ? ' (moderator)' : ''}.${authUser?.email && !authUser.email.endsWith('@' + LOGIN_DOMAIN) ? `<br><span class="small">Login email (private): ${esc(authUser.email)}</span>` : ''}</p>
       <div class="row"><a class="btn" href="#/u/${esc(session.username)}">View profile</a><button class="btn" data-act="sign-out">${icon('logout', 18)} Sign out</button></div></section>` : ''}
@@ -4018,6 +4076,7 @@ function pageDate(main, id) {
           <button class="act" data-act="ics" data-id="${id}">${icon('clock', 16)} Add to my calendar</button>
           <button class="act" data-act="share-link" data-hash="/d/${id}" data-title="${esc(c.title)}">${icon('share', 16)} Share</button>
           ${talk ? `<a class="act" href="#/submit?board=events">${icon('comment', 16)} Post about it</a>` : ''}
+          ${isMod() ? `<a class="act" href="#/staff/notify?d=${id}">${icon('bell', 16)} Notify everyone</a>` : ''}
           ${isMod() ? `<button class="act" data-act="date-delete" data-id="${id}" data-back="${isEvent ? '/events' : '/calendar'}">${icon('trash', 16)} Delete</button>` : ''}
         </div>
       </div>
@@ -4046,6 +4105,7 @@ function pageAnnouncement(main, id) {
         <button class="act" data-act="share-link" data-hash="/a/${id}" data-title="${esc(a.title)}">${icon('share', 16)} Share</button>
         ${mod ? `<button class="act" data-act="ann-edit">${icon('gear', 16)} Edit</button>
           <button class="act" data-act="ann-pin" data-id="${id}" data-pinned="${a.pinned ? '' : '1'}">${icon('pin', 16)} ${a.pinned ? 'Unpin' : 'Pin to top'}</button>
+          <a class="act" href="#/staff/notify?a=${id}">${icon('bell', 16)} Notify everyone</a>
           <button class="act" data-act="ann-delete" data-id="${id}" data-back="1">${icon('trash', 16)} Delete</button>` : ''}
       </div>
       ${mod ? `<form id="ann-edit-form" class="stack" hidden style="margin-top:16px">
@@ -4078,6 +4138,7 @@ function pageStaff(main) {
     <div class="staff-grid reveal d2">
       ${tile('/mod', '🛡️', 'Mod queue', 'Reports, flagged posts and photos waiting for review', '<span class="count-dot num" id="staff-q" hidden></span>')}
       ${admin ? tile('/admin', '⚙️', 'Admin panel', 'People, roles, pause posting, site banner, blocked words') : ''}
+      ${tile('/staff/notify', '🔔', 'Send a notification', 'Alert every phone and computer that has notifications on')}
       ${tile('/staff/boards', '🗂️', 'Manage boards', 'Add, rename, reorder or delete boards')}
       ${tile('/announcements', '📣', 'Announcements', 'Post, pin, edit or delete announcements')}
       ${tile('/calendar', '📅', 'Calendar', 'Add holidays, exams, early releases and events')}
@@ -4165,6 +4226,11 @@ function activity() {
     }
   }
   for (const [id, a] of Object.entries(store.announcements)) if (a.authorId !== me) out.push({ kind: 'ann', at: a.createdAt, who: a.authorId, id, text: a.title })
+  // Notifications. One that points at an announcement is already listed as that announcement.
+  for (const [id, n] of Object.entries(store.alerts || {})) {
+    if (n.authorId === me || (n.url?.startsWith('#/a/') && store.announcements[n.url.slice(4)])) continue
+    out.push({ kind: 'alert', at: n.createdAt, who: n.authorId, id, text: n.title, body: n.body || '' })
+  }
   return out.sort((a, b) => b.at - a.at).slice(0, 60)
 }
 // Items you're looking at stay highlighted while you're on the page; they count as read once you leave it.
@@ -4182,14 +4248,18 @@ function pageActivity(main) {
   const line = (n) => {
     const u = pub(n.who), title = n.postId ? store.posts[n.postId]?.title || 'a post' : ''
     const what = n.kind === 'reply' ? `replied to your comment on <strong>${esc(title)}</strong>`
-      : n.kind === 'comment' ? `commented on your post <strong>${esc(title)}</strong>` : `posted an announcement: <strong>${esc(n.text)}</strong>`
-    return `<a class="notif ${n.at > seen ? 'unread' : ''}" href="#${n.kind === 'ann' ? '/a/' + n.id : '/p/' + n.postId}">
+      : n.kind === 'comment' ? `commented on your post <strong>${esc(title)}</strong>`
+      : n.kind === 'alert' ? `sent a notification: <strong>${esc(n.text)}</strong>` : `posted an announcement: <strong>${esc(n.text)}</strong>`
+    if (n.kind === 'alert') n.text = n.body
+    return `<a class="notif ${n.at > seen ? 'unread' : ''}" href="#${n.kind === 'ann' ? '/a/' + n.id : n.kind === 'alert' ? '/n/' + n.id : '/p/' + n.postId}">
       ${avatar(u.avatarSeed, 34)}<span class="notif-text"><span><strong>${esc(u.username)}</strong> ${what}</span>
-      ${n.kind !== 'ann' ? `<span class="notif-snip">${esc(n.text.slice(0, 140))}</span>` : ''}<span class="small muted num">${timeAgo(n.at)}</span></span>
+      ${n.kind !== 'ann' && n.text ? `<span class="notif-snip">${esc(n.text.slice(0, 140))}</span>` : ''}<span class="small muted num">${timeAgo(n.at)}</span></span>
       ${n.at > seen ? '<span class="notif-dot" aria-label="New"></span>' : ''}</a>`
   }
-  main.innerHTML = `<div class="page-head reveal"><div><span class="eyebrow">Replies · comments · announcements</span>
-      <h1 class="page-title" style="margin-top:14px">Activity<span class="accent">.</span></h1></div></div>
+  main.innerHTML = `<div class="page-head reveal"><div><span class="eyebrow">Replies · comments · announcements · alerts</span>
+      <h1 class="page-title" style="margin-top:14px">Activity<span class="accent">.</span></h1></div>
+      <a class="btn btn-sm" href="#/notifications">${icon('bell', 16)} ${pushState() === 'on' ? 'Notifications on' : 'Notifications'}</a></div>
+    ${pushPromptHTML(true) ? `<div style="margin-bottom:14px">${pushPromptHTML(true)}</div>` : ''}
     ${list.length ? `<div class="card notif-list reveal d1">${list.map(line).join('')}</div>`
       : `<div class="empty"><p style="font-size:34px">🔔</p><p class="big">No activity yet</p><p>When someone comments on your post or replies to you, it shows up here.</p></div>`}`
 }
@@ -4216,6 +4286,227 @@ function comingUpHTML() {
     <div class="coming-row">${items.map((c) => `<a class="coming-item" href="#/d/${c.id}">${dateBadge(c.date, true)}
       <span class="coming-text"><strong>${esc(c.title)}</strong><span>${(KINDS[c.kind] || ['📌', 'Date']).join(' ')} · ${whenText(c)}</span></span></a>`).join('')}</div>
   </section>`
+}
+
+
+/* ==========================================================================
+   PUSH NOTIFICATIONS
+   Each person turns them on per device. The browser gives us a "subscription" (an address
+   only that device's browser can receive at); we save it under push/<uid>/. When a moderator
+   sends a notification, api/notify.js (a Vercel function) delivers it to every saved device.
+   It arrives even when the app is closed. On iPhone and iPad it only works once WWHS Hub is
+   added to the Home Screen (Apple's rule, iOS 16.4 and newer).
+   ========================================================================== */
+const VAPID_PUBLIC_KEY = 'BM8g4bzC6gd-cVjA6xmPhnlIz7kyEbDAib-NYgNH0C-hyAAvxr2ySWHHX__F0rkQbOrCvEgQIePFZUkfj2QT9-c'
+const PUSH_ENDPOINT = '/api/notify'
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+const isStandalone = () => window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true
+let swRegPromise = null
+function swRegistration() {
+  if (!('serviceWorker' in navigator) || !(location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) return Promise.resolve(null)
+  if (!swRegPromise) swRegPromise = navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).catch(() => null)
+  return swRegPromise
+}
+let pushOn = false   // this device has a live subscription saved for the signed-in person
+/** Redraw whatever shows the notification status. */
+function pushChanged() {
+  const h = document.getElementById('home-push'); if (h) h.innerHTML = pushPromptHTML()
+  if (/^#\/(activity|notifications|settings|n\/)/.test(location.hash)) render({ soft: true })
+  else changed()
+}
+/** 'on' | 'off' | 'denied' | 'ios-install' | 'unsupported' */
+function pushState() {
+  const can = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window
+  if (!can) return isIOS() && !isStandalone() ? 'ios-install' : 'unsupported'
+  if (Notification.permission === 'denied') return 'denied'
+  return pushOn && Notification.permission === 'granted' ? 'on' : 'off'
+}
+const b64ToBytes = (s) => { const b = atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, (c) => c.charCodeAt(0)) }
+async function deviceKey(endpoint) {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint))
+  return [...new Uint8Array(h)].slice(0, 16).map((x) => x.toString(16).padStart(2, '0')).join('')
+}
+async function savePushSub(sub) {
+  if (!session || !sub) return
+  const j = sub.toJSON(), key = await deviceKey(j.endpoint)
+  await write({ [`push/${session.id}/${key}`]: { endpoint: j.endpoint, keys: { p256dh: j.keys.p256dh, auth: j.keys.auth }, at: stamp() } })
+  localStorage.setItem('wwhs-push-key', session.id + '/' + key)
+  pushOn = true
+}
+/** Turn notifications on for this device. Must run from a tap (browsers require it for the permission prompt). */
+async function enablePush() {
+  const st = pushState()
+  if (st === 'ios-install') { go('/notifications'); return false }
+  if (st === 'unsupported') { toast.error('This browser can’t get notifications.', { desc: 'Try Chrome, Edge, Firefox or Safari.' }); return false }
+  if (!session) { go('/login'); return false }
+  const perm = await Notification.requestPermission()
+  if (perm !== 'granted') { toast.error('Notifications are blocked', { desc: 'Allow them in your browser’s site settings, then try again.' }); pushChanged(); return false }
+  const reg = await swRegistration()
+  if (!reg) { toast.error('Couldn’t start notifications on this device.'); return false }
+  try {
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID_PUBLIC_KEY) })
+    await savePushSub(sub)
+  } catch (e) { console.error(e); toast.error('Couldn’t turn on notifications.', { desc: e.message }); return false }
+  localStorage.removeItem('wwhs-push-skip'); localStorage.removeItem('wwhs-push-off')
+  toast.ok('Notifications are on', { desc: 'You’ll get announcements and alerts, even when the app is closed.' })
+  pushChanged()
+  return true
+}
+async function disablePush() {
+  const reg = await swRegistration()
+  const sub = await reg?.pushManager.getSubscription()
+  await forgetPushSub()
+  if (sub) await sub.unsubscribe().catch(() => {})
+  pushOn = false
+  localStorage.setItem('wwhs-push-off', '1')   // don't switch back on by itself at the next sign-in
+  toast('Notifications are off on this device')
+  pushChanged()
+}
+/** Remove this device from the signed-in person's list (on sign-out, or when turning off). */
+async function forgetPushSub() {
+  const saved = localStorage.getItem('wwhs-push-key')
+  localStorage.removeItem('wwhs-push-key')
+  if (saved && session && saved.startsWith(session.id + '/')) await write({ ['push/' + saved]: null }).catch(() => {})
+}
+/** On every sign-in: if this device already allowed notifications, make sure its subscription is saved and current. */
+async function syncPush() {
+  pushOn = false
+  if (!('PushManager' in window) || !('Notification' in window) || Notification.permission !== 'granted' || !session || localStorage.getItem('wwhs-push-off')) { pushChanged(); return }
+  try {
+    const reg = await swRegistration(); if (!reg) return
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID_PUBLIC_KEY) })
+    await savePushSub(sub)
+  } catch (e) { console.warn('push sync', e) }
+  pushChanged()
+}
+/** Moderators: deliver a notification to every device. Returns { devices, sent, failed, removed }. */
+async function pushNow({ title, body, url, tag }) {
+  if (!authUser) throw new Error('Sign in again.')
+  const token = await authUser.getIdToken()
+  let res
+  try {
+    res = await fetch(PUSH_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ title, body, url, tag }) })
+  } catch { throw new Error('Couldn’t reach the notification server.') }
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(data.error || (res.status === 404 ? 'The notification server isn’t deployed yet.' : 'The notification server had a problem.'))
+  return data
+}
+/** Save the alert (so everyone sees it in Activity) and push it to devices. Shows the result. */
+async function sendAlertWithToast(fields) {
+  const r = await api.sendAlert(fields)
+  if (r.error) toast.error('Saved in Activity, but phones weren’t notified', { desc: r.error.message })
+  else if (!r.result.devices) toast.ok('Notification saved', { desc: 'Nobody has turned on notifications yet. It’s in everyone’s Activity.' })
+  else toast.ok(`Sent to ${plural(r.result.sent, 'device')}`, r.result.failed ? { desc: `${plural(r.result.failed, 'device')} couldn’t be reached right now.` } : undefined)
+  return r
+}
+
+/** The "turn on notifications" card: home page and Activity. */
+function pushPromptHTML(force) {
+  if (!session) return ''
+  const st = pushState()
+  if (st === 'on' || st === 'unsupported') return ''
+  if (!force && (st === 'denied' || localStorage.getItem('wwhs-push-skip'))) return ''
+  const ios = st === 'ios-install', denied = st === 'denied'
+  return `<section class="card push-card reveal d1">
+    <span class="push-ic">${icon('bell', 22)}</span>
+    <div style="min-width:0;flex:1"><strong>${denied ? 'Notifications are blocked' : 'Get notified'}</strong>
+      <p class="muted small">${ios ? 'On iPhone, add WWHS Hub to your Home Screen first, then turn notifications on.' : denied ? 'Allow notifications for this site in your browser settings.' : 'Announcements and alerts on this device, even when the app is closed.'}</p></div>
+    <div class="push-btns">${ios || denied ? `<a class="btn btn-primary btn-sm" href="#/notifications">How</a>` : `<button class="btn btn-primary btn-sm" data-act="push-on">Turn on</button>`}
+      ${force ? '' : `<button class="btn btn-sm" data-act="push-skip">Not now</button>`}</div></section>`
+}
+
+/** Notifications settings and help for each kind of device. */
+function pageNotifications(main) {
+  const st = pushState()
+  const status = {
+    on: ['✅', 'On for this device', 'You’ll get announcements and alerts here, even when WWHS Hub is closed.'],
+    off: ['🔕', 'Off for this device', 'Turn them on to get announcements and alerts right away.'],
+    denied: ['🚫', 'Blocked in this browser', 'Your browser is set to block notifications from this site.'],
+    'ios-install': ['📲', 'Add to your Home Screen first', 'On iPhone and iPad, notifications only work from the Home Screen app.'],
+    unsupported: ['⚠️', 'Not available in this browser', 'Use Chrome, Edge, Firefox or Safari to get notifications.'],
+  }[st]
+  main.innerHTML = `${backLink('/activity', 'Activity')}
+    <div class="page-head reveal"><div><span class="eyebrow">This device</span>
+      <h1 class="page-title" style="margin-top:14px">Notifi&shy;cations<span class="accent">.</span></h1></div></div>
+    <section class="card card-pad push-status reveal d1">
+      <span class="push-big">${status[0]}</span>
+      <div style="min-width:0;flex:1"><strong style="font-size:18px">${status[1]}</strong><p class="muted">${status[2]}</p></div>
+    </section>
+    <div class="row reveal d1" style="margin:14px 0 22px;flex-wrap:wrap">
+      ${!session ? `<a class="btn btn-primary" href="#/login">Sign in to turn on</a>`
+        : st === 'off' ? `<button class="btn btn-primary" data-act="push-on">${icon('bell', 18)} Turn on notifications</button>`
+        : st === 'on' ? `<button class="btn" data-act="push-test">${icon('bell', 18)} Show a test notification</button><button class="btn" data-act="push-off">Turn off on this device</button>` : ''}
+    </div>
+    <section class="card card-pad stack reveal d2"><h2 style="font-size:16px">How to set it up</h2>
+      <div class="howto">
+        <div><strong>📱 iPhone / iPad</strong><ol><li>Open this site in <b>Safari</b>.</li><li>Tap the <b>Share</b> button, then <b>Add to Home Screen</b>.</li><li>Open WWHS Hub from your Home Screen, sign in, and come back to this page.</li><li>Tap <b>Turn on notifications</b>, then <b>Allow</b>.</li></ol><p class="small muted">Needs iOS 16.4 or newer. Check that Focus or Do Not Disturb isn’t hiding them.</p></div>
+        <div><strong>🤖 Android</strong><ol><li>Open this site in <b>Chrome</b>.</li><li>Tap <b>Turn on notifications</b>, then <b>Allow</b>.</li><li>Optional: menu ⋮ → <b>Add to Home screen</b> to use it like an app.</li></ol></div>
+        <div><strong>💻 Computer / Chromebook</strong><ol><li>Tap <b>Turn on notifications</b>, then <b>Allow</b>.</li><li>If it says blocked: click the icon left of the web address → <b>Site settings</b> → Notifications → <b>Allow</b>.</li></ol><p class="small muted">The browser has to be running (it can be in the background). A school-managed device may block notifications.</p></div>
+      </div>
+    </section>
+    <p class="small muted" style="margin:14px 6px">Turn it on on every device you use. Everything sent also shows up in <a href="#/activity" style="color:var(--brand-ink);font-weight:600">Activity</a>, so you won’t miss it even if a notification doesn’t come through.</p>`
+}
+
+/** Staff: send a notification to everyone. Can link to an announcement or a date. */
+function pageSendNotification(main, q) {
+  if (!isMod()) return go('/staff', true)
+  const a = store.announcements[q.get('a')], d = portal.calendar?.[q.get('d')]
+  const preset = a ? { title: a.title, body: (a.body || '').slice(0, 300), url: '#/a/' + q.get('a') }
+    : d ? { title: d.title, body: `${dayLabel(d.date)}${d.note ? ' · ' + d.note : ''}`.slice(0, 300), url: '#/d/' + q.get('d') } : { title: '', body: '', url: '' }
+  const links = [['', 'The notification’s own page'],
+    ...entries(store.announcements).sort(([, x], [, y]) => y.createdAt - x.createdAt).slice(0, 8).map(([id, v]) => ['#/a/' + id, '📣 ' + v.title]),
+    ...upcomingDates(8).map((c) => ['#/d/' + c.id, '📅 ' + c.title])]
+  if (preset.url && !links.some(([u]) => u === preset.url)) links.push([preset.url, preset.title])
+  const sent = entries(store.alerts).map(([id, v]) => ({ id, ...v })).sort((x, y) => y.createdAt - x.createdAt).slice(0, 15)
+  main.innerHTML = `${backLink('/staff', 'Staff tools')}
+    <div class="page-head reveal"><div><span class="eyebrow">Goes to every phone and computer with notifications on</span>
+      <h1 class="page-title" style="margin-top:14px">Send a<br><span class="accent">notification.</span></h1></div></div>
+    <form id="notify-form" class="card card-pad stack reveal d1">
+      <label class="field"><span>Title</span><input class="input" name="title" maxlength="80" required value="${esc(preset.title.slice(0, 80))}" placeholder="Early release today"></label>
+      <label class="field"><span>Message <span class="muted" style="font-weight:400">(optional)</span></span><textarea class="input" name="body" rows="3" maxlength="300" placeholder="Buses leave at 12:30." style="padding:12px 16px;border-radius:18px">${esc(preset.body)}</textarea></label>
+      <label class="field"><span>Opens</span><select class="input" name="url">${links.map(([u, l]) => `<option value="${esc(u)}" ${u === preset.url ? 'selected' : ''}>${esc(l.slice(0, 70))}</option>`).join('')}</select></label>
+      <div class="push-preview" aria-hidden="true"><img src="icon-192.png" alt=""><div><strong id="pv-title">${esc(preset.title || 'Title')}</strong><span id="pv-body">${esc(preset.body || 'Message')}</span></div></div>
+      <div class="row"><button class="btn btn-primary" type="submit">${icon('bell', 18)} Send to everyone</button><span class="small muted" id="push-devices"></span></div>
+    </form>
+    ${sent.length ? `<h2 class="archive-head" style="padding:22px 6px 10px">Sent</h2><div class="card notif-list">${sent.map((n) => `<a class="notif" href="#/n/${n.id}">
+      <span class="push-ic sm">${icon('bell', 16)}</span><span class="notif-text"><strong>${esc(n.title)}</strong>${n.body ? `<span class="notif-snip">${esc(n.body)}</span>` : ''}
+      <span class="small muted num">${timeAgo(n.createdAt)} · ${esc(pub(n.authorId).username)}${typeof n.sent === 'number' ? ` · ${plural(n.sent, 'device')}` : ''}</span></span></a>`).join('')}</div>` : ''}`
+  const f = $('#notify-form')
+  const pv = () => { $('#pv-title').textContent = f.title.value || 'Title'; $('#pv-body').textContent = f.body.value || 'Message' }
+  f.addEventListener('input', pv)
+  api.pushDeviceCount().then((n) => { const el = $('#push-devices'); if (el && n != null) el.textContent = `${plural(n, 'device')} will get it` })
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const btn = f.querySelector('[type=submit]'); if (btn.disabled) return
+    btn.disabled = true
+    try { const r = await sendAlertWithToast({ title: f.title.value, body: f.body.value, url: f.url.value }); go('/n/' + r.id) }
+    catch (err) { toast.error(err.message) } finally { btn.disabled = false }
+  })
+}
+
+/** One notification someone sent, so tapping it (or finding it in Activity) always leads somewhere. */
+function pageAlert(main, id) {
+  const n0 = store.alerts[id]
+  if (!n0) {
+    main.innerHTML = `${backLink('/activity', 'Activity')}<div class="empty" style="margin-top:12px"><p style="font-size:30px">🔔</p><p class="big">Notification not found</p></div>`
+    return
+  }
+  const n = { id, ...n0 }, u = pub(n.authorId), own = n.url && n.url !== '#/n/' + id
+  const target = own && (n.url.startsWith('#/a/') ? store.announcements[n.url.slice(4)] && ['📣', 'Open the announcement']
+    : n.url.startsWith('#/d/') ? portal.calendar?.[n.url.slice(4)] && ['📅', 'See the date'] : ['➡️', 'Open'])
+  main.innerHTML = `${backLink('/activity', 'Activity')}
+    <article class="card detail reveal">
+      <div class="meta"><span class="chip">${icon('bell', 13)} Notification</span>
+        <time class="num" title="${fullDate(n.createdAt)}">${timeAgo(n.createdAt)}</time>
+        <a class="user" href="#/u/${esc(u.username)}">${avatar(u.avatarSeed, 20)}${esc(u.username)}</a>${roleBadge(u.role)}</div>
+      <h1 class="detail-title">${esc(n.title)}</h1>
+      ${n.body ? `<div class="detail-body">${linkify(esc(n.body))}</div>` : ''}
+      <div class="post-foot" style="margin-top:16px">
+        ${target ? `<a class="btn btn-primary btn-sm" href="${esc(n.url)}">${target[0]} ${target[1]}</a>` : ''}
+        ${isMod() && typeof n.sent === 'number' ? `<span class="small muted">Delivered to ${plural(n.sent, 'device')}</span>` : ''}
+      </div>
+    </article>
+    ${pushState() !== 'on' && session ? `<div style="margin-top:14px">${pushPromptHTML(true)}</div>` : ''}`
 }
 
 function pageNotFound(main) {
@@ -4569,9 +4860,11 @@ function openCmdk() {
     ...(session ? [{ group: 'Go to', label: 'My profile', ic: icon('user', 18), run: () => go('/u/' + session.username) },
       { group: 'Go to', label: 'Settings', ic: icon('gear', 18), run: () => go('/settings') }]
       : [{ group: 'Go to', label: 'Log in / Sign up', ic: icon('user', 18), run: () => go('/login') }]),
-    ...(session ? [{ group: 'Go to', label: 'Saved posts', ic: icon('bookmark', 18), run: () => go('/saved') }, { group: 'Go to', label: 'Activity', ic: icon('bell', 18), run: () => go('/activity') }] : []),
+    ...(session ? [{ group: 'Go to', label: 'Saved posts', ic: icon('bookmark', 18), run: () => go('/saved') }, { group: 'Go to', label: 'Activity', ic: icon('bell', 18), run: () => go('/activity') },
+      { group: 'Go to', label: 'Notifications', hint: 'Turn on for this device', ic: icon('bell', 18), run: () => go('/notifications') }] : []),
     { group: 'Go to', label: 'Campus calendar', ic: icon('clock', 18), run: () => go('/calendar') },
     ...(isModNow() ? [{ group: 'Staff', label: 'Staff tools', ic: icon('shield', 18), run: () => go('/staff') }, { group: 'Staff', label: 'Manage boards', ic: icon('grid', 18), run: () => go('/staff/boards') },
+      { group: 'Staff', label: 'Send a notification', ic: icon('bell', 18), run: () => go('/staff/notify') },
       { group: 'Staff', label: 'Moderator dashboard', ic: icon('shield', 18), run: () => go('/mod') }] : []),
     ...(isAdminNow() ? [{ group: 'Go to', label: 'Admin panel', ic: icon('gear', 18), run: () => go('/admin') }] : []),
     ...boardsList().map((b) => ({ group: 'Boards', label: b.name, hint: b.description, ic: `<span>${b.emoji}</span>`, run: () => go('/b/' + b.id), board: b.id })),
@@ -4621,6 +4914,14 @@ function setTheme(t) {
    9. ACTIONS (click handlers), ROUTER, KEYBOARD SHORTCUTS, STARTUP
    ========================================================================== */
 const actions = {
+  async 'push-on'(el) { el.disabled = true; try { await enablePush() } finally { el.disabled = false } },
+  async 'push-off'() { await disablePush() },
+  'push-skip'() { localStorage.setItem('wwhs-push-skip', '1'); const h = $('#home-push'); if (h) h.innerHTML = '' },
+  async 'push-test'() {
+    const reg = await swRegistration()
+    if (!reg) return toast.error('Couldn’t show a notification here.')
+    await reg.showNotification('WWHS Hub', { body: 'Notifications work on this device. ✅', icon: 'icon-192.png', badge: 'icon-192.png', tag: 'test', data: { url: '#/notifications' } })
+  },
   'share-link'(el) { shareLink(el.dataset.hash, el.dataset.title) },
   'ann-edit'() { const f = $('#ann-edit-form'); if (f) { f.hidden = !f.hidden; if (!f.hidden) f.elements.title.focus() } },
   ics(el) {
@@ -4786,6 +5087,7 @@ const actions = {
   },
   async 'sign-out'() {
     localStorage.removeItem(draftStorageKey()); localStorage.removeItem('wwhs-draft')
+    await forgetPushSub()   // stop this device getting notifications for the person signing out
     await api.signOut(); toast('Signed out'); go('/')
   },
 }
@@ -4887,6 +5189,9 @@ function render({ soft = false } = {}) {
     else if (parts[0] === 'a' && parts[1]) pageAnnouncement(main, parts[1])
     else if (parts[0] === 'd' && parts[1]) pageDate(main, parts[1])
     else if (parts[0] === 'staff' && parts[1] === 'boards') pageManageBoards(main)
+    else if (parts[0] === 'staff' && parts[1] === 'notify') pageSendNotification(main, q)
+    else if (parts[0] === 'n' && parts[1]) pageAlert(main, parts[1])
+    else if (parts[0] === 'notifications') pageNotifications(main)
     else if (parts[0] === 'staff') pageStaff(main)
     else if (parts[0] === 'saved') pageSaved(main)
     else if (parts[0] === 'activity') pageActivity(main)
@@ -4933,7 +5238,9 @@ new MutationObserver(hydrateImages).observe($('#main'), { childList: true, subtr
       <button class="btn btn-primary" style="margin-top:18px" onclick="location.reload()">Try again</button></div>`
   }
   // Installable app: cache the page so it opens fast and works on flaky school Wi-Fi.
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {})
+  swRegistration()
+  // Tapping a notification while the app is open: the service worker asks this tab to open the page.
+  navigator.serviceWorker?.addEventListener('message', (e) => { if (e.data?.type === 'open' && typeof e.data.url === 'string' && e.data.url.startsWith('#/')) location.hash = e.data.url })
 })()
 </script>
 </body>
