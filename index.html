@@ -1741,7 +1741,7 @@ const dbRef = (path) => fd.ref(fdb, path)
 const serverNow = () => Date.now() + store.offset
 const stamp = () => fd.serverTimestamp()
 /** Shown in the footer and Settings. Bump it with every release: year.month.day.letter (a, b, c… for more than one a day). */
-const APP_VERSION = '2026.12.17.c'
+const APP_VERSION = '2026.12.17.d'
 const newId = (prefix, key = uuid()) => prefix + key.replace(/-/g, '').slice(0, 19)
 const DELETED = { id: 'deleted', username: '[deleted]', avatarSeed: 'deleted', role: 'student' }
 const uid = () => authUser?.uid || null
@@ -4329,7 +4329,12 @@ async function deviceKey(endpoint) {
 async function savePushSub(sub) {
   if (!session || !sub) return
   const j = sub.toJSON(), key = await deviceKey(j.endpoint)
-  await write({ [`push/${session.id}/${key}`]: { endpoint: j.endpoint, keys: { p256dh: j.keys.p256dh, auth: j.keys.auth }, at: stamp() } })
+  try {
+    await fd.update(fd.ref(fdb), { [`push/${session.id}/${key}`]: { endpoint: j.endpoint, keys: { p256dh: j.keys.p256dh, auth: j.keys.auth }, at: stamp() } })
+  } catch (e) {
+    if (/permission.denied/i.test(e?.code || e?.message || '')) throw new Error('The database rules are out of date. The site owner needs to publish database.rules.json in Firebase (Realtime Database → Rules → Publish).')
+    throw friendly(e)
+  }
   localStorage.setItem('wwhs-push-key', session.id + '/' + key)
   pushOn = true
 }
