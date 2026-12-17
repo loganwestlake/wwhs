@@ -40,7 +40,14 @@ Plain HTML, CSS and JavaScript with no build step. Accounts and data are on Fire
 - **Boards, posts, comments and votes**, with reports, a moderator queue, a banned-word filter and image approval.
 - **Slurs are marked for review.** A post or comment with a slur, even one disguised with numbers, symbols, stretched or spaced-out letters, shows a **Marked for review** badge, only its author can see it, and it appears in the moderator queue labelled **Slur**. The composer warns before posting.
 - **Class and teacher tags:** a post can be tagged with up to 4 classes or teachers. The home page has a **My classes** feed that shows posts tagged with your classes and teachers, and an **Everything** feed. Each tag has its own page (`#/t/...`); moderators can remove a name they added from there. The built-in lists are at the top of the script (`CLASS_DATA`, `TEACHER_DATA`).
-- **Announcements:** moderators post them and can pin one to the top of the home page.
+- **Boards are managed by moderators** from **Staff tools → Boards** (`#/staff/boards`): add, rename, change the emoji or description, reorder, mark a board as mods-only for posting, or delete it. Deleting a board keeps its posts in the archive. Until a moderator changes something, the built-in boards are used.
+- **Staff tools** (`#/staff`) is one page with the mod queue, the admin panel (admin only), boards, announcements, calendar, schedule, links and setup. On a phone it opens from the shield in the header, the card at the top of the **Boards** tab, or your profile.
+- **Announcements:** moderators post them and can pin one to the top of the home page. Every announcement opens its own page (`#/a/...`) with the full text, clickable links, share, and (for moderators) edit, pin and delete.
+- **Dates:** every calendar date opens its own page (`#/d/...`) with a countdown, **Add to my calendar** (.ics download), share, and nearby dates. The home page shows the next few dates under **Coming up**.
+- **Saved posts:** anyone signed in can save a post; the list is private (`#/saved`).
+- **Activity:** the bell in the header counts new comments on your posts, replies to your comments and new announcements (`#/activity`).
+- **Pin and lock:** moderators can pin a post to the top of its board or lock it so students can't comment.
+- **Search** also finds boards, classes, teachers, people, announcements and dates.
 - **Archive:** every post, grouped by month, with a board filter.
 - **School tools.** Moderators fill these in from each page; nothing is pre-filled.
   - **Schedule Tracker:** the bell schedule with a live countdown for the current class.
@@ -60,6 +67,8 @@ The schedule, links, calendar and events can be viewed without an account. Every
 - Students can only create, delete or restore their own posts and comments, and can't edit what they wrote.
 - Images stay hidden from other students until a moderator approves them.
 - Each student's class schedule can only be read by that student. Only moderators can add class or teacher names beyond the built-in lists (`catalog/`). Tags must be valid class or teacher names.
+- Only moderators can add, change or delete boards (`boards/`), pin or lock posts, or post on a mods-only board. Nobody but moderators can comment on a locked post.
+- Saved posts (`saved/`) can only be read and changed by their owner.
 - Posting and commenting need an agreement to the rules on record (`agreed/`).
 - Usernames are unique. Emails are never shown to other users.
 - Accounts with 3 warnings can't post for 24 hours.

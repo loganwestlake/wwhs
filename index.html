@@ -1039,6 +1039,87 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
   #cal-form .grid-2 { grid-template-columns: 1fr 1fr !important; }
   #cal-form .grid-2 > :last-child { grid-column: 1 / -1; }
 }
+
+/* ---------- Detail pages, staff tools, board manager, activity, saved ---------- */
+.back-link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-weight: 650; color: var(--ink-2); }
+.back-link svg { transform: rotate(180deg); }
+.back-link:hover { color: var(--brand); }
+.detail { padding: clamp(20px, 3vw, 32px); display: block; }
+.detail-title { font-family: var(--head); font-size: clamp(28px, 4vw, 44px); font-weight: 900; letter-spacing: -.035em; line-height: 1.02; margin: 12px 0 8px; overflow-wrap: anywhere; }
+.detail-body { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16.5px; line-height: 1.6; color: var(--ink); margin-top: 8px; }
+.ext-link { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+.date-detail { display: flex; gap: 20px; align-items: flex-start; }
+.date-badge { flex-shrink: 0; width: 74px; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--white); text-align: center; display: inline-grid; }
+.date-badge span { background: var(--brand); color: #fff; font-family: var(--head); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 5px 0; }
+.date-badge strong { font-family: var(--head); font-size: 30px; font-weight: 900; padding: 6px 0 8px; color: var(--ink); }
+.date-badge.sm { width: 50px; border-radius: 14px; }
+.date-badge.sm span { font-size: 9px; padding: 3px 0; }
+.date-badge.sm strong { font-size: 19px; padding: 3px 0 5px; }
+a.archive-title:hover { color: var(--brand); }
+.ann .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--brand); }
+.ann:hover { border-color: color-mix(in srgb, var(--brand) 35%, var(--line)); }
+.coming { margin: 0 0 18px; }
+.coming-head { display: flex; justify-content: space-between; align-items: center; margin: 0 4px 8px; }
+.coming-head strong { font-family: var(--head); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+.coming-head a { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; font-weight: 650; color: var(--brand); }
+.coming-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.coming-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+.coming-item:hover { border-color: var(--brand); }
+.coming-text { display: grid; min-width: 0; }
+.coming-text strong { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.coming-text span { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.staff-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.staff-stat { padding: 14px 16px; display: grid; gap: 2px; }
+.staff-stat strong { font-family: var(--head); font-size: 26px; font-weight: 900; color: var(--brand); }
+.staff-stat span { font-size: 12px; font-weight: 650; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+.staff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.staff-tile, .staff-cta { display: flex; align-items: center; gap: 14px; padding: 16px; }
+.staff-tile:hover, .staff-cta:hover { border-color: var(--brand); }
+.staff-cta { margin-bottom: 14px; background: var(--mint); border-color: color-mix(in srgb, var(--brand) 30%, var(--line)); }
+.staff-ic { width: 46px; height: 46px; border-radius: 14px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.staff-cta .staff-ic { background: var(--white); }
+.staff-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.staff-text strong { display: flex; align-items: center; gap: 8px; }
+.staff-text strong .count-dot { position: static; }
+.staff-text > span { font-size: 13px; color: var(--ink-3); }
+.staff-go { color: var(--ink-3); display: flex; }
+.quick-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.quick { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 14px 8px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); font-size: 12.5px; font-weight: 650; color: var(--ink-2); text-align: center; }
+.quick svg { color: var(--brand); }
+.quick:hover { border-color: var(--brand); }
+.manage-list { padding: 6px; display: grid; }
+.manage-item + .manage-item { border-top: 1px solid var(--line); }
+.manage-row { display: flex; align-items: center; gap: 12px; padding: 10px; }
+.manage-emoji { width: 44px; height: 44px; border-radius: 14px; background: var(--mint); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.manage-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.manage-text .small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.manage-text:hover strong { color: var(--brand); }
+.manage-btns { display: flex; gap: 4px; flex-shrink: 0; }
+.manage-btns .icon-btn { width: 38px; height: 38px; }
+.manage-btns .icon-btn:disabled { opacity: .35; pointer-events: none; }
+.manage-edit { padding: 4px 12px 16px; }
+.board-form-row { display: flex; gap: 10px; }
+.act.save-btn.on { color: var(--brand); }
+.act.save-btn.on svg { fill: currentColor; }
+.notif-list { padding: 6px; display: grid; }
+.notif { display: flex; align-items: flex-start; gap: 12px; padding: 12px; border-radius: 20px; position: relative; }
+.notif:hover { background: var(--surface-2); }
+.notif.unread { background: color-mix(in srgb, var(--mint) 60%, transparent); }
+.notif-text { flex: 1; min-width: 0; display: grid; gap: 3px; font-size: 14.5px; }
+.notif-snip { color: var(--ink-2); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notif-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); margin-top: 6px; flex-shrink: 0; }
+.search-groups { display: grid; gap: 14px; margin-bottom: 18px; padding: 16px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+.search-groups .side-label { margin: 0 0 8px; padding: 0; }
+@media (max-width: 767px) {
+  .staff-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .staff-grid { grid-template-columns: 1fr; }
+  .date-detail { flex-direction: column; gap: 14px; }
+  .coming-row { grid-template-columns: 1fr; }
+  .manage-row { flex-wrap: wrap; }
+  .manage-btns { width: 100%; justify-content: flex-end; }
+  .quick-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .detail-title { font-size: 28px; }
+}
 </style>
 </head>
 <body>
@@ -1097,6 +1178,8 @@ const ICONS = {
   eyeOff: '<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
   lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   arrowR: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  bookmark: '<path d="M6 3h12v18l-6-4.5L6 21z"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
   school: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
   home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
@@ -1159,7 +1242,7 @@ function avatar(seed, size = 32) {
 /* ==========================================================================
    2. BOARDS + SEED DATA
    ========================================================================== */
-const BOARDS = [
+const DEFAULT_BOARDS = [
   { id: 'lunch-talk', name: 'Lunch Talk', emoji: '🍕', description: 'Cafeteria rankings, food takes, and whatever’s on your mind.' },
   { id: 'sports-clubs', name: 'Sports & Clubs', emoji: '🏀', description: 'Game recaps, tryouts, club meetings and hype.' },
   { id: 'memes', name: 'Memes', emoji: '😂', description: 'School-appropriate memes only. Punch up, not at people.', note: 'No memes about specific students or staff, even “as a joke”.' },
@@ -1168,7 +1251,20 @@ const BOARDS = [
   { id: 'confessions', name: 'Confessions', emoji: '🤫', description: 'Lighthearted confessions only. Keep it kind.', note: 'Lighthearted only. No crushes by name, no callouts, nothing about another student.' },
   { id: 'lost-found', name: 'Lost & Found', emoji: '🔎', description: 'Lost a hoodie? Found AirPods? Post here.', note: 'Describe the item, not the person. Turn found valuables in to the front office.' },
 ]
-const boardById = (id) => BOARDS.find((b) => b.id === id)
+/* Moderators manage boards in the database (boards/). Until they first change something, the defaults above are used. */
+let boardsData = null
+function boardsList() {
+  if (!boardsData) return DEFAULT_BOARDS.map((b, i) => ({ ...b, order: i }))
+  return entries(boardsData).map(([id, b]) => ({ id, ...b })).sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name))
+}
+const boardById = (id) => boardsList().find((b) => b.id === id)
+const boardRecord = (b, order) => ({ name: b.name, emoji: b.emoji, order, ...(b.description ? { description: b.description } : {}), ...(b.note ? { note: b.note } : {}), ...(b.modOnly ? { modOnly: true } : {}) })
+/** The first time a moderator changes a board, copy the defaults into the database so they can be edited too. */
+function seedBoards() {
+  const u = {}
+  if (!boardsData) boardsList().forEach((b, i) => { u['boards/' + b.id] = boardRecord(b, i) })
+  return u
+}
 
 /* ==========================================================================
    3. MODERATION FILTER
@@ -1611,7 +1707,7 @@ class ApiError extends Error {
 let fa = null, fd = null        // Firebase Auth / Database modules (loaded in start())
 let fauth = null, fdb = null    // Firebase Auth / Database instances
 let authUser = null             // signed-in Firebase user (holds the private email)
-const emptyStore = () => ({ users: {}, posts: {}, votes: {}, comments: {}, cvotes: {}, held: {}, myHeld: {}, reports: {}, warnings: {}, hidden: {}, announcements: {}, lastPost: 0, offset: 0, schedule: null, agreed: undefined, catalog: { teachers: {}, classes: {} } })
+const emptyStore = () => ({ users: {}, posts: {}, votes: {}, comments: {}, cvotes: {}, held: {}, myHeld: {}, reports: {}, warnings: {}, hidden: {}, announcements: {}, lastPost: 0, offset: 0, schedule: null, agreed: undefined, saved: {}, catalog: { teachers: {}, classes: {} } })
 let store = emptyStore()
 let ready = Promise.resolve()
 let portal = { periods: {}, links: {}, calendar: {} }   // school tools: public, loaded once at startup
@@ -1622,7 +1718,7 @@ const dbRef = (path) => fd.ref(fdb, path)
 const serverNow = () => Date.now() + store.offset
 const stamp = () => fd.serverTimestamp()
 /** Shown in the footer and Settings. Bump it with every release: year.month.day.letter (a, b, c… for more than one a day). */
-const APP_VERSION = '2026.12.17.a'
+const APP_VERSION = '2026.12.17.b'
 const newId = (prefix, key = uuid()) => prefix + key.replace(/-/g, '').slice(0, 19)
 const DELETED = { id: 'deleted', username: '[deleted]', avatarSeed: 'deleted', role: 'student' }
 const uid = () => authUser?.uid || null
@@ -1743,6 +1839,7 @@ async function attach(id) {
     listen('announcements', (v) => { store.announcements = v || {} }),
     listen('schedules/' + id, (v) => { store.schedule = v || null }),
     listen('agreed/' + id, (v) => { store.agreed = v || null }),
+    listen('saved/' + id, (v) => { store.saved = v || {} }),
     listen('catalog', (v) => { store.catalog = { teachers: {}, classes: {}, ...(v || {}) } }),
   ])
   syncModListeners()
@@ -1757,7 +1854,7 @@ function postView(id, p, flagged = false) {
     id, boardId: p.boardId, authorId: p.authorId, title: p.title, body: p.body || '', createdAt: p.createdAt || serverNow(),
     status: flagged ? 'flagged' : p.status, upvotes: t.up, downvotes: t.down, score: t.up - t.down,
     myVote: store.votes[id]?.[me] || 0, isMine: mine, author: pub(p.authorId), commentCount: countComments(id),
-    tags: Object.keys(p.tags || {}),
+    tags: Object.keys(p.tags || {}), pinned: p.pinned === true, locked: p.locked === true,
   }
   if (mod && flagged) v.flaggedTerms = terms(p.flaggedTerms)
   // Unapproved images are only shown (blurred) to their author and moderators.
@@ -1827,7 +1924,7 @@ const api = {
   async signOut() { await fa.signOut(fauth) },
 
   /* ----- posts ----- */
-  async listPosts({ boardId, sort = 'hot', range = 'day', query = '', author, tags } = {}) {
+  async listPosts({ boardId, sort = 'hot', range = 'day', query = '', author, tags, ids } = {}) {
     await ready
     const me = uid(), authorId = author ? userIdByName(author) : null
     if (author && !authorId) return []
@@ -1838,12 +1935,14 @@ const api = {
     ].filter((p) =>
       (!boardId || p.boardId === boardId) && (!authorId || p.authorId === authorId) &&
       (!tags || (p.tags || []).some((t) => tags.includes(t))) &&
+      (!ids || ids.includes(p.id)) &&
       (author || !store.hidden[p.id]) && words.every((w) => (p.title + '\n' + p.body).toLowerCase().includes(w)))
     if (sort === 'new') list.sort((a, b) => b.createdAt - a.createdAt)
     else if (sort === 'top') {
       const ms = { day: 86400000, week: 604800000, all: Infinity }[range]
       list = list.filter((p) => serverNow() - p.createdAt <= ms).sort((a, b) => b.score - a.score)
     } else list.sort((a, b) => hotScore(b) - hotScore(a))
+    if (boardId) list.sort((a, b) => b.pinned - a.pinned)     // pinned posts stay at the top of their board
     return list
   },
   async getPost(id) {
@@ -1866,6 +1965,7 @@ const api = {
     if (title.length < 3) throw new ApiError('validation', 'Title needs at least 3 characters.')
     if (title.length > 200 || body.length > 10000) throw new ApiError('validation', 'That’s too long.')
     if (!boardById(boardId)) throw new ApiError('validation', 'Pick a board.')
+    if (boardById(boardId).modOnly && !isModNow()) throw new ApiError('forbidden', 'Only moderators can post in this board.')
     const flagged = scanText(title, body)
     const base = { boardId, authorId: me.id, title, body, createdAt: stamp() }
     if (image) Object.assign(base, { imageStatus: 'pending', thumb: image.thumb, w: image.width, h: image.height })
@@ -1918,6 +2018,7 @@ const api = {
     const me = needUser(); needCanPost(me)
     const id = newId('c', key)
     if (store.comments[postId]?.[id]) return commentView(postId, id, store.comments[postId][id])
+    if (store.posts[postId]?.locked && !isModNow()) throw new ApiError('forbidden', 'Comments are locked on this post.')
     body = body.trim()
     if (!body) throw new ApiError('validation', 'Comment can’t be empty.')
     if (body.length > 5000) throw new ApiError('validation', 'That comment is too long.')
@@ -2081,6 +2182,53 @@ const api = {
     return copy
   },
   async restoreAnnouncement(id, copy) { needMod(); await write({ ['announcements/' + id]: copy }) },
+
+  async updateAnnouncement(id, { title, body }) {
+    needMod()
+    title = title.trim(); body = body.trim()
+    if (title.length < 3) throw new ApiError('validation', 'Title needs at least 3 characters.')
+    if (title.length > 200 || body.length > 5000) throw new ApiError('validation', 'That’s too long.')
+    await write({ [`announcements/${id}/title`]: title, [`announcements/${id}/body`]: body })
+  },
+
+  /* ----- boards (moderators) ----- */
+  async saveBoard({ id, name, emoji, description, note, modOnly }) {
+    needMod()
+    name = cleanName(name || ''); emoji = (emoji || '').trim(); description = cleanName(description || ''); note = cleanName(note || '')
+    if (name.length < 2 || name.length > 40) throw new ApiError('validation', 'Board names need 2 to 40 characters.')
+    if (!emoji || emoji.length > 16) throw new ApiError('validation', 'Pick an emoji for the board.')
+    if (description.length > 160 || note.length > 200) throw new ApiError('validation', 'That’s too long.')
+    if (scanText(name, description, note).length) throw new ApiError('validation', 'That has a word that isn’t allowed.')
+    const list = boardsList(), u = seedBoards()
+    const taken = (x) => list.some((b) => b.id === x) || Object.values(store.posts).some((p) => p.boardId === x)
+    if (!id) {
+      let base = name.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 26)
+      if (base.length < 2) base = 'board'
+      id = base; for (let n = 2; taken(id); n++) id = `${base}-${n}`
+    }
+    const old = list.find((b) => b.id === id)
+    u['boards/' + id] = boardRecord({ name, emoji, description, note, modOnly }, old ? old.order : list.reduce((m, b) => Math.max(m, b.order ?? 0), -1) + 1)
+    await write(u)
+    return id
+  },
+  async deleteBoard(id) { needMod(); const u = seedBoards(); u['boards/' + id] = null; await write(u) },
+  async moveBoard(id, dir) {
+    needMod()
+    const list = boardsList(), i = list.findIndex((b) => b.id === id), j = i + dir
+    if (i < 0 || j < 0 || j >= list.length) return
+    ;[list[i], list[j]] = [list[j], list[i]]
+    const u = {}; list.forEach((b, k) => { u['boards/' + b.id] = boardRecord(b, k) })
+    await write(u)
+  },
+
+  /* ----- posts: pin, lock, save ----- */
+  async setPostFlag(id, key, on) { needMod(); await write({ [`posts/${id}/${key}`]: on ? true : null }) },
+  async toggleSave(id) {
+    const me = needUser(), on = !store.saved[id]
+    await write({ [`saved/${me.id}/${id}`]: on ? true : null })
+    if (on) store.saved[id] = true; else delete store.saved[id]
+    return on
+  },
 
   /* ----- reports & moderation ----- */
   async report({ targetType, targetId, reason, details }) {
@@ -2284,6 +2432,7 @@ function metaHTML(p, showBoard = true) {
     ${roleBadge(p.author.role)}
     <time class="num" datetime="${p.createdAt}" title="${fullDate(p.createdAt)}">${temp ? 'posting…' : timeAgo(p.createdAt)}</time>
     ${p.status === 'flagged' ? `<span class="badge warn">${icon('alert', 12)} Marked for review</span>` : ''}
+    ${p.pinned ? `<span class="badge brand">${icon('pin', 12)} Pinned</span>` : ''}${p.locked ? `<span class="badge">${icon('lock', 12)} Locked</span>` : ''}
   </div>${p.tags?.length ? `<div class="tag-row">${p.tags.map(tagChipHTML).join('')}</div>` : ''}`
 }
 
@@ -2305,6 +2454,9 @@ function postActionsHTML(p, inFeed) {
   let html = inFeed ? `<a class="act" href="#/p/${p.id}">${icon('comment', 18)}<span class="num">${plural(p.commentCount, 'comment')}</span></a>` : ''
   if (gone || p.status === 'flagged' || p.id.startsWith('temp_')) return html
   html += `<button class="act" data-act="share" data-id="${p.id}" data-tip="Share" aria-label="Share">${icon('share', 18)}</button>`
+  if (session) html += `<button class="act save-btn ${store.saved?.[p.id] ? 'on' : ''}" data-act="save" data-id="${p.id}" data-tip="${store.saved?.[p.id] ? 'Saved' : 'Save'}" aria-label="Save" aria-pressed="${!!store.saved?.[p.id]}">${icon('bookmark', 18)}</button>`
+  if (!inFeed && isModNow()) html += `<button class="act" data-act="post-pin" data-id="${p.id}" data-on="${p.pinned ? '' : '1'}">${icon('pin', 16)} ${p.pinned ? 'Unpin' : 'Pin'}</button>
+    <button class="act" data-act="post-lock" data-id="${p.id}" data-on="${p.locked ? '' : '1'}">${icon('lock', 16)} ${p.locked ? 'Unlock' : 'Lock'}</button>`
   if (p.isMine) html += `<button class="act" data-act="delete-post" data-id="${p.id}" data-tip="Delete" aria-label="Delete">${icon('trash', 18)}</button>`
   else html += `<button class="act" data-act="hide-post" data-id="${p.id}" data-tip="Hide from my feed" aria-label="Hide">${icon('hide', 18)}</button>
     <button class="act" data-act="report" data-type="post" data-id="${p.id}" data-tip="Report" aria-label="Report">${icon('flag', 18)}</button>`
@@ -2539,6 +2691,7 @@ function pageHome(main, q) {
     </section>
     <nav class="tool-chips reveal d1" aria-label="School tools">${TOOLS.map((t) => `<a class="tool-chip" href="#/${t.id}"><span>${t.emoji}</span>${t.title}</a>`).join('')}</nav>
     <div id="home-ann" class="reveal d1" style="margin-bottom:18px"></div>
+    ${comingUpHTML()}
     ${feedTabsHTML}
     ${mine && tags.length ? `<div class="tag-row reveal d2" style="margin:-4px 0 14px">${tags.map(tagChipHTML).join('')}<a class="tag-chip ghost" href="#/setup">${icon('gear', 13)} Edit classes</a></div>` : ''}
     ${mine && !tags.length ? `<a class="card class-prompt reveal d2" href="#/setup"><span class="ic">📚</span><span><strong>Add your classes</strong><br><span class="muted small">Tell us your classes and teachers, and this tab fills with posts tagged with them.</span></span><span class="circ">${icon('arrowR', 16)}</span></a>` : ''}
@@ -2565,7 +2718,8 @@ function pageBoard(main, id, q) {
       <div class="inner">
         <div class="emoji-tile">${b.emoji}</div>
         <div class="text"><h1 class="page-title">${esc(b.name)}</h1><p class="muted">${esc(b.description)}</p></div>
-        <a class="btn btn-primary" href="#/submit?board=${b.id}">${icon('plus', 18)} Post here</a>
+        ${!b.modOnly || isModNow() ? `<a class="btn btn-primary" href="#/submit?board=${b.id}">${icon('plus', 18)} Post here</a>` : '<span class="badge brand">Moderators post here</span>'}
+        ${isModNow() ? `<a class="btn btn-sm" href="#/staff/boards">${icon('gear', 16)} Edit</a>` : ''}
       </div>
       ${b.note ? `<div class="rule"><strong>Board rule:</strong> ${esc(b.note)}</div>` : ''}
     </header>
@@ -2575,13 +2729,23 @@ function pageBoard(main, id, q) {
 }
 
 function pageBoards(main) {
-  main.innerHTML = `<h1 class="page-title" style="margin-bottom:14px">Boards</h1>
-    <div class="row" style="margin-bottom:14px"><a class="btn" href="#/announcements">${icon('megaphone', 18)} Announcements</a><a class="btn" href="#/archive">${icon('archive', 18)} Archive</a></div>
+  const counts = {}, dayAgo = serverNow() - 86400000, fresh = {}
+  for (const p of Object.values(store.posts)) if (p.status === 'published') { counts[p.boardId] = (counts[p.boardId] || 0) + 1; if (p.createdAt > dayAgo) fresh[p.boardId] = (fresh[p.boardId] || 0) + 1 }
+  main.innerHTML = `<h1 class="page-title" style="margin-bottom:14px">Browse</h1>
+    ${isModNow() ? `<a class="card staff-cta" href="#/staff"><span class="staff-ic">🛡️</span><span class="staff-text"><strong>Staff tools</strong><span>Mod queue${isAdminNow() ? ', admin panel' : ''}, boards, announcements, calendar</span></span><span class="staff-go">${icon('chevR', 18)}</span></a>` : ''}
+    <div class="quick-row" style="margin-bottom:18px">
+      <a class="quick" href="#/announcements">${icon('megaphone', 18)}<span>Announcements</span></a>
+      <a class="quick" href="#/calendar">${icon('clock', 18)}<span>Calendar</span></a>
+      ${session ? `<a class="quick" href="#/saved">${icon('bookmark', 18)}<span>Saved</span></a><a class="quick" href="#/activity">${icon('bell', 18)}<span>Activity</span></a>` : ''}
+      <a class="quick" href="#/archive">${icon('archive', 18)}<span>Archive</span></a>
+      <a class="quick" href="#/rules">${icon('book', 18)}<span>Rules</span></a>
+    </div>
     <h2 class="archive-head" style="padding:6px 6px 10px">Tools</h2><div style="margin-bottom:22px">${toolsGridHTML()}</div>
     <h2 class="archive-head" style="padding:6px 6px 10px">Boards</h2>
-    <div class="grid-2">${BOARDS.map((b) => `<a class="card card-pad row" style="flex-wrap:nowrap;gap:14px" href="#/b/${b.id}" data-pf-board="${b.id}">
+    <div class="grid-2">${boardsList().map((b) => `<a class="card card-pad row" style="flex-wrap:nowrap;gap:14px" href="#/b/${b.id}" data-pf-board="${b.id}">
       <span style="width:52px;height:52px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">${b.emoji}</span>
-      <span style="min-width:0"><strong>${esc(b.name)}</strong><br><span class="muted small">${esc(b.description)}</span></span></a>`).join('')}</div>`
+      <span style="min-width:0"><strong>${esc(b.name)}</strong><br><span class="muted small">${esc(b.description || '')}</span><br><span class="small num" style="color:var(--brand);font-weight:650">${plural(counts[b.id] || 0, 'post')}${fresh[b.id] ? ` · ${fresh[b.id]} today` : ''}</span></span></a>`).join('')}</div>
+    ${isModNow() ? `<a class="btn btn-block" style="margin-top:14px" href="#/staff/boards">${icon('gear', 16)} Manage boards</a>` : ''}`
 }
 
 function pagePost(main, id) {
@@ -2624,7 +2788,7 @@ function pagePost(main, id) {
       if (tok !== routeToken) return
       const before = ent.post.get(id)
       ent.post.set(p.id, p)
-      if (!before || before.status !== p.status) { drawPost(p); fillComposer(p) } else paintVotes('post', id)
+      if (!before || before.status !== p.status || before.pinned !== p.pinned || before.locked !== p.locked) { drawPost(p); fillComposer(p) } else paintVotes('post', id)
       const temps = (commentIds.get(id) || []).filter((x) => x.startsWith('temp_'))
       commentIds.set(id, [...keepComments(cs), ...temps])
       drawComments(true)
@@ -2652,6 +2816,7 @@ function pagePost(main, id) {
 
   const fillComposer = (p) => {
     if (p.status !== 'published') { $('#composer-slot').innerHTML = ''; return }
+    if (p.locked && !isModNow()) { $('#composer-slot').innerHTML = `<div class="card card-pad muted row">${icon('lock', 18)} A moderator locked comments on this post.</div>`; return }
     $('#composer-slot').innerHTML = isMobile()
       ? `<button class="card fake-input" data-act="open-comment-sheet" data-id="${id}">${session ? avatar(session.avatarSeed, 26) : ''} Add a comment…</button>`
       : composerHTML(id)
@@ -2692,7 +2857,7 @@ function pageSubmit(main, q) {
     <h1 class="page-title">Create a post</h1>
     ${suspended ? `<div class="warn-box" role="alert">${icon('alert', 18)} Your posting is paused until ${fullDate(session.suspendedUntil)}.</div>` : ''}
     <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:650;margin-bottom:8px">Board</legend>
-      <div class="board-pick">${BOARDS.map((b) => `<label><input type="radio" name="board" value="${b.id}" ${b.id === boardId ? 'checked' : ''}>${b.emoji} ${esc(b.name)}</label>`).join('')}</div>
+      <div class="board-pick">${boardsList().filter((b) => !b.modOnly || isModNow()).map((b) => `<label><input type="radio" name="board" value="${b.id}" ${b.id === boardId ? 'checked' : ''}>${b.emoji} ${esc(b.name)}</label>`).join('')}</div>
       <p class="small muted" id="board-note" style="margin-top:8px"></p>
     </fieldset>
     <div class="card composer">
@@ -2839,7 +3004,7 @@ function pageSearch(main, q) {
   const query = q.get('q') || ''
   main.innerHTML = `<h1 class="page-title" style="margin-bottom:14px">Search</h1>
     <form id="search-form" class="search-box" style="height:50px;margin-bottom:14px;background:var(--surface);border-color:var(--line)" role="search">
-      ${icon('search', 20)}<input type="search" name="q" value="${esc(query)}" placeholder="Search posts…" aria-label="Search posts" enterkeyhint="search">
+      ${icon('search', 20)}<input type="search" name="q" value="${esc(query)}" placeholder="Search everything…" aria-label="Search" enterkeyhint="search">
     </form>
     <div id="search-results"></div>`
   const input = $('#search-form input')
@@ -2847,8 +3012,8 @@ function pageSearch(main, q) {
   const show = (text) => {
     const extra = new URLSearchParams([...q].filter(([k]) => k !== 'q'))
     $('#search-results').innerHTML = text
-      ? `${sortBarHTML('/search?q=' + encodeURIComponent(text), extra)}<div id="feed"></div>`
-      : '<p class="muted" style="text-align:center;padding:40px 0">Search titles and post text across every board.</p>'
+      ? `${searchExtrasHTML(text)}${sortBarHTML('/search?q=' + encodeURIComponent(text), extra)}<div id="feed"></div>`
+      : '<p class="muted" style="text-align:center;padding:40px 0">Search posts, boards, classes, teachers, people, announcements and dates.</p>'
     if (text) mountFeed($('#feed'), { query: text, ...sortParams(q), range: q.get('sort') === 'top' ? q.get('t') || 'day' : 'all' }, { empty: `No posts match “${esc(text)}”.` })
   }
   const tok = routeToken
@@ -2881,7 +3046,8 @@ function pageProfile(main, username) {
       <div style="flex:1;min-width:200px"><h1 class="page-title row" style="font-size:30px">${esc(u.username)} ${roleBadge(u.role)}</h1>
       <p class="muted">Joined ${new Date(u.createdAt).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}</p>
       <div class="row" style="margin-top:12px">
-        ${isMe ? `<a class="btn btn-sm" href="#/settings">${icon('gear', 16)} Settings</a>` : ''}
+        ${isMe ? `<a class="btn btn-sm" href="#/settings">${icon('gear', 16)} Settings</a><a class="btn btn-sm" href="#/saved">${icon('bookmark', 16)} Saved</a><a class="btn btn-sm" href="#/activity">${icon('bell', 16)} Activity</a>` : ''}
+        ${isMe && isModNow() ? `<a class="btn btn-sm" href="#/staff">${icon('shield', 16)} Staff tools</a>` : ''}
         ${isAdminNow() && !isMe && u.role !== 'admin' ? `<button class="btn btn-sm" data-act="set-role" data-user="${esc(u.username)}" data-role="${u.role === 'moderator' ? 'student' : 'moderator'}">${icon('shield', 16)} ${u.role === 'moderator' ? 'Remove moderator' : 'Make moderator'}</button>` : ''}
       </div></div>
       <div class="stat-ring"><span>Karma</span><strong class="num">${compact(u.karma)}</strong></div>`
@@ -3055,8 +3221,8 @@ function calendarListHTML(items, emptyText) {
       const range = c.endDate && c.endDate !== c.date ? ` – ${parseDay(c.endDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}` : ''
       return `<div class="archive-row">
         <span class="archive-day num">${d.getDate()}</span>
-        <span class="archive-title">${esc(c.title)}
-          <span class="small muted">${d.toLocaleDateString(undefined, { weekday: 'long' })}${range}${c.note ? ' · ' + esc(c.note) : ''}</span></span>
+        <a class="archive-title" href="#/d/${c.id}">${esc(c.title)}
+          <span class="small muted">${d.toLocaleDateString(undefined, { weekday: 'long' })}${range} · ${whenText(c)}${c.note ? ' · ' + esc(c.note) : ''}</span></a>
         <span class="chip">${emoji} ${label}</span>${delBtn('calendar', c.id)}</div>`
     }).join('')}</div></section>`).join('')
 }
@@ -3144,13 +3310,14 @@ function pageAnnouncements(main) {
   })
 }
 function announcementHTML(a, mod, compact = false) {
-  return `<article class="card card-pad ann ${a.pinned ? 'pinned' : ''}" data-ann="${a.id}">
+  return `<article class="card card-pad ann ${a.pinned ? 'pinned' : ''}" data-ann="${a.id}" style="position:relative">
     <div class="meta">${a.pinned ? `<span class="chip">${icon('pin', 13)} Pinned</span>` : `<span class="chip">${icon('megaphone', 13)} Announcement</span>`}
       <time class="num" title="${fullDate(a.createdAt)}">${new Date(a.createdAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}</time>
       ${compact ? '' : `<span>by ${esc(a.author.username)}</span>`}</div>
-    <h2 class="post-title" style="margin-top:8px">${compact ? `<a href="#/announcements">${esc(a.title)}</a>` : esc(a.title)}</h2>
-    ${a.body ? `<p class="post-body ${compact ? 'clamp' : ''}" style="margin-top:6px">${esc(a.body)}</p>` : ''}
-    ${mod && !compact ? `<div class="post-foot" style="margin-top:12px">
+    <h2 class="post-title" style="margin-top:8px"><a class="card-link" href="#/a/${a.id}">${esc(a.title)}</a></h2>
+    ${a.body ? `<p class="post-body clamp" style="margin-top:6px">${esc(a.body)}</p>` : ''}
+    <span class="read-more">Read more ${icon('chevR', 14)}</span>
+    ${mod && !compact ? `<div class="post-foot" style="margin-top:12px;position:relative;z-index:1">
       <button class="act" data-act="ann-pin" data-id="${a.id}" data-pinned="${a.pinned ? '' : '1'}">${icon('pin', 16)} ${a.pinned ? 'Unpin' : 'Pin'}</button>
       <button class="act" data-act="ann-delete" data-id="${a.id}">${icon('trash', 16)} Delete</button></div>` : ''}
   </article>`
@@ -3163,7 +3330,7 @@ function pageArchive(main, q) {
       <h1 class="page-title" style="margin-top:14px">The<br><span class="accent">Archive.</span></h1></div></div>
     <div class="seg-row"><nav class="seg" aria-label="Filter by board">
       <a class="${boardId ? '' : 'on'}" href="#/archive">All boards</a>
-      ${BOARDS.map((b) => `<a class="${boardId === b.id ? 'on' : ''}" href="#/archive?board=${b.id}">${b.emoji} ${esc(b.name)}</a>`).join('')}
+      ${boardsList().map((b) => `<a class="${boardId === b.id ? 'on' : ''}" href="#/archive?board=${b.id}">${b.emoji} ${esc(b.name)}</a>`).join('')}
     </nav></div>
     <div id="archive-list">${skeletonCards(2)}</div>`
   api.listPosts({ boardId: boardId || undefined, sort: 'new' }).then((posts) => {
@@ -3501,7 +3668,7 @@ function pageWelcome(main) {
       <div class="hero-strip">
         <div class="item">${icon('shield', 22)}<span>Moderated<small>Real people review reports</small></span></div>
         <div class="item">${icon('user', 22)}<span>Usernames only<small>No real names, ever</small></span></div>
-        <div class="item">${icon('grid', 22)}<span>${BOARDS.length} boards<small>Something for everyone</small></span></div>
+        <div class="item">${icon('grid', 22)}<span>${boardsList().length} boards<small>Something for everyone</small></span></div>
         <div class="item desktop-only">${icon('megaphone', 22)}<span>Announcements<small>School news, one place</small></span></div>
       </div>
     </section>
@@ -3803,6 +3970,254 @@ function pageTag(main, slug, q) {
   mountFeed($('#feed'), { tags: [slug], ...sortParams(q) }, { empty: `<p style="font-size:34px">${tagEmoji(slug)}</p><p class="big">No posts yet</p><p>Tag this ${teacher ? 'teacher' : 'class'} when you post.</p><a class="btn btn-primary" style="margin-top:18px" href="#/submit?tag=${slug}">${icon('plus', 16)} Create a post</a>` })
 }
 
+/* ==========================================================================
+   STAFF TOOLS, BOARD MANAGER, DETAIL PAGES, SAVED POSTS, ACTIVITY
+   ========================================================================== */
+async function shareLink(hash, title) {
+  const url = location.href.split('#')[0] + '#' + hash
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title, url }) } catch (e) {} return }
+  try { await navigator.clipboard.writeText(url); toast.ok('Link copied') } catch (e) { toast(url) }
+}
+const backLink = (href, label) => `<a href="#${href}" class="back-link">${icon('chevR', 16)} ${label}</a>`
+/** Escaped text with https:// links made clickable. */
+const linkify = (escaped) => escaped.replace(/https:\/\/[^\s<]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener noreferrer" class="ext-link">${u}</a>`)
+
+/* ---------- dates ---------- */
+const daysFromToday = (day) => Math.round((parseDay(day) - parseDay(ymd(new Date()))) / 86400000)
+function whenText(c) {
+  const s = daysFromToday(c.date), e = daysFromToday(c.endDate || c.date)
+  if (s <= 0 && e >= 0) return s === e ? 'Today' : 'Happening now'
+  if (s === 1) return 'Tomorrow'
+  if (s > 1) return s < 14 ? `In ${s} days` : `In ${Math.round(s / 7)} weeks`
+  return e === -1 ? 'Yesterday' : `${-e} days ago`
+}
+const dayLabel = (d) => parseDay(d).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
+const dateBadge = (day, small = false) => `<span class="date-badge ${small ? 'sm' : ''}"><span>${parseDay(day).toLocaleDateString(undefined, { month: 'short' })}</span><strong class="num">${parseDay(day).getDate()}</strong></span>`
+const upcomingDates = (n = 3) => portalList('calendar').filter((c) => (c.endDate || c.date) >= ymd(new Date())).sort((a, b) => a.date.localeCompare(b.date)).slice(0, n)
+
+/** One calendar date: when it is, details, add to your own calendar, share, and what else is happening that week. */
+function pageDate(main, id) {
+  const c0 = portal.calendar?.[id]
+  if (!c0) {
+    main.innerHTML = `${backLink('/calendar', 'Calendar')}<div class="empty" style="margin-top:12px"><p style="font-size:30px">📅</p><p class="big">Date not found</p><p>It may have been removed.</p></div>`
+    return
+  }
+  const c = { id, ...c0 }, [emoji, label] = KINDS[c.kind] || ['📌', 'Date'], isEvent = EVENT_KINDS.includes(c.kind)
+  const near = portalList('calendar').filter((x) => x.id !== id && Math.abs(daysFromToday(x.date) - daysFromToday(c.date)) <= 7)
+    .sort((a, b) => a.date.localeCompare(b.date)).slice(0, 6)
+  const talk = isEvent && boardById('events')
+  main.innerHTML = `${backLink(isEvent ? '/events' : '/calendar', isEvent ? 'Events' : 'Calendar')}
+    <article class="card detail date-detail reveal">
+      ${dateBadge(c.date)}
+      <div style="min-width:0;flex:1">
+        <div class="meta"><span class="chip">${emoji} ${label}</span><span class="badge brand">${whenText(c)}</span></div>
+        <h1 class="detail-title">${esc(c.title)}</h1>
+        <p class="muted">${dayLabel(c.date)}${c.endDate && c.endDate !== c.date ? ' to ' + dayLabel(c.endDate) : ''}</p>
+        ${c.note ? `<div class="detail-body" style="margin-top:12px">${linkify(esc(c.note))}</div>` : ''}
+        <div class="post-foot" style="margin-top:16px">
+          <button class="act" data-act="ics" data-id="${id}">${icon('clock', 16)} Add to my calendar</button>
+          <button class="act" data-act="share-link" data-hash="/d/${id}" data-title="${esc(c.title)}">${icon('share', 16)} Share</button>
+          ${talk ? `<a class="act" href="#/submit?board=events">${icon('comment', 16)} Post about it</a>` : ''}
+          ${isMod() ? `<button class="act" data-act="date-delete" data-id="${id}" data-back="${isEvent ? '/events' : '/calendar'}">${icon('trash', 16)} Delete</button>` : ''}
+        </div>
+      </div>
+    </article>
+    ${near.length ? `<h2 class="archive-head" style="padding:22px 6px 4px">Around the same time</h2>${calendarListHTML(near, '')}` : ''}`
+}
+
+/** One announcement, in full, with sharing and (for staff) edit, pin and delete. */
+function pageAnnouncement(main, id) {
+  const a0 = store.announcements[id]
+  if (!a0) {
+    main.innerHTML = `${backLink('/announcements', 'Announcements')}<div class="empty" style="margin-top:12px"><p style="font-size:30px">📣</p><p class="big">Announcement not found</p><p>It may have been deleted.</p></div>`
+    return
+  }
+  const a = { id, ...a0, author: pub(a0.authorId) }, mod = isMod()
+  const others = entries(store.announcements).filter(([k]) => k !== id).map(([k, v]) => ({ id: k, ...v, author: pub(v.authorId) }))
+    .sort((x, y) => y.createdAt - x.createdAt).slice(0, 3)
+  main.innerHTML = `${backLink('/announcements', 'All announcements')}
+    <article class="card detail reveal">
+      <div class="meta">${a.pinned ? `<span class="chip">${icon('pin', 13)} Pinned</span>` : `<span class="chip">${icon('megaphone', 13)} Announcement</span>`}
+        <time class="num" title="${fullDate(a.createdAt)}">${new Date(a.createdAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}</time>
+        <a class="user" href="#/u/${esc(a.author.username)}">${avatar(a.author.avatarSeed, 20)}${esc(a.author.username)}</a>${roleBadge(a.author.role)}</div>
+      <h1 class="detail-title">${esc(a.title)}</h1>
+      ${a.body ? `<div class="detail-body">${linkify(esc(a.body))}</div>` : ''}
+      <div class="post-foot" style="margin-top:16px">
+        <button class="act" data-act="share-link" data-hash="/a/${id}" data-title="${esc(a.title)}">${icon('share', 16)} Share</button>
+        ${mod ? `<button class="act" data-act="ann-edit">${icon('gear', 16)} Edit</button>
+          <button class="act" data-act="ann-pin" data-id="${id}" data-pinned="${a.pinned ? '' : '1'}">${icon('pin', 16)} ${a.pinned ? 'Unpin' : 'Pin to top'}</button>
+          <button class="act" data-act="ann-delete" data-id="${id}" data-back="1">${icon('trash', 16)} Delete</button>` : ''}
+      </div>
+      ${mod ? `<form id="ann-edit-form" class="stack" hidden style="margin-top:16px">
+        <input class="input" name="title" maxlength="200" value="${esc(a.title)}" aria-label="Title">
+        <textarea class="input" name="body" rows="6" maxlength="5000" aria-label="Details" style="padding:12px 16px;border-radius:18px">${esc(a.body || '')}</textarea>
+        <div class="row"><button class="btn btn-primary btn-sm" type="submit">Save changes</button><button class="btn btn-sm" type="button" data-act="ann-edit">Cancel</button></div></form>` : ''}
+    </article>
+    ${others.length ? `<h2 class="archive-head" style="padding:22px 6px 10px">More announcements</h2><div class="stack">${others.map((o) => announcementHTML(o, false, true)).join('')}</div>` : ''}`
+  if (mod) $('#ann-edit-form').addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const f = e.target, btn = f.querySelector('[type=submit]'); if (btn.disabled) return
+    btn.disabled = true
+    try { await api.updateAnnouncement(id, { title: f.elements.title.value, body: f.elements.body.value }); toast.ok('Announcement updated'); render({ soft: true }) }
+    catch (err) { toast.error(err.message) } finally { btn.disabled = false }
+  })
+}
+
+/** Staff hub: every moderator and admin tool in one place, on any screen size. */
+function pageStaff(main) {
+  if (!isMod()) {
+    main.innerHTML = `<div class="empty">${icon('shield', 30)}<br><strong style="color:var(--ink)">Staff only</strong><br>This page is for moderators.</div>`
+    return
+  }
+  const admin = isAdminNow()
+  const tile = (href, emoji, title, desc, extra = '') => `<a class="card staff-tile" href="#${href}"><span class="staff-ic">${emoji}</span>
+    <span class="staff-text"><strong>${title}${extra}</strong><span>${desc}</span></span><span class="staff-go">${icon('chevR', 18)}</span></a>`
+  main.innerHTML = `<div class="page-head reveal"><div><span class="eyebrow">${admin ? 'Admin' : 'Moderator'} · ${esc(session.username)}</span>
+      <h1 class="page-title" style="margin-top:14px">Staff<br><span class="accent">tools.</span></h1></div></div>
+    <div class="staff-stats reveal d1" id="staff-stats">${'<div class="card staff-stat"><div class="skel" style="height:40px"></div></div>'.repeat(4)}</div>
+    <div class="staff-grid reveal d2">
+      ${tile('/mod', '🛡️', 'Mod queue', 'Reports, flagged posts and photos waiting for review', '<span class="count-dot num" id="staff-q" hidden></span>')}
+      ${admin ? tile('/admin', '⚙️', 'Admin panel', 'People, roles, pause posting, site banner, blocked words') : ''}
+      ${tile('/staff/boards', '🗂️', 'Manage boards', 'Add, rename, reorder or delete boards')}
+      ${tile('/announcements', '📣', 'Announcements', 'Post, pin, edit or delete announcements')}
+      ${tile('/calendar', '📅', 'Calendar', 'Add holidays, exams, early releases and events')}
+      ${tile('/schedule', '🕒', 'Bell schedule', 'Set the periods and their times')}
+      ${tile('/links', '🔗', 'Student links', 'Canvas, Skyward and other resources')}
+      ${tile('/setup', '📚', 'Classes & teachers', 'Add a class or teacher that’s missing from the list')}
+      ${tile('/rules', '📘', 'Community rules', 'What students agreed to')}
+    </div>`
+  api.modCounts().then((c) => { const el = $('#staff-q'); if (el && c) { const n = c.reports + c.flagged + c.images; el.textContent = n; el.hidden = !n } })
+  api.stats().then((s) => {
+    const el = $('#staff-stats'); if (!el) return
+    el.innerHTML = [['Posts', s.posts], ['Comments', s.comments], ['Members', s.members], ['Boards', boardsList().length]]
+      .map(([l, n]) => `<div class="card staff-stat"><strong class="num">${compact(n)}</strong><span>${l}</span></div>`).join('')
+  })
+}
+
+/** Moderators add, edit, reorder and delete boards. */
+function pageManageBoards(main) {
+  if (!isMod()) return go('/staff', true)
+  const list = boardsList(), counts = {}
+  for (const p of Object.values(store.posts)) if (p.status === 'published') counts[p.boardId] = (counts[p.boardId] || 0) + 1
+  const form = (b = {}) => `<form class="stack" data-board-form="${b.id || ''}" style="gap:12px">
+      <div class="board-form-row">
+        <label class="field" style="width:86px;flex-shrink:0"><span>Emoji</span><input class="input" name="emoji" maxlength="8" value="${esc(b.emoji || '')}" placeholder="🎮" required style="text-align:center;font-size:20px;padding:0 8px"></label>
+        <label class="field" style="flex:1;min-width:0"><span>Name</span><input class="input" name="name" maxlength="40" value="${esc(b.name || '')}" placeholder="Gaming" required></label>
+      </div>
+      <label class="field"><span>Description</span><input class="input" name="description" maxlength="160" value="${esc(b.description || '')}" placeholder="What belongs on this board?"></label>
+      <label class="field"><span>Board rule <span class="muted" style="font-weight:400">(optional)</span></span><input class="input" name="note" maxlength="200" value="${esc(b.note || '')}" placeholder="Shown on the board and when posting"></label>
+      <label class="row" style="gap:10px;cursor:pointer;font-weight:600"><input type="checkbox" name="modOnly" ${b.modOnly ? 'checked' : ''} style="accent-color:var(--brand);width:18px;height:18px"> Only moderators can post here</label>
+      <div class="row"><button class="btn btn-primary btn-sm" type="submit">${b.id ? 'Save changes' : `${icon('plus', 16)} Add board`}</button>${b.id ? '<button class="btn btn-sm" type="button" data-act="board-cancel">Cancel</button>' : ''}</div>
+    </form>`
+  main.innerHTML = `${backLink('/staff', 'Staff tools')}
+    <h1 class="page-title" style="margin:10px 0 6px">Boards</h1>
+    <p class="muted" style="margin-bottom:16px">Changes show up for everyone right away. Deleting a board removes it from the menus; its posts stay in the archive.</p>
+    <div class="card manage-list">${list.map((b, i) => `<div class="manage-item"><div class="manage-row">
+        <span class="manage-emoji">${b.emoji}</span>
+        <a class="manage-text" href="#/b/${b.id}"><strong>${esc(b.name)}${b.modOnly ? ' <span class="badge brand">Mods post</span>' : ''}</strong><span class="small muted">${plural(counts[b.id] || 0, 'post')}${b.description ? ' · ' + esc(b.description) : ''}</span></a>
+        <span class="manage-btns">
+          <button class="icon-btn" data-act="board-move" data-id="${b.id}" data-dir="-1" aria-label="Move ${esc(b.name)} up" ${i === 0 ? 'disabled' : ''}>${icon('up', 16)}</button>
+          <button class="icon-btn" data-act="board-move" data-id="${b.id}" data-dir="1" aria-label="Move ${esc(b.name)} down" ${i === list.length - 1 ? 'disabled' : ''}>${icon('down', 16)}</button>
+          <button class="icon-btn" data-act="board-edit" data-id="${b.id}" aria-label="Edit ${esc(b.name)}">${icon('gear', 16)}</button>
+          <button class="icon-btn" data-act="board-delete" data-id="${b.id}" aria-label="Delete ${esc(b.name)}">${icon('trash', 16)}</button>
+        </span></div><div class="manage-edit" data-board-edit="${b.id}" hidden>${form(b)}</div></div>`).join('') || '<p class="muted" style="padding:18px">No boards yet. Add one below.</p>'}</div>
+    <section class="card card-pad" style="margin-top:16px"><h2 style="font-size:18px;margin-bottom:12px">Add a board</h2>${form()}</section>`
+  $$('[data-board-form]', main).forEach((f) => f.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const btn = f.querySelector('[type=submit]'); if (btn.disabled) return
+    const el = f.elements, id = f.dataset.boardForm
+    btn.disabled = true
+    try {
+      const saved = await api.saveBoard({ id: id || null, name: el.name.value, emoji: el.emoji.value, description: el.description.value, note: el.note.value, modOnly: el.modOnly.checked })
+      toast.ok(id ? 'Board saved' : 'Board added', { desc: id ? '' : 'It’s in everyone’s menu now.' })
+      render({ soft: true })
+      if (!id) setTimeout(() => $(`[data-act="board-edit"][data-id="${saved}"]`)?.closest('.manage-item')?.scrollIntoView({ block: 'center' }), 100)
+    } catch (err) { toast.error(err.message) } finally { btn.disabled = false }
+  }))
+}
+
+/** Posts you saved, newest first. */
+function pageSaved(main) {
+  main.innerHTML = `<div class="page-head reveal"><div><span class="eyebrow">Only you can see these</span>
+      <h1 class="page-title" style="margin-top:14px">Saved<span class="accent">.</span></h1></div></div><div id="feed"></div>`
+  mountFeed($('#feed'), { ids: Object.keys(store.saved || {}), sort: 'new' }, {
+    empty: `<p style="font-size:34px">🔖</p><p class="big">Nothing saved yet</p><p>Tap ${icon('bookmark', 15)} on any post to keep it here.</p><a class="btn btn-primary" style="margin-top:18px" href="#/">Browse posts</a>`,
+  })
+}
+
+/* ---------- Activity: replies to you, comments on your posts, new announcements ---------- */
+const seenKey = () => 'wwhs-seen-' + (session?.id || '')
+function lastSeen() {
+  let v = +localStorage.getItem(seenKey())
+  if (!v) { v = Date.now() - 3 * 86400000; localStorage.setItem(seenKey(), v) }
+  return v
+}
+function activity() {
+  if (!session) return []
+  const me = session.id, out = [], myComments = new Set()
+  for (const cs of Object.values(store.comments)) for (const [cid, c] of Object.entries(cs || {})) if (c.authorId === me) myComments.add(cid)
+  for (const [pid, cs] of Object.entries(store.comments)) {
+    const post = store.posts[pid]; if (!post || post.status !== 'published') continue
+    for (const [cid, c] of Object.entries(cs || {})) {
+      if (c.authorId === me || c.status !== 'published' || store.hidden[pid]) continue
+      if (c.parentId && myComments.has(c.parentId)) out.push({ kind: 'reply', at: c.createdAt, who: c.authorId, postId: pid, text: c.body })
+      else if (!c.parentId && post.authorId === me) out.push({ kind: 'comment', at: c.createdAt, who: c.authorId, postId: pid, text: c.body })
+    }
+  }
+  for (const [id, a] of Object.entries(store.announcements)) if (a.authorId !== me) out.push({ kind: 'ann', at: a.createdAt, who: a.authorId, id, text: a.title })
+  return out.sort((a, b) => b.at - a.at).slice(0, 60)
+}
+// Items you're looking at stay highlighted while you're on the page; they count as read once you leave it.
+let activityReadAt = 0
+function commitActivityRead() {
+  if (activityReadAt && !location.hash.startsWith('#/activity')) { localStorage.setItem(seenKey(), activityReadAt); activityReadAt = 0 }
+}
+const unreadCount = () => {
+  if (!session || location.hash.startsWith('#/activity')) return 0
+  const s = lastSeen(); return activity().filter((n) => n.at > s).length
+}
+function pageActivity(main) {
+  const seen = lastSeen(), list = activity()
+  activityReadAt = Date.now()
+  const line = (n) => {
+    const u = pub(n.who), title = n.postId ? store.posts[n.postId]?.title || 'a post' : ''
+    const what = n.kind === 'reply' ? `replied to your comment on <strong>${esc(title)}</strong>`
+      : n.kind === 'comment' ? `commented on your post <strong>${esc(title)}</strong>` : `posted an announcement: <strong>${esc(n.text)}</strong>`
+    return `<a class="notif ${n.at > seen ? 'unread' : ''}" href="#${n.kind === 'ann' ? '/a/' + n.id : '/p/' + n.postId}">
+      ${avatar(u.avatarSeed, 34)}<span class="notif-text"><span><strong>${esc(u.username)}</strong> ${what}</span>
+      ${n.kind !== 'ann' ? `<span class="notif-snip">${esc(n.text.slice(0, 140))}</span>` : ''}<span class="small muted num">${timeAgo(n.at)}</span></span>
+      ${n.at > seen ? '<span class="notif-dot" aria-label="New"></span>' : ''}</a>`
+  }
+  main.innerHTML = `<div class="page-head reveal"><div><span class="eyebrow">Replies · comments · announcements</span>
+      <h1 class="page-title" style="margin-top:14px">Activity<span class="accent">.</span></h1></div></div>
+    ${list.length ? `<div class="card notif-list reveal d1">${list.map(line).join('')}</div>`
+      : `<div class="empty"><p style="font-size:34px">🔔</p><p class="big">No activity yet</p><p>When someone comments on your post or replies to you, it shows up here.</p></div>`}`
+}
+
+/** Search also finds boards, classes, teachers, people, announcements and dates, not only posts. */
+function searchExtrasHTML(text) {
+  const t = text.toLowerCase(), has = (...s) => s.some((x) => (x || '').toLowerCase().includes(t))
+  const groups = [
+    ['Boards', boardsList().filter((b) => has(b.name, b.description)).map((b) => `<a class="tag-chip" href="#/b/${b.id}">${b.emoji} ${esc(b.name)}</a>`)],
+    ['Classes & teachers', [...catalogOptions('c'), ...catalogOptions('t')].filter((o) => has(o.name)).slice(0, 8).map((o) => `<a class="tag-chip" href="#/t/${o.slug}">${o.emoji} ${esc(o.name)}</a>`)],
+    ['People', Object.values(store.users).filter((u) => has(u.username)).slice(0, 6).map((u) => `<a class="tag-chip" href="#/u/${esc(u.username)}">${avatar(u.avatarSeed, 18)} ${esc(u.username)}</a>`)],
+    ['Announcements', entries(store.announcements).filter(([, a]) => has(a.title, a.body)).slice(0, 4).map(([id, a]) => `<a class="tag-chip" href="#/a/${id}">📣 ${esc(a.title)}</a>`)],
+    ['Dates', portalList('calendar').filter((c) => has(c.title, c.note)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4).map((c) => `<a class="tag-chip" href="#/d/${c.id}">${(KINDS[c.kind] || ['📌'])[0]} ${esc(c.title)} · ${parseDay(c.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</a>`)],
+  ].filter(([, items]) => items.length)
+  return groups.length ? `<div class="search-groups">${groups.map(([h, items]) => `<div><h3 class="side-label">${h}</h3><div class="tag-row">${items.join('')}</div></div>`).join('')}</div>` : ''
+}
+
+/** The "Coming up" strip on the home page: the next few dates, each linking to its details. */
+function comingUpHTML() {
+  const items = upcomingDates(3)
+  if (!items.length) return ''
+  return `<section class="coming reveal d1" aria-label="Coming up">
+    <div class="coming-head"><strong>Coming up</strong><a href="#/calendar">Full calendar ${icon('chevR', 14)}</a></div>
+    <div class="coming-row">${items.map((c) => `<a class="coming-item" href="#/d/${c.id}">${dateBadge(c.date, true)}
+      <span class="coming-text"><strong>${esc(c.title)}</strong><span>${(KINDS[c.kind] || ['📌', 'Date']).join(' ')} · ${whenText(c)}</span></span></a>`).join('')}</div>
+  </section>`
+}
+
 function pageNotFound(main) {
   main.innerHTML = `<div class="empty"><p style="font-size:34px">🧭</p><strong style="color:var(--ink)">Page not found</strong><br><a href="#/" style="color:var(--brand);font-weight:650;display:inline-block;padding:12px">Back home</a></div>`
 }
@@ -3820,7 +4235,7 @@ async function renderChrome() {
   const path = location.hash.slice(1).split('?')[0] || '/'
   const counts = await api.modCounts()
   const modTotal = counts ? counts.reports + counts.flagged + counts.images : 0
-  const dark = document.documentElement.classList.contains('dark')
+  const dark = document.documentElement.classList.contains('dark'), unread = unreadCount()
 
   const headerHTML = `
     <a class="logo" href="#/">
@@ -3832,8 +4247,9 @@ async function renderChrome() {
     </form>
     <div class="header-right">
       <button class="icon-btn slop" data-act="open-cmdk" aria-label="Open command menu" data-tip="Command menu  ${MOD_KEY}+K">${icon(isMobile() ? 'search' : 'cmd')}</button>
-      ${counts ? `<a class="icon-btn slop" href="#/mod" aria-label="Mod queue, ${modTotal} items" data-tip="Mod queue">${icon('shield')}${modTotal ? `<span class="count-dot num">${modTotal}</span>` : ''}</a>` : ''}
-      <button class="icon-btn slop" data-act="toggle-theme" aria-label="Toggle dark mode" data-tip="${dark ? 'Light' : 'Dark'} mode  T">${icon(dark ? 'sun' : 'moon')}</button>
+      ${session ? `<a class="icon-btn slop" href="#/activity" aria-label="Activity${unread ? `, ${unread} new` : ''}" data-tip="Activity">${icon('bell')}${unread ? `<span class="count-dot num">${unread > 9 ? '9+' : unread}</span>` : ''}</a>` : ''}
+      ${counts ? `<a class="icon-btn slop" href="#/staff" aria-label="Staff tools, ${modTotal} to review" data-tip="Staff tools">${icon('shield')}${modTotal ? `<span class="count-dot num">${modTotal}</span>` : ''}</a>` : ''}
+      <button class="icon-btn slop desktop-only" data-act="toggle-theme" aria-label="Toggle dark mode" data-tip="${dark ? 'Light' : 'Dark'} mode  T">${icon(dark ? 'sun' : 'moon')}</button>
       <a class="btn btn-primary desktop-only" href="#/submit" data-tip="Create post  C">${icon('plus', 18)} Post</a>
       ${session ? `<a class="avatar-link desktop-only" href="#/u/${esc(session.username)}" aria-label="Your profile">${avatar(session.avatarSeed, 34)}</a>`
         : '<a class="btn desktop-only" href="#/login">Log in</a>'}
@@ -3850,11 +4266,13 @@ async function renderChrome() {
   const nav = (href, label, ic, extra = '') => `<a class="nav-link ${path === href ? 'active' : ''}" href="#${href}">${ic}<span>${label}</span>${extra}</a>`
   setHTML($('#side-left'), `<nav aria-label="Boards">
     ${nav('/', 'Home', icon('home', 18))}${nav('/search', 'Search', icon('search', 18), '<kbd>/</kbd>')}${nav('/announcements', 'Announcements', icon('megaphone', 18))}${nav('/archive', 'Archive', icon('archive', 18))}${nav('/rules', 'Rules', icon('book', 18))}
+    ${session ? nav('/saved', 'Saved', icon('bookmark', 18)) + nav('/activity', 'Activity', icon('bell', 18), unreadCount() ? `<span class="count-dot num" style="position:static;margin-left:auto">${unreadCount()}</span>` : '') : ''}
+    ${isModNow() ? nav('/staff', 'Staff tools', icon('shield', 18)) : ''}
     ${isAdminNow() ? nav('/admin', 'Admin panel', icon('gear', 18)) : ''}
     <div class="side-label">Tools</div>
     ${TOOLS.map((t) => `<a class="nav-link ${path === '/' + t.id ? 'active' : ''}" href="#/${t.id}"><span class="emoji">${t.emoji}</span><span>${t.title}</span></a>`).join('')}
     <div class="side-label">Boards</div>
-    ${BOARDS.map((b) => `<a class="nav-link ${path === '/b/' + b.id ? 'active' : ''}" href="#/b/${b.id}" data-pf-board="${b.id}"><span class="emoji">${b.emoji}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(b.name)}</span></a>`).join('')}
+    ${boardsList().map((b) => `<a class="nav-link ${path === '/b/' + b.id ? 'active' : ''}" href="#/b/${b.id}" data-pf-board="${b.id}"><span class="emoji">${b.emoji}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(b.name)}</span></a>`).join('')}
     <a class="btn btn-primary btn-block" style="margin-top:16px" href="#/submit">${icon('plus', 18)} Create post <kbd>C</kbd></a>
   </nav>`)
 
@@ -4040,7 +4458,7 @@ function openBrowseMenu() {
   $('#browse-btn').setAttribute('aria-expanded', 'true')
   const items = [
     { label: 'Home', ic: 'home', go: '/' },
-    { label: 'Boards', ic: 'grid', sub: BOARDS.map((b) => ({ label: b.name, emoji: b.emoji, go: '/b/' + b.id, board: b.id })) },
+    { label: 'Boards', ic: 'grid', sub: boardsList().map((b) => ({ label: b.name, emoji: b.emoji, go: '/b/' + b.id, board: b.id })) },
     { label: 'Sort home by', ic: 'flame', sub: [['Hot', '/'], ['New', '/?sort=new'], ['Top today', '/?sort=top&t=day'], ['Top this week', '/?sort=top&t=week'], ['Top of all time', '/?sort=top&t=all']].map(([label, to]) => ({ label, go: to })) },
     { sep: true },
     { label: 'Community rules', ic: 'book', go: '/rules' },
@@ -4151,9 +4569,12 @@ function openCmdk() {
     ...(session ? [{ group: 'Go to', label: 'My profile', ic: icon('user', 18), run: () => go('/u/' + session.username) },
       { group: 'Go to', label: 'Settings', ic: icon('gear', 18), run: () => go('/settings') }]
       : [{ group: 'Go to', label: 'Log in / Sign up', ic: icon('user', 18), run: () => go('/login') }]),
-    ...(isModNow() ? [{ group: 'Go to', label: 'Moderator dashboard', ic: icon('shield', 18), run: () => go('/mod') }] : []),
+    ...(session ? [{ group: 'Go to', label: 'Saved posts', ic: icon('bookmark', 18), run: () => go('/saved') }, { group: 'Go to', label: 'Activity', ic: icon('bell', 18), run: () => go('/activity') }] : []),
+    { group: 'Go to', label: 'Campus calendar', ic: icon('clock', 18), run: () => go('/calendar') },
+    ...(isModNow() ? [{ group: 'Staff', label: 'Staff tools', ic: icon('shield', 18), run: () => go('/staff') }, { group: 'Staff', label: 'Manage boards', ic: icon('grid', 18), run: () => go('/staff/boards') },
+      { group: 'Staff', label: 'Moderator dashboard', ic: icon('shield', 18), run: () => go('/mod') }] : []),
     ...(isAdminNow() ? [{ group: 'Go to', label: 'Admin panel', ic: icon('gear', 18), run: () => go('/admin') }] : []),
-    ...BOARDS.map((b) => ({ group: 'Boards', label: b.name, hint: b.description, ic: `<span>${b.emoji}</span>`, run: () => go('/b/' + b.id), board: b.id })),
+    ...boardsList().map((b) => ({ group: 'Boards', label: b.name, hint: b.description, ic: `<span>${b.emoji}</span>`, run: () => go('/b/' + b.id), board: b.id })),
   ]
   const fuzzy = (text, q) => { let i = 0; text = text.toLowerCase(); for (const ch of q.toLowerCase().replace(/\s/g, '')) { i = text.indexOf(ch, i); if (i < 0) return false; i++ } return true }
   const draw = () => {
@@ -4200,6 +4621,47 @@ function setTheme(t) {
    9. ACTIONS (click handlers), ROUTER, KEYBOARD SHORTCUTS, STARTUP
    ========================================================================== */
 const actions = {
+  'share-link'(el) { shareLink(el.dataset.hash, el.dataset.title) },
+  'ann-edit'() { const f = $('#ann-edit-form'); if (f) { f.hidden = !f.hidden; if (!f.hidden) f.elements.title.focus() } },
+  ics(el) {
+    const c = portal.calendar?.[el.dataset.id]; if (!c) return
+    const end = parseDay(c.endDate || c.date); end.setDate(end.getDate() + 1)       // all-day events end the morning after
+    const day = (d) => d.replace(/-/g, ''), txt = (v) => v.replace(/[\\;,]/g, (m) => '\\' + m).replace(/\n/g, '\\n')
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//WWHS Hub//EN', 'BEGIN:VEVENT', `UID:${el.dataset.id}@wwhs.pro`,
+      `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`, `DTSTART;VALUE=DATE:${day(c.date)}`, `DTEND;VALUE=DATE:${day(ymd(end))}`,
+      `SUMMARY:${txt(c.title)}`, ...(c.note ? [`DESCRIPTION:${txt(c.note)}`] : []), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = (c.title.replace(/[^\w]+/g, '-').slice(0, 40) || 'event') + '.ics'
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+    toast.ok('Calendar file downloaded', { desc: 'Open it to add the date to your phone or computer calendar.' })
+  },
+  async 'date-delete'(el) {
+    const id = el.dataset.id
+    try {
+      const copy = await api.portalRemove('calendar', id); go(el.dataset.back)
+      toast.undo('Date deleted', async () => { await api.portalRestore('calendar', id, copy); render({ soft: true }) })
+    } catch (e) { toast.error(e.message) }
+  },
+  async save(el) {
+    try {
+      const on = await api.toggleSave(el.dataset.id)
+      $$(`[data-act="save"][data-id="${el.dataset.id}"]`).forEach((b) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.dataset.tip = on ? 'Saved' : 'Save' })
+      toast.ok(on ? 'Saved' : 'Removed from saved', on ? { desc: 'Find it under Saved.' } : {})
+    } catch (e) { toast.error(e.message) }
+  },
+  async 'post-pin'(el) { try { await api.setPostFlag(el.dataset.id, 'pinned', !!el.dataset.on); toast.ok(el.dataset.on ? 'Pinned to the top of its board' : 'Unpinned'); pageRefresh?.() } catch (e) { toast.error(e.message) } },
+  async 'post-lock'(el) { try { await api.setPostFlag(el.dataset.id, 'locked', !!el.dataset.on); toast.ok(el.dataset.on ? 'Comments locked' : 'Comments unlocked'); pageRefresh?.() } catch (e) { toast.error(e.message) } },
+  'board-edit'(el) {
+    const box = $(`[data-board-edit="${el.dataset.id}"]`); if (!box) return
+    box.hidden = !box.hidden; if (!box.hidden) box.querySelector('input[name=name]').focus()
+  },
+  'board-cancel'(el) { el.closest('.manage-edit').hidden = true },
+  async 'board-move'(el) { try { await api.moveBoard(el.dataset.id, +el.dataset.dir); render({ soft: true }) } catch (e) { toast.error(e.message) } },
+  async 'board-delete'(el) {
+    const b = boardById(el.dataset.id); if (!b) return
+    if (!confirm(`Delete the ${b.name} board? It disappears from the menus. Its posts stay in the archive.`)) return
+    try { await api.deleteBoard(b.id); toast.ok('Board deleted'); render({ soft: true }) } catch (e) { toast.error(e.message) }
+  },
   async 'tag-remove'(el) {
     if (!confirm('Remove this name from the list? Posts keep their tag.')) return
     try { await api.removeTagName(el.dataset.slug); toast.ok('Removed'); go('/') } catch (e) { toast.error(e.message) }
@@ -4234,7 +4696,8 @@ const actions = {
   async 'ann-delete'(el) {
     const id = el.dataset.id
     try {
-      const copy = await api.deleteAnnouncement(id); render()
+      const copy = await api.deleteAnnouncement(id)
+      if (el.dataset.back) go('/announcements'); else render()
       toast.undo('Announcement deleted', async () => { await api.restoreAnnouncement(id, copy); render() })
     } catch (e) { toast.error(e.message) }
   },
@@ -4395,7 +4858,8 @@ function render({ soft = false } = {}) {
   if (!soft) { closeMenus(); closeCmdk(); closeSheet() }
   main.classList.toggle('soft', soft)          // .soft turns off the entrance animations
   const pathChanged = path !== lastPath; lastPath = path
-  const open = ['login', 'signup', 'reset', 'rules', 'schedule', 'links', 'calendar', 'events'].includes(parts[0])
+  commitActivityRead()
+  const open = ['login', 'signup', 'reset', 'rules', 'schedule', 'links', 'calendar', 'events', 'd'].includes(parts[0])
   const page = () => {
     authLayout = false
     if (!booted) main.innerHTML = `<div class="stack" role="status" aria-label="Loading">${skeletonCards()}</div>`
@@ -4420,6 +4884,12 @@ function render({ soft = false } = {}) {
     else if (parts[0] === 'mod') pageMod(main)
     else if (parts[0] === 'admin') pageAdmin(main)
     else if (parts[0] === 't' && parts[1]) pageTag(main, parts[1], q)
+    else if (parts[0] === 'a' && parts[1]) pageAnnouncement(main, parts[1])
+    else if (parts[0] === 'd' && parts[1]) pageDate(main, parts[1])
+    else if (parts[0] === 'staff' && parts[1] === 'boards') pageManageBoards(main)
+    else if (parts[0] === 'staff') pageStaff(main)
+    else if (parts[0] === 'saved') pageSaved(main)
+    else if (parts[0] === 'activity') pageActivity(main)
     else if (parts[0] === 'settings') pageSettings(main)
     else if (['login', 'signup', 'reset'].includes(parts[0])) pageAuth(main, parts[0], q)
     else if (parts[0] === 'setup') pageSetup(main, q)
@@ -4454,6 +4924,7 @@ new MutationObserver(hydrateImages).observe($('#main'), { childList: true, subtr
     }
     listen('portal', (v) => { portal = { periods: {}, links: {}, calendar: {}, ...(v || {}) }; changed() }, [])  // redraw on first load too
     listen('settings', (v) => { settings = v || {}; changed() }, [])
+    listen('boards', (v) => { boardsData = v && Object.keys(v).length ? v : null; changed() }, [])
     watchConnection()
     fa.onAuthStateChanged(fauth, onAuthChange)
   } catch (e) {
