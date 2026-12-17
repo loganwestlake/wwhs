@@ -1741,7 +1741,7 @@ const dbRef = (path) => fd.ref(fdb, path)
 const serverNow = () => Date.now() + store.offset
 const stamp = () => fd.serverTimestamp()
 /** Shown in the footer and Settings. Bump it with every release: year.month.day.letter (a, b, c… for more than one a day). */
-const APP_VERSION = '2026.12.17.d'
+const APP_VERSION = '2026.12.17.e'
 const newId = (prefix, key = uuid()) => prefix + key.replace(/-/g, '').slice(0, 19)
 const DELETED = { id: 'deleted', username: '[deleted]', avatarSeed: 'deleted', role: 'student' }
 const uid = () => authUser?.uid || null
@@ -4393,7 +4393,7 @@ async function pushNow({ title, body, url, tag }) {
     res = await fetch(PUSH_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ title, body, url, tag }) })
   } catch { throw new Error('Couldn’t reach the notification server.') }
   const data = await res.json().catch(() => ({}))
-  if (!res.ok) throw new Error(data.error || (res.status === 404 ? 'The notification server isn’t deployed yet.' : 'The notification server had a problem.'))
+  if (!res.ok) throw new Error(data.error || (res.status === 404 ? 'The notification server isn’t deployed yet.' : `The notification server had a problem (error ${res.status}${res.headers.get('x-vercel-error') ? ' ' + res.headers.get('x-vercel-error') : ''}).`))
   return data
 }
 /** Save the alert (so everyone sees it in Activity) and push it to devices. Shows the result. */

@@ -42,8 +42,16 @@ async function checkToken(token) {
 }
 
 export default async function handler(req, res) {
+  // Never crash without saying why: the app shows this message to the moderator.
+  try { return await send(req, res) } catch (err) {
+    console.error(err)
+    return reply(res, 500, { error: 'Notification server error: ' + (err && err.message ? err.message : String(err)).slice(0, 200) })
+  }
+}
+
+async function send(req, res) {
   if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' })
-  const priv = process.env.VAPID_PRIVATE_KEY
+  const priv = String(process.env.VAPID_PRIVATE_KEY || '').trim().replace(/^["']|["']$/g, '').trim()
   if (!priv) return reply(res, 503, { error: 'Notifications aren’t set up yet: VAPID_PRIVATE_KEY is missing in Vercel.' })
 
   const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '')
@@ -68,7 +76,8 @@ export default async function handler(req, res) {
     if (s && s.endpoint && s.keys) devices.push({ uid, key, sub: { endpoint: s.endpoint, keys: { p256dh: s.keys.p256dh, auth: s.keys.auth } } })
   }
 
-  webpush.setVapidDetails('https://wwhs.pro', VAPID_PUBLIC_KEY, priv)
+  try { webpush.setVapidDetails('https://wwhs.pro', VAPID_PUBLIC_KEY, priv) }
+  catch (err) { return reply(res, 500, { error: 'VAPID_PRIVATE_KEY in Vercel isn’t right (' + err.message + '). Paste it again with nothing before or after it, then redeploy.' }) }
   const payload = JSON.stringify({ title, body: text, url, tag: clip(body.tag, 60) || undefined, at: Date.now() })
   let sent = 0, failed = 0, removed = 0
   const gone = []
