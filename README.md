@@ -77,9 +77,9 @@ The schedule, links, calendar and events can be viewed without an account. Every
 
 The banned-word filter runs in the browser and holds matching posts and comments for review. Because it runs on the student's device, a determined student could skip it. Reports and moderators are the backstop.
 
-## Notifications setup (once)
+## Notifications setup (optional)
 
-Notifications are sent by `api/notify.js`, which Vercel runs automatically. It needs one secret:
+As hosted on GitHub Pages (wwhs.pro), there is no server, so a notification reaches everyone **who has WWHS Hub open** right away (a system notification plus a pop-up), and everyone else in Activity. Reaching phones with the app **closed** needs `api/notify.js` running on a server such as Vercel, with one secret:
 
 1. Vercel → this project → **Settings → Environment Variables**.
 2. Add `VAPID_PRIVATE_KEY` with the private key (kept out of this repo on purpose), for Production and Preview.

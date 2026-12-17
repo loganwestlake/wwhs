@@ -1741,7 +1741,7 @@ const dbRef = (path) => fd.ref(fdb, path)
 const serverNow = () => Date.now() + store.offset
 const stamp = () => fd.serverTimestamp()
 /** Shown in the footer and Settings. Bump it with every release: year.month.day.letter (a, b, c… for more than one a day). */
-const APP_VERSION = '2026.12.17.e'
+const APP_VERSION = '2026.12.17.f'
 const newId = (prefix, key = uuid()) => prefix + key.replace(/-/g, '').slice(0, 19)
 const DELETED = { id: 'deleted', username: '[deleted]', avatarSeed: 'deleted', role: 'student' }
 const uid = () => authUser?.uid || null
@@ -1863,7 +1863,7 @@ async function attach(id) {
     listen('schedules/' + id, (v) => { store.schedule = v || null }),
     listen('agreed/' + id, (v) => { store.agreed = v || null }),
     listen('saved/' + id, (v) => { store.saved = v || {} }),
-    listen('alerts', (v) => { store.alerts = v || {} }),
+    listen('alerts', (v) => { const before = store.alerts; store.alerts = v || {}; liveAlerts(before) }),
     listen('catalog', (v) => { store.catalog = { teachers: {}, classes: {}, ...(v || {}) } }),
   ])
   syncModListeners()
@@ -4384,22 +4384,43 @@ async function syncPush() {
   } catch (e) { console.warn('push sync', e) }
   pushChanged()
 }
+/** Live notifications without a server: when a moderator sends one, every open copy of the app shows it
+ *  right away, as a system notification (if allowed) and a toast. Closed apps get it through push. */
+const appStartedAt = Date.now()
+function liveAlerts(before) {
+  if (!session) return
+  for (const [id, n] of Object.entries(store.alerts)) {
+    if (before[id] || n.authorId === session.id || !(n.createdAt > appStartedAt - 5000) || seenLive.has(id)) continue
+    seenLive.add(id)
+    const url = n.url || '#/n/' + id
+    if ('Notification' in window && Notification.permission === 'granted') {
+      swRegistration().then((reg) => reg?.showNotification(n.title, { body: n.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: id, data: { url } })).catch(() => {})
+    }
+    toast(n.title, { desc: n.body || '', duration: 9000, action: { label: 'Open', fn: () => { location.hash = url } } })
+  }
+}
+const seenLive = new Set()
 /** Moderators: deliver a notification to every device. Returns { devices, sent, failed, removed }. */
+let noPushServer = false
 async function pushNow({ title, body, url, tag }) {
+  if (noPushServer) throw Object.assign(new Error('No notification server on this site.'), { noServer: true })
   if (!authUser) throw new Error('Sign in again.')
   const token = await authUser.getIdToken()
   let res
   try {
     res = await fetch(PUSH_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ title, body, url, tag }) })
-  } catch { throw new Error('Couldn’t reach the notification server.') }
+  } catch { throw Object.assign(new Error('Couldn’t reach the notification server.'), { noServer: true }) }
   const data = await res.json().catch(() => ({}))
+  if (!data.error && [404, 405, 501].includes(res.status) && (noPushServer = true)) throw Object.assign(new Error('No notification server on this site.'), { noServer: true })
   if (!res.ok) throw new Error(data.error || (res.status === 404 ? 'The notification server isn’t deployed yet.' : `The notification server had a problem (error ${res.status}${res.headers.get('x-vercel-error') ? ' ' + res.headers.get('x-vercel-error') : ''}).`))
   return data
 }
 /** Save the alert (so everyone sees it in Activity) and push it to devices. Shows the result. */
 async function sendAlertWithToast(fields) {
   const r = await api.sendAlert(fields)
-  if (r.error) toast.error('Saved in Activity, but phones weren’t notified', { desc: r.error.message })
+  // No notification server on this host (GitHub Pages only serves files): open apps still get it live.
+  if (r.error?.noServer) toast.ok('Sent', { desc: 'Everyone with WWHS Hub open gets it now. Everyone else sees it in Activity (the bell).' })
+  else if (r.error) toast.error('Saved in Activity, but phones weren’t notified', { desc: r.error.message })
   else if (!r.result.devices) toast.ok('Notification saved', { desc: 'Nobody has turned on notifications yet. It’s in everyone’s Activity.' })
   else toast.ok(`Sent to ${plural(r.result.sent, 'device')}`, r.result.failed ? { desc: `${plural(r.result.failed, 'device')} couldn’t be reached right now.` } : undefined)
   return r
